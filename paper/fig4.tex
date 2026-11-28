@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  % 临界线
+  \draw[dashed] (0,-2.2) -- (0,2.2);
+  \node[below] at (0,-2.2) {$\sigma=\tfrac12$};
+  % 零点
+  \fill (0,0) circle (2.4pt);
+  \node[left] at (-0.12,0.0) {$s_0$};
+  % 竖直切向分支：x = -a y^2（在左侧）
+  \draw[very thick] plot[domain=-1.6:1.6,samples=60] ({-0.42*\x*\x}, {\x});
+  \node[left] at (-1.05,1.0) {\footnotesize $x=-\tfrac{\vartheta'}{m}y^2+O(y^3)<0$};
+  % 横截分支（右侧一对）
+  \draw[thick] plot[domain=0:1.7,samples=40] ({0.55*\x+0.06*\x*\x}, {0.85*\x});
+  \draw[thick] plot[domain=0:1.7,samples=40] ({0.55*\x+0.06*\x*\x}, {-0.85*\x});
+  \node[right] at (1.25,1.35) {\footnotesize 横截分支};
+  % 说明
+  \node at (2.6,-1.9) {\footnotesize $\zeta(s)=a(s-s_0)^m+\cdots$，$m$ 重零点};
+\end{tikzpicture}

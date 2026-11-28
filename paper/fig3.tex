@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[gray!4] (0,0) rectangle (8,6);
+  \draw[thick] (0,0) rectangle (8,6);
+  \draw[dashed] (0,0) -- (0,6);
+  \draw[dashed] (8,0) -- (8,6);
+  \node[below] at (0,0) {$\sigma=\tfrac12$};
+  \node[below] at (8,0) {$\sigma=5$};
+  \node[above] at (4,6) {$D=\{\tfrac12\le\sigma\le5,\ t\ge T_0\}$};
+  % 层胞腔：A_n 与 A_m 之间（斜线填充）
+  \fill[pattern=north east lines,pattern color=gray!55]
+    (0,1.0) .. controls (2.6,1.4) and (5.2,1.75) .. (8,2.1)
+    -- (8,3.6) .. controls (5.2,3.85) and (2.6,4.15) .. (0,4.5) -- cycle;
+  % 横贯弧
+  \draw[very thick] (0,4.5) .. controls (2.6,4.15) and (5.2,3.85) .. (8,3.6);
+  \draw[very thick] (0,1.0) .. controls (2.6,1.4) and (5.2,1.75) .. (8,2.1);
+  % 尾线
+  \draw[thick,dashed] (8,3.6) .. controls (8.6,4.0) and (9.1,4.35) .. (9.5,4.65);
+  \draw[thick] (8,2.1) .. controls (8.6,2.3) and (9.1,2.5) .. (9.5,2.65);
+  \node[right] at (9.55,4.65) {$L_m$};
+  \node[right] at (9.55,2.65) {$L_n$};
+  % 端点
+  \fill (8,3.6) circle (2pt); \fill (8,2.1) circle (2pt);
+  \node[below right] at (8.02,3.55) {\scriptsize $p_m$};
+  \node[below right] at (8.02,2.05) {\scriptsize $p_n$};
+  \draw[fill=white] (0,4.5) circle (2pt); \draw[fill=white] (0,1.0) circle (2pt);
+  \node[left] at (-0.08,4.5) {\scriptsize $q_m$};
+  \node[left] at (-0.08,1.0) {\scriptsize $q_n$};
+  % 弧与胞腔标注
+  \node at (1.1,4.78) {$A_m$};
+  \node at (1.1,0.68) {$A_n$};
+  \node at (4,2.75) {\footnotesize 层胞腔（有界）};
+\end{tikzpicture}
