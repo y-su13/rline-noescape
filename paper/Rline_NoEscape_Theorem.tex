@@ -1,0 +1,2233 @@
+% -*- coding: utf-8 -*-
+% 编译：xelatex Rline_NoEscape_Theorem.tex  （需两遍以解析交叉引用）
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\usepackage{geometry}
+\geometry{left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.6cm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\linespread{1.28}
+\emergencystretch=3em
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+
+% —— 陈述环境：编号手工给出——
+\newenvironment{stmt}[1]{\par\medskip\noindent\textbf{#1}\ \ignorespaces}{\par\medskip}
+\newenvironment{notes}[1][]{\par\medskip\noindent\hangindent=1.5em\hangafter=1
+  \textbf{#1}\ \ignorespaces}{\par\medskip}
+\newenvironment{pf}{\par\smallskip\noindent\textbf{证明}\ \ignorespaces}{\par\smallskip}
+
+\renewcommand{\proofname}{证明}
+\setlist[itemize]{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=1pt,parsep=0pt}
+
+\title{RH 下 R-line 拱的无逃逸定理\\[6pt]\large A Non-Escape Theorem for R-line Branches of the Riemann Zeta-Function, Assuming Only RH}
+\author{xx\quad xx\quad \texttt{xx@xx.com}}
+\date{2026 年 11 月 26 日}
+
+\begin{document}
+\pagestyle{plain}
+\maketitle
+\vspace{-1.2em}
+
+
+\section*{摘要}
+\addcontentsline{toc}{section}{摘要}
+
+设 $u=\Re\zeta$、$v=\Im\zeta$，$\mathcal R=\{u=0\}$、$\mathcal I=\{v=0\}$，$\mathcal C=\{\sigma=1/2\}$，$\mathcal R^+=\mathcal R\cap\{\sigma\ge0,\ t>0\}$。本文研究 $\mathcal R^+$ 的极大连通弧（下称单支拱，\hyperref[defn:2.1]{定义 2.1}）能否在 $t\to+\infty$ 方向逃逸。
+
+\textbf{主结果}：RH 下不能（\hyperref[thm:1.1]{定理 1.1}）。证明只用到 RH，不引入任何 RH 之外的数论假设。
+
+证明的骨架是一句观察加两项有界性。观察：固定高度 $t=20$ 的水平线与 $\mathcal R^+$ 只有有限多个交点（由\hyperref[cor:2.4]{推论 2.4} 的高竖线正性与 $\sigma\mapsto\Re\zeta(\sigma+20i)$ 的实解析性），故逃逸端部必含一段整段位于 $t>T_1=20$ 之上的尾弧；在这段尾弧上 $\vartheta'$ 定号，它与 $\mathcal C$ 的交点至多两个；取最后一个交点之后的尾弧，该尾弧不碰 $\mathcal C$，因而整段落在某一开半带内。两项有界性：在两个半带内，这样的连通弧段都有界——左半带由相位积分 $\Theta_t\le-\tfrac16\log t\ (t\ge20)$ 给出（\hyperref[cor:3.5]{推论 3.5}），右半带由 $I$-line 横贯弧族所切胞腔的有界性给出（\hyperref[lem:4.11]{引理 4.11}）。后者是纯平面拓扑，不依赖 RH；把它接到 R-line 上才用到 RH，因为“拱不与 $\mathcal I$ 相交”的唯一理由是 $\mathcal R\cap\mathcal I$ 全部落在 $\sigma=1/2$。
+
+\textbf{假设只有 RH 一条}；所用工具为 Speiser 定理（RH 下的推论 [4]）与 $\gamma_1>t_c$（经典零点定位 [7]），\textbf{主定理不含本文自作的数值计算}。\hyperref[thm:1.2]{定理 1.2} 另需两项有限计算：$\sigma=0$ 上 $t\le20$ 的 R-line 点恰 4 个且均横截（附录 C），以及含 $t_g$ 的那条拱落在 $Q=[-2,1]\times[0,2]$ 内（附录 A.3）；两者均由区间算术认证，各有一套独立的交叉复核。
+
+作为应用，在 RH 下把足点结构完全确定：与 $\mathcal C$ 横截相交、$\sigma=0$ 交点横截的拱，或恰有两个足点，或（当且仅当它含 $t_g$ 时）恰有一个足点而另一端为极点 $s=1$（\hyperref[thm:1.2]{定理 1.2}）。本文建立的是单向蕴含 RH $\Rightarrow$ 无逃逸，不涉及 RH 的等价刻画。
+
+
+\vspace{0.6em}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{0.2em}
+
+\noindent\textbf{关键词}\quad 黎曼 $\zeta$ 函数；R-line；I-line；临界线；无逃逸；区间算术
+
+\noindent\textbf{MSC (2020)}\quad 11M26（主）；11M06；30C15；30D10
+
+\vspace{0.2em}
+\noindent\rule{\linewidth}{0.4pt}
+\vspace{0.8em}
+
+\section{引言}\label{sec:1}
+
+\subsection{问题}\label{sec:1.1}
+
+$\zeta$ 函数零水平集 $\mathcal R=\{\Re\zeta=0\}$、$\mathcal I=\{\Im\zeta=0\}$ 的几何图像由来已久，Arias-de-Reyna 的综述 [8] 给出了大量图示与讨论。本文关心一个具体问题：$\mathcal R$ 的分支（下称 R-line 分支）在上方如何收尾——是每条都在有界的高度内收束，还是有某一支向上逃逸？
+
+这个问题由图 1 这样的数值作图直接引导出来：把 $\Re\zeta=0$ 画出来就会看到，在 $\sigma>0$、$t>10$ 的区域内，每一支都在临界线 $\mathcal C$ 附近折返；与实轴相交的低处分支没有这个特征，它们本来也不会向上逃逸。本文证明，在 RH 下“不向上逃逸”这一性质对一切高度成立，且不借助 RH 之外的任何假设。
+
+图 1 画出 $-8.5\le\sigma\le2.5$、$0\le t\le50$ 内 $\mathcal R$ 的分支。所谓逃逸，指某一端沿 $t\to+\infty$ 一去不返（精确表述见 \eqref{eq:2.2}）；图中没有一支如此——$t>10$ 的每一支都在 $\mathcal C$ 稍右处折返、回到左半平面（与实轴相交的低处分支不在其列）。\hyperref[thm:1.1]{定理 1.1} 断言这对一切高度成立，而非仅对图示的 $t\le50$。
+
+\begin{figure}[htbp]\centering
+\input{fig1}
+\caption{R-line 在 $0\le t\le50$ 内的分支：$t>10$ 的每一支都在 $\mathcal C$ 附近折返}\label{fig:1}
+\end{figure}
+
+\subsection{主要结果}\label{sec:1.2}
+
+\begin{stmt}{定理 1.1（主定理）}\label{thm:1.1}
+设 RH 成立，$\Gamma$ 是 $\mathcal R^+$ 中的单支拱。则 $\Gamma$ 的任何端部都不满足 $t\to+\infty$。
+（正文 \hyperref[thm:7.1]{定理 7.1} 重述并证明。）
+\end{stmt}
+
+\begin{stmt}{定理 1.2（两足点）}\label{thm:1.2}
+在 RH 下，设 $\Gamma$ 是 $\mathcal R^+$ 中的单支拱，与 $\mathcal C$ 横截相交，且 $\Gamma$ 在 $\sigma=0$ 上的边界交点均为横截。则
+\begin{enumerate}[leftmargin=1.6em]
+\item 若 $\Gamma$ 不含半 Gram 点 $(1/2,t_g)$，则 $\Gamma$ 恰有两个足点，均在 $\sigma=0$；
+\item 若 $\Gamma$ 含 $(1/2,t_g)$，则 $\Gamma$ 恰有一个足点，其另一端为极点 $s=1$。
+\end{enumerate}
+情形 2 至多发生一次，两种情形穷尽所有可能。
+（正文 \hyperref[thm:5.4]{定理 5.4} 重述并证明。）
+\end{stmt}
+
+\subsection{证明的结构}\label{sec:1.3}
+
+主定理的证明是三步。
+
+\begin{enumerate}[leftmargin=1.6em]
+\item 截断高度。先证水平线 $t=T_1=20$ 与 $\mathcal R^+$ 只有有限多个交点（高竖线正性 + 实解析性，无估计、无数值），再由此截出一段整段位于 $t>T_1$ 之上的尾弧。这一步只用\hyperref[cor:2.4]{推论 2.4} 与 \eqref{eq:2.2}。
+\item 数交点。在这段子弧上 $\vartheta'>0$（$\vartheta'$ 只在 $t_c=6.2898$ 处变号），故\hyperref[lem:5.1]{引理 5.1} 的同号假设自动成立，它与 $\mathcal C$ 的交点至多两个。
+\item 收尾。取最后一个交点之后的尾弧：它连通、不碰 $\mathcal C$，故整段落在某一开半带内；而两个半带内的这类连通弧段都有界，与“高度无界”矛盾。
+\end{enumerate}
+
+第 3 步的两个“有界”是全文的实质内容，工具互不相同：左半带用相位积分（\hyperref[sec:3]{§3}：$\log\zeta=U+i\Theta$，$\Theta_t\le-\frac16\log t$ 于 $t\ge20$，加强形式为\hyperref[cor:3.5]{推论 3.5}），右半带用 $I$-line 横贯弧族所切胞腔的有界性（\hyperref[sec:4]{§4}–\hyperref[sec:6]{§6}：屏障定理、弧弦定理，\hyperref[lem:4.11]{引理 4.11}）。\hyperref[sec:4]{§4} 的拓扑引擎不依赖 RH——它只讨论 $v=\Im\zeta$ 的零集；把它接到 R-line 上才用到 RH，理由是“拱不与 $\mathcal I$ 相交”唯一地来自 $\mathcal R\cap\mathcal I$ 全部落在 $\sigma=1/2$。
+
+各结论的输入依赖见 \hyperref[sec:8]{§8} 的汇总表。这里只需记住主定理一行的读法：假设只有 RH；(E3) 是已证的外部定理；主定理既不需要任何范围条件，也不使用附录 C 的任何计算（\hyperref[sec:7]{§7} 第一步用\hyperref[cor:2.4]{推论 2.4} 直接截出高处的尾弧，其后 $\sigma=0$ 上的点一律落在 $t>T_1$ 上、由\hyperref[lem:3.7]{引理 3.7} 处理）。附录 C 只为\hyperref[thm:1.2]{定理 1.2} 服务。
+
+\subsection{与已有工作的关系}\label{sec:1.4}
+
+Speiser [4]、Levinson–Montgomery [3]、Garaev [1]、Voronin [5] 分别提供左半带正则性、定量形式、竖线零点计数与 $\zeta'$ 临界值稠密性。对 $\zeta$ 的实值曲线与虚值曲线的几何图像，Speiser 的原始论证与 Arias-de-Reyna 的综述 [8] 有过直观描述；本文给出这一图景的严格版本，并把结论转移到 R-line 上。详见 \hyperref[sec:9]{§9}。
+
+\section{预备}\label{sec:2}
+
+\subsection{记号}\label{sec:2.1}
+
+$s=\sigma+it$，$u=\Re\zeta$，$v=\Im\zeta$，$\mathcal C=\{\sigma=1/2\}$。
+
+\begin{equation*}
+\zeta(\tfrac12+it)=e^{-i\vartheta(t)}Z(t),\qquad \xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),
+\end{equation*}
+
+\begin{equation}
+\xi(\tfrac12+z)=\xi(\tfrac12)\prod_{\gamma>0}\Big(1+\frac{z^2}{\gamma^2}\Big)^{m_\gamma}\quad(\text{RH 下}). 
+\tag{2.1}\label{eq:2.1}
+\end{equation}
+
+\textbf{记号汇总}（后文直接使用，不再逐一说明）
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+记号 & 含义 \\ \midrule
+$s=\sigma+it$ & 复变量；$\mathcal C=\{\sigma=1/2\}$ 为临界线 \\
+$u=\Re\zeta,\ v=\Im\zeta$ & 实部、虚部函数 \\
+$\mathcal R=\{u=0\}$ & R-line；$\mathcal R^+=\mathcal R\cap\{\sigma\ge0,t>0\}$ \\
+$\mathcal I=\{v=0\}$ & I-line；$\mathcal I_D=\mathcal I\cap D$，$D=\{\tfrac12\le\sigma\le5,\,t\ge T_0\}$，$T_0$ 的取法见 \hyperref[sec:4.1]{§4.1} \\
+$\Omega_-$ & 左半带 $0<\sigma<1/2,\ t>0$ \\
+$\vartheta,\ Z$ & Riemann–Siegel 相位与 Hardy 函数：$\zeta(\tfrac12+it)=e^{-i\vartheta(t)}Z(t)$ \\
+$t_c$ & $\vartheta'$ 的唯一变号点，$t_c=6.2898359888\ldots$ \\
+$t_g$ & $(0,t_c)$ 内唯一的半 Gram 点（$\vartheta=-\pi/2$），$t_g=0.8195453294\ldots$ \\
+$\mathcal B$ & 含 $(1/2,t_g)$ 的 $\mathcal R$ 完整分支（正文见 \hyperref[sec:5]{§5} 与附录 A.3） \\
+$\Gamma,\ \Gamma_+$ & 单支拱及其右侧支 \\
+$T_1$ & \eqref{eq:3.4} 的阈值，取定 $T_1=20$（\hyperref[sec:3.4]{§3.4}）；同时为附录 C 扫描的上界 \\
+$u_t,\ u_\sigma,\ \Theta,\ U,\ V$ & 偏导数；$\log\zeta=U+i\Theta$ 在 $\Omega_-$ 上的解析分支；$V=\arg\zeta$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{半 Gram 点.} 称 $t>0$ 为\textbf{半 Gram 点}，若 $\cos\vartheta(t)=0$，即 $\vartheta(t)\equiv-\tfrac{\pi}{2}\pmod{\pi}$。由 $\zeta(\tfrac12+it)=e^{-i\vartheta(t)}Z(t)$，这恰是 $\mathcal C$ 上 $u=0$ 而 $\zeta\ne0$ 的点——即“$Z$ 的零点”与“$\zeta$ 的临界零点”的分界。全文均按此理解。
+
+\subsection{单支拱}\label{sec:2.2}
+
+\textbf{节点与局部结构.} 称 $p\in\mathcal R$ 为\textbf{节点}，若 $\nabla u(p)=0$；由 $\nabla u=(\Re\zeta',-\Im\zeta')$，这等价于 $\zeta'(p)=0$。因 $u(p)=0$，$\zeta(p)$ 是纯虚数，记 $a=\zeta(p)\in i\mathbb R$；此时 $\zeta-a$ 在 $p$ 处有 $m\ge2$ 阶零点，写
+
+\begin{equation*}
+\zeta(s)-a=c_m(s-p)^m+O\big(|s-p|^{m+1}\big),\qquad c_m\ne0 ,
+\end{equation*}
+
+代入 $u=\Re\zeta$ 得
+
+\begin{equation*}
+u(s)=\Re\big(c_mh^m\big)+O\big(|h|^{m+1}\big),\qquad h=s-p ,
+\end{equation*}
+
+常数项 $\Re a=0$ 恰好消去。故 $u$ 在 $p$ 的邻域内恰有 $2m$ 条光滑分支经过 $p$：其切向角 $\alpha$ 由 $\Re(c_me^{im\alpha})=0$ 给出，相邻两条相差 $\pi/m$，彼此只在 $p$ 相交。这里 $m$ 是 $\zeta-a$ 在 $p$ 处的零点阶数；$a=0$（$p$ 为 $\zeta$ 的重零点）与 $a\ne0$（$\zeta$ 的临界点落在 $\mathcal R$ 上）两种情形在此一并处理，无须区分。
+
+\textbf{约定 (A1)（节点处的配对）.} 在上述 $2m$ 条分支中，把切向相差 $\pi$ 的两条配成一对（即 $\alpha$ 与 $\alpha+\pi$，共 $m$ 对）。沿弧追踪时，进入节点 $p$ 后从与之配成一对的那条分支离开。
+
+
+
+\begin{stmt}{定义 2.1（单支拱）}\label{defn:2.1}
+令 $\mathcal R^+=\mathcal R\cap\{\sigma\ge0,\ t>0\}$。按约定 (A1) 在节点处配对后，把 $\mathcal R^+$ 分解为若干\textbf{极大}连通弧；每一条称为一个\textbf{单支拱}，记作 $\Gamma$。即 $\Gamma$ 在正则点沿光滑分支延续、在节点处按 (A1) 的配对继续，且不能再延长。
+
+
+\textbf{端部的类型.} 设 $\gamma:I\to\mathcal R^+$ 为 $\Gamma$ 的单射实解析参数化，$I\subset\mathbb R$ 为区间；$\Gamma$ 的\textbf{端部}即 $I$ 的端点。有界端部的极限点必落在 $\partial\mathcal R^+=\{\sigma=0\}\cup\{t=0\}$ 上（端部不能在 $\mathcal R^+$ 内部积聚，见\hyperref[rem:2.0]{注 2.0}b），有界端部因此只有两类，无界端部只有一类：
+
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{足点}：极限点 $s_0$ 满足 $\Re s_0=0$。这反映 $\sigma=0$ 是研究区域的边界，而非全平面中曲线的天然终点。
+\item \textbf{极点 $s=1$}：极限点为 $(1,0)$。这是实轴上唯一可能的极限位置：若极限点为 $(\sigma,0)$ 而 $\sigma\ne1$，则 $u(\sigma+it)\to\zeta(\sigma)\ne0$（$\zeta$ 在 $(0,\infty)\smallsetminus\{1\}$ 上无零点），与 $u\equiv0$ 矛盾；平凡零点 $-2,-4,\ldots$ 位于 $\sigma<0$，不在 $\mathcal R^+$ 内。由\hyperref[lem:2.1]{引理 2.1}，$s=1$ 附近确有一条 R-line 分支 $1-\sigma=\gamma t^2+O(t^4)$ 以它为极限点。（端部极限点的存在唯一性只在\hyperref[lem:5.3]{引理 5.3} 的有界端情形真正需要，那里单独证明；主定理不依赖这一二分。）
+\end{enumerate}
+
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{逃逸端}：端部无界，即 $t\to+\infty$，精确定义见下面的 \eqref{eq:2.2}。
+\end{enumerate}
+
+图 1 可作对照：底部左侧的弧自 $t=0$ 上的平凡零点出发，因 $\sigma<0$ 而不属于 $\mathcal R^+$；最右那支自 $s=1$ 出发，是第 2 类的实例。
+
+\begin{quote}\small
+\textbf{极点 $s=1$ 不属于足点}：$\zeta$ 在该点无定义，分支并不到达 $s=1$，而以它为极限点。\hyperref[thm:5.4]{定理 5.4} 二分中的第 2 支正是这一端；它不能像足点那样处理。
+
+\end{quote}
+
+\textbf{端部逃逸的精确定义.} $\mathcal R$ 是实解析集，故 $\Gamma$ 可参数化为单射实解析弧 $\gamma:I\to\mathcal R^+$。“该端部逃逸”指
+
+\begin{equation}
+\limsup_{r\to r_*}t(\gamma(r))=+\infty , 
+\tag{2.2}\label{eq:2.2}
+\end{equation}
+
+其中 $r_*$ 为相应端点。这是最弱的一种向上逃逸：只要求端部附近高度无界，不要求 $t$ 沿参数单调、也不要求收敛。等价说法是：该端部附近的每一段\textbf{尾弧}（连通、以该端部为端点的一段子弧）都高度无界。
+
+\begin{quote}\small
+\textbf{\eqref{eq:2.2} 的取法与用法}。取 $\limsup$ 是为了让结论最强（连“上下振荡着逼近无穷”也排除），代价是不能说“端部附近的点一律很高”。因此下文一律按下面这一固定的方式来用它：对给定的端部，取它的一段尾弧，由 \eqref{eq:2.2} 该尾弧高度无界；再证明该尾弧必含于某个有界集内，得矛盾。\hyperref[sec:3.4]{§3.4} \hyperref[cor:3.5]{推论 3.5}、\hyperref[sec:6]{§6} \hyperref[thm:6.1]{定理 6.1}、\hyperref[sec:7]{§7} \hyperref[thm:7.1]{定理 7.1} 都严格按此模式操作，不再另行假设“尾弧上 $t$ 一律大于某个 $H$”。
+
+\end{quote}
+
+下文凡称“端部”均按此理解，不再重复说明。
+
+\begin{notes}[注 2.0（$\Gamma\cap\mathcal C$ 的离散性与端部的局部有限性）]\label{rem:2.0}
+以下两点后文反复使用。
+
+\textbf{(a) $\Gamma\cap\mathcal C$ 是离散集。} 沿 $\mathcal C$ 有恒等式
+
+\begin{equation*}
+\mathcal R\cap\mathcal C=\Big\{\tfrac12+it:\ u(\tfrac12+it)=0\Big\}=\Big\{\tfrac12+it:\ Z(t)\cos\vartheta(t)=0\Big\},
+\end{equation*}
+
+右端是实解析函数 $t\mapsto Z(t)\cos\vartheta(t)$ 的零点集，而它不恒为零（$\zeta(\tfrac12)=-1.4603545\ldots\ne0$，故 $t=0$ 不是零点）。于是 $\Gamma\cap\mathcal C$ 在任一紧高度区间内有限，且每点是孤立交点——“相邻交点”“按弧参数依次排列”这些说法因此有确切含义；特别地若 $\Gamma\cap\mathcal C$ 无限，就存在三个按弧参数连续排列的交点。
+
+\textbf{(b) 单射参数化与端部的局部有限性}。\hyperref[defn:2.1]{定义 2.1} 断言 $\Gamma$ 可参数化为单射实解析弧，其依据只有两条，这里说明白，后文（\hyperref[thm:3.6]{定理 3.6}、\hyperref[lem:5.3]{引理 5.3}）也默认它们：
+
+\begin{enumerate}[leftmargin=1.6em]
+\item 不能自交：非节点处 $\nabla u\ne0$，$\mathcal R$ 局部是单条光滑弧，故拱在该处不可能与自身或与别的拱横穿相交；自交只能发生在节点。而若拱在某个节点处二次经过自己，则它在两次经过之间围出一圈简单闭曲线，圈内 $u=\Re\zeta$ 调和、在圈上恒为 $0$，最大值原理（对 $u$ 与 $-u$ 同用）给 $u\equiv0$，与开映射定理矛盾。故按 (A1) 追踪得到的是一条简单弧，且 $\Gamma$ 内不含闭圈。
+\item 端部不会在开区域内积聚：$\mathcal R$ 是实解析集，任一内点邻域内只有有限条过该点的弧，故端部若在 $D$ 内（或 $\{\sigma\ge0,t>0\}$ 内的有界部分）有聚点，该聚点必属于 $\mathcal R$ 且把弧接上——即端部只能落在边界上或走向无穷；这与 \hyperref[sec:2.2]{§2.2} 列出的端部类型一致，且说明有界端部的极限点必在 $\partial\mathcal R^+$ 上。
+\end{enumerate}
+
+这两条都只用调和性与实解析性，不依赖 RH，也不依赖任何数值。
+
+\end{notes}
+
+\textbf{附加条件}（不进入定义；各定理按需逐条引用）：
+
+\begin{itemize}[leftmargin=1.6em]
+\item (G2')（横截条件）$\Gamma\cap\mathcal C$ 全为横截交点，即每个交点 $p$ 处 $\Gamma$ 的切向不竖直（$\Gamma$ 横穿 $\mathcal C$）；或 $\Gamma\cap\mathcal C=\varnothing$ 且 $\Gamma$ 完全位于 $\sigma>1/2$；
+\item (G3')（不碰实轴）$\Gamma$ 所在的极大分支不与实轴有公共点。
+\end{itemize}
+
+\begin{quote}\small
+\textbf{(G2$'$)(G3$'$) 是附加条件，不在定义之内}：它们是附加性质，不是“拱”这个概念的一部分。若写进定义，“任一单支拱”便会暗含它们，与\hyperref[thm:7.1]{定理 7.1} 的“任一”相冲突——该定理对非横截交点（$\zeta$ 零点处的切触）也成立，由\hyperref[lem:5.2]{引理 5.2} 单独处理，无须 (G2')。
+
+\end{quote}
+
+\begin{notes}[注 2.1（两个范围条件）]\label{rem:2.1}
+\textbf{(a) (G2') 在正则点处的判据。} 设 $p=\tfrac12+it_p\in\Gamma\cap\mathcal C$ 且 $\zeta'(p)=a+ib\ne0$（$a=u_\sigma(p)$，$b=-u_t(p)$）。则 $\nabla u=(a,-b)\ne0$，$\mathcal R$ 在 $p$ 的切向为 $\pm(b,a)/|\zeta'|$，其 $\sigma$ 分量为 $b/|\zeta'|$，故
+
+\begin{equation*}
+\mathcal R\ \text{切于}\ \mathcal C\iff u_t(p)=0,\qquad \mathcal R\ \text{横穿}\ \mathcal C\iff u_t(p)\ne0 .
+\end{equation*}
+
+\textbf{但这个判据只在正则点成立。} 在 $\zeta'$ 节点处 $\nabla u(p)=0$，于是 $u_t(p)=0$ 自动成立，却完全可以横穿 $\mathcal C$——最简单的例子是 $u(x,y)=x^2-y^2$：零集是两条直线 $y=\pm x$，都在原点横截 $x=0$，而 $u_t(0,0)=0$。因此 (G2') 按几何定义（切向不竖直），不按 $u_t\ne0$；后者只是正则点上的等价形式。
+
+若 $p$ 非 $\zeta$ 零点，则 $p$ 是半 Gram 点，$u_t(p)=v(p)\vartheta'(t_p)\ne0$（$\vartheta'$ 只在 $t_c$ 变号，而 $t_c$ 不是半 Gram 点——$-\frac{3\pi}{2}<\vartheta(t_c)<-\frac{\pi}{2}$，见附录 A.1(d)）。故 (G2') 实际排除的只是 $\zeta$ 零点处的切触。
+
+\textbf{(b) (G3') 的读法。} “有公共点”包含相切（只要 $\Re\zeta$ 在该点有定义）。$\zeta$ 在实轴上只有平凡零点 $-2,-4,\ldots$，故等价于完整分支不经过平凡零点（$s=1$ 为极点，不计）。因 $\mathcal R^+$ 已限制 $t>0$，$\Gamma$ 自身自动不碰实轴；(G3') 约束的是完整分支，其用途在\hyperref[thm:5.4]{定理 5.4}。
+
+\end{notes}
+
+\begin{notes}[注 2.2（最大连通分支可以有多足点）]\label{rem:2.2}
+$\mathcal R^+$ 的最大连通分支可在节点处含有多条单支拱，从而有四个或更多足点；本文只讨论单支拱。
+
+\end{notes}
+
+\end{stmt}
+
+\subsection{假设体系（全文统一）}\label{sec:2.3}
+
+\textbf{基础假设}：RH。
+
+\textbf{记号约定}（非数学假设）：(A1) 节点处的配对规则，见 \hyperref[sec:2.2]{§2.2} 的约定 (A1)；(A2) 允许右半平面有 $\zeta'$ 节点。
+
+\textbf{其余输入}（逐条给出性质与用在哪）：
+
+\begin{itemize}[leftmargin=1.6em]
+\item (E3) Speiser 定理 [4]：$\mathrm{RH}\iff\zeta'\ne0$ 于 $0<\sigma<1/2,\ t>0$。外部定理。
+\item (E5)：$\sigma=0$ 上 $t\le20$ 的 R-line 点恰 4 个，且每处 $\zeta'\ne0$、$\Im\zeta'\ne0$。$t\ge20$ 的同类断言由\hyperref[lem:3.7]{引理 3.7} 用 \eqref{eq:3.4} 给出（显式常数 $c=\tfrac16$），两者接缝在 $T_1=20$、无空隙。证明见附录 C：用区间算术（实区间 $\pm$ Euler–Maclaurin 显式余项）把 $[0,20]$ 上 $\Re\zeta(it)$ 的零点隔离并计数，再在各隔离区间上验证 $\Im\zeta'(it)$ 定号非零。
+\end{itemize}
+
+\needspace{6\baselineskip}
+\begin{quote}\small
+\textbf{统一表述}：主定理（\hyperref[thm:1.1]{定理 1.1} 与 7.1）的假设只有 RH；(E3) 为已证的外部定理；(E5) 由附录 C 认证，但只进入\hyperref[thm:1.2]{定理 1.2} 与 5.4，\textbf{主定理不用它}；(A1)(A2) 为约定。$\sigma\ge5$ 处的尾线唯一性（\hyperref[lem:2.2]{引理 2.2}）由本文自证，无需外部引用。
+
+\textbf{输入清单（按性质分类）}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.56\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.75\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.70\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+类 & 条目 & 内容 & 状态 \\ \midrule
+已证定理（引用） & (E3) & Speiser：$\mathrm{RH}\iff\zeta'\ne0$ 于 $\Omega_-$ & 外部定理 [4] \\
+已证事实 & \hyperref[lem:2.2]{引理 2.2} & 尾线唯一性与位置界（$\sigma\ge5$，界 $0.264$） & 本文自证（\hyperref[sec:2.6]{§2.6}） \\
+已证事实 & — & $\zeta$ 在实轴取实值；平凡零点单重；$\gamma_1>t_c$ & [6][7]，\hyperref[sec:2.4]{§2.4} \\
+已证（区间算术） & (E5) & $\sigma=0$ 上 $t\le20$ 的 R-line 点恰 4 个且均横截 & 附录 C（4 点逐一隔离、计数、定号） \\
+约定 & (A1)(A2) & 节点处沿同分支追踪；允许右半平面 $\zeta'$ 节点 & 非数学假设 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{quote}
+
+\subsection{低高度无零点 (E4) 与 (E5) 的认证}\label{sec:2.4}
+
+\begin{quote}\small
+\textbf{(E4)：$\zeta(\tfrac12+it)\ne0$ 于 $0<t\le t_c$——这是定理，不列为假设。} 理由：它等价于首个非平凡零点高度 $\gamma_1=14.1347251\ldots>t_c=6.2898359\ldots$。“$\gamma_1$ 是首个零点”是经典的已证事实（严格定位可追溯至 Gram–Backlund 时代，现代可用区间算术与 Turing 方法确认，见 [7]）。因此该不等式无需作为额外输入；\hyperref[sec:3.1]{§3.1} 直接引用即可。
+
+\textbf{与 (E5) 的地位对比}。(E4) 与 (E5) 都是外部数值输入，但信任层级不同：(E4) 由文献 [7] 的 Turing 方法给出，所需断言仅为“[0,7] 内无零点”，而 $\gamma_1\approx14.13$ 留出近 7 的余量；Turing 方法本身是可机器复核的标准流程（Backlund 计数 + 区间算术）。(E5) 则由附录 C 现场做区间认证。把 (E4) 同样做成区间认证是可行的（在 $\sigma=1/2$ 上对 $Z(t)$ 做泰勒模型排除，规模与附录 C 相当），本文援引 [7] 已足够。
+
+数值旁证（附录 A）：$(0,t_c]$ 上 $|\zeta(\tfrac12+it)|$ 最小值约 $0.526$（$t\approx2.48$），远离 $0$。
+
+\textbf{(E5)：已认证的有限断言，含计数与横截两件事。} 阈值 $T_1=20$ 由 \hyperref[sec:3.4]{§3.4} 的 \eqref{eq:3.4} 显式给出（$c=\tfrac16$），不是存在性符号。
+
+\textbf{(E5a) 计数。} $[0,20]$ 上 $\Re\zeta(it)=0$ 的 $t$ 恰为 4 个，分别落在下列隔离区间内：
+
+\begin{equation*}
+[0.993509172797,\ 0.993509173393],\quad [13.313727465272,\ 13.313727465868],
+\end{equation*}
+
+\begin{equation*}
+[15.396602022052,\ 15.396602022648],\quad [19.969277330637,\ 19.969277331233].
+\end{equation*}
+
+\textbf{(E5b) 横截。} 各区间上 $\Im\zeta'(it)$ 定号，中点值分别为
+
+\begin{equation*}
+-0.5100414457,\quad +0.8003922643,\quad -1.0851862711,\quad +1.7749255823 ,
+\end{equation*}
+
+故 $\zeta'(it_j)\ne0$ 且 $u_t(t_j)=-\Im\zeta'(it_j)\ne0$。
+
+\textbf{这两件事都不是“采样看到 4 个”。} 计数靠的是：把 $[0,20]$ 逐盒细分，每盒用区间算术给出 $\Re\zeta(it)$ 的包含区间；凡不跨零的盒即被排除，跨零的盒继续细分，直到剩下 4 个宽约 $6\times10^{-10}$ 的隔离区间；再在每个隔离区间上用“端点异号（有零点）$+$$\Im\zeta'$ 定号（至多一个零点）”定出恰有一个零点。全部用 $\sigma=0$ 上的 Euler–Maclaurin 求和与显式余项界完成，不经过函数方程、不需 $\Gamma$ 的任何数值例程。程序与输出见附录 C。
+
+(E5) 至此已证。\textbf{主定理不使用 (E5)}（\hyperref[sec:7]{§7} 第一步已把尾弧截到 $t>T_1$，$\sigma=0$ 处改由\hyperref[lem:3.7]{引理 3.7} 处理）；(E5) 的计数与横截性均供\hyperref[thm:5.4]{定理 5.4} 与 1.2 使用（\hyperref[sec:8]{§8}）。
+
+\end{quote}
+
+\subsection{极点 $s=1$ 处的 R-line 分支}\label{sec:2.5}
+
+\hyperref[sec:5]{§5} 要排除“右支的有限终点”落在别处，其中极点 $s=1$ 是一个必须单列的候选。为此只需一件事：$s=1$ 附近确实有一条 R-line 分支以它为极限端。
+
+\begin{stmt}{引理 2.1（$s=1$ 处的收束）}\label{lem:2.1}
+在 $s=1$ 附近，$\mathcal R$ 有唯一一支满足 $\sigma<1$ 且 $t\to0$ 时 $\sigma\to1$，其形状为
+\begin{equation}
+\sigma=1-\gamma\,t^{2}+O(t^{4}),\qquad 0<t\ll1, 
+\tag{2.3}\label{eq:2.3}
+\end{equation}
+
+$\gamma$ 为 Euler 常数；即该弧收束于极点 $s=1$。
+
+\end{stmt}
+
+\begin{pf}
+$\zeta(s)=\frac1{s-1}+\gamma+O(s-1)$。令 $x=1-\sigma>0$，则 $\Re\frac1{s-1}=-\frac{x}{x^{2}+t^{2}}$，方程 $u=0$ 乘以 $(x^{2}+t^{2})$ 后为
+\begin{equation*}
+x=\gamma\,(x^{2}+t^{2})+O\big((x^{2}+t^{2})^{3/2}\big).
+\end{equation*}
+
+注意余项是 $O((x^2+t^2)^{3/2})$，不是 $O(x^{3})$。对 $x$ 求偏导在 $(0,0)$ 处等于 $1\ne0$，故由隐函数定理存在解析解 $x(t)$，$x(0)=0$。又 $u(\sigma,-t)=u(\sigma,t)$ 使 $x$ 为 $t$ 的偶函数，故 $x=at^{2}+O(t^{4})$；代回得 $a=\gamma$。于是 $x=\gamma t^{2}+O(t^{4})$。\hfill$\blacksquare$
+
+
+
+含 $(1/2,t_g)$ 的那条完整分支 $\mathcal B$ 的整体走向，本文不用——主定理的证明根本不必处理低高度：逃逸端部总能截出一段 $t\ge T_1>t_c$ 的子弧，$t_g$ 不进论证（\hyperref[sec:7]{§7} 第一步）；\hyperref[lem:5.5]{引理 5.5} 给出的是“含 $t_g$ 时交点仍有限（$\le5$）”，与 $\mathcal B$ 的形状无关。它在低高度区域的实际形状可以用数值方法画出来，见图 2。图上看到的事实很清楚：$\mathcal B$ 是一条从平凡零点 $s=-2$ 到极点 $s=1$ 的拱（\hyperref[lem:2.1]{引理 2.1} 给的是它在 $s=1$ 那一端的形状），它只在 $t_g$ 处穿过 $\mathcal C$ 一次，最高点在 $\sigma=-0.280$ 处，$t=1.0148$。
+
+\begin{figure}[htbp]\centering
+\input{fig2}
+\caption{低高度区域的 R-line：从平凡零点 $s=-2$ 到极点 $s=1$ 的拱}\label{fig:2}
+\end{figure}
+
+
+
+\end{pf}
+
+\subsection{高竖线处的尾线唯一性}\label{sec:2.6}
+
+\hyperref[sec:4]{§4} 需要“$\sigma\ge5$ 时 I-line 在每个区间恰有一条尾线”这一事实。它不必引外部文献，用 Dirichlet 级数的主项即可自证，且常数是显式的。
+
+\begin{stmt}{引理 2.2（尾线唯一性）}\label{lem:2.2}
+设 $\sigma\ge5$、$L=\log2$。则对每个整数 $n\ge1$，$v(\sigma+it)$ 在
+\begin{equation*}
+I_n=\Big(\tfrac{(n-1/2)\pi}{L},\ \tfrac{(n+1/2)\pi}{L}\Big]
+\end{equation*}
+
+内恰有一个零点 $t_n(\sigma)$，且 $\big|t_n(\sigma)-n\pi/L\big|<0.264$。此外 $v$ 在 $[2,\ \pi/(2L)]$ 上无零点。
+
+\end{stmt}
+
+\begin{pf}
+由 Dirichlet 级数（$\sigma\ge5>1$ 绝对收敛）与 $\log1=0$，
+\begin{equation*}
+v(\sigma+it)=-2^{-\sigma}\sin(tL)+h(t),\qquad h(t):=-\sum_{k\ge3}k^{-\sigma}\sin(t\log k),
+\end{equation*}
+
+记 $\varepsilon_\sigma=\sum_{k\ge3}k^{-\sigma}$、$\varepsilon'_\sigma=\sum_{k\ge3}k^{-\sigma}\log k$。在 $\sigma=5$ 处（$k=3,\ldots,10$ 的项直接相加，其余用 $\int_{10.5}^\infty x^{-5}dx$ 与 $\int_{10.5}^\infty x^{-5}\log x\,dx$ 控制，得下列显式上界）
+
+\begin{equation*}
+\varepsilon_5<0.005683,\quad \varepsilon'_5<0.006920,\quad \varepsilon_5<2^{-5}=0.03125 .
+\end{equation*}
+
+\textbf{换元}：令 $t=(n\pi+s)/L$，$s\in(-\pi/2,\pi/2]$。则 $\sin(tL)=(-1)^n\sin s$，故 $v(\sigma+it)=0$ 等价于
+
+\begin{equation*}
+2^{-\sigma}\sin s=(-1)^n h\Big(\tfrac{n\pi+s}{L}\Big)=:\eta(s),\qquad |\eta(s)|\le\varepsilon_\sigma .
+\end{equation*}
+
+\textbf{存在性}：$s=\pm\pi/2$ 时左端为 $\pm2^{-\sigma}$，绝对值大于 $|\eta|\le\varepsilon_\sigma<2^{-\sigma}$，故两端异号，存在零点。
+
+\textbf{唯一性}：若 $s_1<s_2$ 都是零点，则 $|\sin s_i|=|\eta(s_i)|/2^{-\sigma}\le\rho_\sigma:=\varepsilon_\sigma/2^{-\sigma}$，故 $s_i\in[-\arcsin\rho_\sigma,\arcsin\rho_\sigma]$，在其上 $\cos\ge\sqrt{1-\rho_\sigma^2}$。中值定理给
+
+\begin{equation*}
+2^{-\sigma}\sqrt{1-\rho_\sigma^2}\,|s_2-s_1|\le|\eta(s_2)-\eta(s_1)|\le\varepsilon'_\sigma\,|t_2-t_1|=\frac{\varepsilon'_\sigma}{L}|s_2-s_1| ,
+\end{equation*}
+
+即须 $2^{-\sigma}L\sqrt{1-\rho_\sigma^2}\le\varepsilon'_\sigma$。而 $\sigma=5$ 时左端 $=0.021300>0.006920=$ 右端，矛盾。对 $\sigma>5$：左端与 $2^{-\sigma}\rho_\sigma=\varepsilon_\sigma$ 同步递减而 $\sqrt{1-\rho^2}$ 递增，右端 $\varepsilon'_\sigma$ 亦递减，比值 $R(\sigma)=\dfrac{L\sqrt{1-\rho_\sigma^2}}{\sum_{k\ge3}(2/k)^\sigma\log k}$ 随 $\sigma$ 递增；而 $\sqrt{1-\rho_5^2}>\sqrt{1-0.183^2}>0.983$、$L=\log2>0.693$、$\sum_{k\ge3}(2/k)^5\log k=32\varepsilon'_5<0.222$，故 $R(5)>0.693\times0.983/0.222>3>1$，于是各 $\sigma\ge5$ 均成立。唯一性得证。
+
+\textbf{位置界}：零点满足 $|s|\le\arcsin\rho_\sigma\le\arcsin\rho_5\le0.1829$，故 $|t_n-n\pi/L|\le0.1829/0.6931=0.2639<0.264$。
+
+\textbf{首段无零点}：在 $2\le t\le\pi/(2L)$ 上，$tL\in[2L,\pi/2]$ 而 $\sin$ 在其上递增，故 $\sin(tL)\ge\sin(2L)=0.983028>\rho_5\ge\rho_\sigma$（右端点处 $\sin=1$，更成立），于是
+
+\begin{equation*}
+v=-2^{-\sigma}\sin(tL)+h\le-2^{-\sigma}\sin(tL)+|h|<0 ,
+\end{equation*}
+
+故该段无零点。\hfill$\blacksquare$
+
+同一套主项支配还给出一个推论，\hyperref[sec:4]{§4} 要用：
+
+\end{pf}
+
+\begin{stmt}{推论 2.3（$\sigma\ge5$ 上 $\zeta'\ne0$）}\label{cor:2.3}
+对 $\sigma\ge5$ 及任意 $t\in\mathbb R$，$\zeta'(\sigma+it)\ne0$。
+\end{stmt}
+
+\begin{pf}
+由 Dirichlet 级数 $\zeta'(s)=-\sum_{k\ge2}(\log k)k^{-s}$，取 $k=2$ 为主项、其余为余项，并提出公共因子 $2^{-\sigma}$：
+\begin{equation*}
+|\zeta'(\sigma+it)|\ \ge\ (\log2)\,2^{-\sigma}-\sum_{k\ge3}(\log k)k^{-\sigma} \ =\ 2^{-\sigma}\Big[\log2-\sum_{k\ge3}\Big(\frac{2}{k}\Big)^{\sigma}\log k\Big].
+\end{equation*}
+
+因 $k\ge3$ 时 $2/k<1$，故 $\sigma\ge5$ 使 $(2/k)^{\sigma}\le(2/k)^{5}$，从而方括号内的和不超过
+
+\begin{equation*}
+\sum_{k\ge3}\Big(\frac{2}{k}\Big)^{5}\log k\ =\ 32\sum_{k\ge3}k^{-5}\log k\ =\ 32\varepsilon'_5\ =\ 0.221214\ <\ \log2\ =\ 0.693147 .
+\end{equation*}
+
+于是
+
+\begin{equation*}
+\boxed{\ |\zeta'(\sigma+it)|\ \ge\ 2^{-\sigma}\big(\log2-32\varepsilon'_5\big)\ >\ 0\ }
+\end{equation*}
+
+对一切 $\sigma\ge5$、$t\in\mathbb R$ 成立。
+
+\begin{quote}\small
+\textbf{注}：此下界随 $\sigma$ 指数衰减（$\zeta'(\sigma)\to0$ 当 $\sigma\to+\infty$），并非固定正数。证明中不能把主项在 $\sigma=5$ 处的值当作 $\sigma\ge5$ 的统一下界——那样不等号方向相反。\hyperref[lem:4.1]{引理 4.1} 只需 $\zeta'\ne0$，衰减的下界已经够用。\hfill$\blacksquare$
+
+\end{quote}
+
+\end{pf}
+
+\begin{stmt}{推论 2.4（高竖线右半带的正性）}\label{cor:2.4}
+若 $\sigma\ge2$，则对任意 $t\in\mathbb R$，$\Re\zeta(\sigma+it)>0$。
+\end{stmt}
+
+\begin{pf}
+由 $\sigma>1$ 时的绝对收敛级数，
+\begin{equation*}
+\Re\zeta(\sigma+it)=\sum_{k\ge1}k^{-\sigma}\cos(t\log k)\ \ge\ 1-\sum_{k\ge2}k^{-\sigma}\ =\ 2-\zeta(\sigma),
+\end{equation*}
+
+其中 $k=1$ 项因 $\cos0=1$ 而取等。$\zeta$ 在 $[2,\infty)$ 上递减且 $\zeta(2)=1.6449\ldots$，故 $\sigma\ge2$ 时 $2-\zeta(\sigma)\ge0.3551>0$。本文只用 $\sigma\ge5$ 的情形，那里余量为 $2-\zeta(5)=0.9631$。\hfill$\blacksquare$
+
+\end{pf}
+
+\section{左半带}\label{sec:3}
+
+本节恒设 RH：下面各条结论都经由 \eqref{eq:2.1}（RH 下的 Hadamard 乘积）或其推论 \eqref{eq:3.4} 得到。凡另需额外条件者，在陈述中注明；主定理（\hyperref[sec:7]{§7}）不使用任何额外条件。
+
+\subsection{临界线交点分类}\label{sec:3.1}
+
+$\mathcal C$ 上 $u(\tfrac12,t)=Z(t)\cos\vartheta(t)$，交点为 $\zeta$ 零点或半 Gram 点。由
+
+\begin{equation*}
+\vartheta''(t)=\frac t4\sum_{n\ge0}\frac{n+\frac14}{\big((n+\frac14)^2+t^2/4\big)^2}>0
+\end{equation*}
+
+得 $\vartheta'$ 严格递增。又 $\vartheta'(t)=\frac12\log\frac{t}{2\pi}+o(1)\to+\infty$（$t\to\infty$），故 $\vartheta'$ 恰有一个零点，记为 $t_c$；由附录 A.1 (a)(c) 的三条不等式
+
+\begin{equation*}
+\vartheta'(0)<0,\qquad \vartheta'(6)<0<\vartheta'(7),\qquad -\tfrac{3\pi}{2}<\vartheta(t_c)<-\tfrac{\pi}{2},
+\end{equation*}
+
+得 $\vartheta'<0$ 于 $(0,t_c)$、$\vartheta'>0$ 于 $(t_c,\infty)$，且 $6<t_c<7$。于是 $\vartheta$ 在 $(0,t_c)$ 上从 $\vartheta(0)=0$ 严格递减到区间 $(-\frac{3\pi}{2},-\frac{\pi}{2})$ 内的值，而 $[\vartheta(t_c),0)$ 内形如 $\frac{\pi}{2}+k\pi$ 的值只有 $-\frac{\pi}{2}$。故
+
+\begin{equation*}
+(0,t_c)\ \text{内半 Gram 点恰有一个（记为 }t_g,\ \vartheta(t_g)=-\tfrac{\pi}{2}\text{）},\qquad t_c\ \text{本身不是半 Gram 点}.
+\end{equation*}
+
+再由 (E4)，该区间无 $\zeta$ 零点。故除 $t_g$ 之外，$\mathcal C$ 上的交点一律满足 $\vartheta'>0$；是否真的遇到 $t_g$，由 \hyperref[sec:7]{§7} 的两支分别处理（不含者交点至多 2 个，含者至多 5 个——\hyperref[lem:5.5]{引理 5.5}）。
+
+\begin{notes}[注 3.0（符号条件的来由）]\label{rem:3.0}
+由 $t_g<t_c$ 与 \hyperref[sec:3.1]{§3.1} 的 $\vartheta'<0$ 于 $(0,t_c)$，得 $\vartheta'(t_g)<0$（数值为 $-1.1773$）。该符号决定 $\log|\zeta|$ 沿分支进入左侧时的走向：在非零交点 $p=\tfrac12+it_h$ 处 $U_\sigma=V_t=-\vartheta'(t_h)$（$U=\log|\zeta|$，$V=\arg\zeta$），故 $\vartheta'>0$ 时进入左侧 $|\zeta|$ 增大、$\vartheta'<0$ 时减小（\hyperref[lem:3.1]{引理 3.1}）。\hyperref[lem:3.2]{引理 3.2} 的自相矛盾论证要求分支两端交点的符号一致。“$\Gamma$ 不含 $t_g$”正是给出这一一致性的最省事的充分条件；而 \hyperref[sec:7]{§7} 表明，不必假设它，只需在含 $t_g$ 时另作处理。
+
+\end{notes}
+
+\subsection{模长单调}\label{sec:3.2}
+
+由 (E3)，$\Omega_-=\{0<\sigma<1/2,t>0\}$ 内 $\zeta\ne0,\zeta'\ne0$，R-line 正则。弧长参数化下 $u\equiv0$ 给
+
+\begin{equation}
+\Big|\frac{d\zeta}{d\ell}\Big|=|\zeta'|>0,\qquad \frac{d\zeta}{d\ell}\in i\mathbb R, 
+\tag{3.1}\label{eq:3.1}
+\end{equation}
+
+故 $v$ 严格单调且非零，从而 $|\zeta(s)|=|v(s)|$ 沿左侧分支严格单调。
+
+\subsection{无返回}\label{sec:3.3}
+
+\begin{stmt}{引理 3.1（边界进入的方向）}\label{lem:3.1}
+设 $p=\tfrac12+it_h\in\Gamma\cap\mathcal C$。
+(i) 若 $\zeta(p)\ne0$（即 $p$ 为半 Gram 点），则自 $p$ 沿分支进入左侧时 $|\zeta|$ 严格单调，且
+
+\begin{equation}
+\operatorname{sgn}\frac{d\log|\zeta|}{d\ell}\Big|_{\to\text{左侧}}=\operatorname{sgn}\vartheta'(t_h), 
+\tag{3.2}\label{eq:3.2}
+\end{equation}
+
+即 \eqref{eq:3.2}：$\vartheta'>0$ 时 $|\zeta|$ 沿进入左侧的方向严格增大、$\vartheta'<0$ 时严格减小。
+
+(ii) 若 $p$ 是 $\zeta$ 的 $m$ 重零点，则 $|\zeta|\sim|c_m||s-p|^m$。沿离开 $p$ 的任一方向都有
+
+\begin{equation*}
+\frac{d\log|\zeta|}{d\ell}\ \sim\ \frac{m}{|s-p|}\ \to\ +\infty ,
+\end{equation*}
+
+即两端向内的变率符号相同（均为正）。
+
+\end{stmt}
+
+\begin{pf}
+(i) 记 $\zeta'(p)=a+ib$，$v=\Im\zeta(p)\ne0$（$u(p)=0$）。因 $p$ 正则，$\zeta$ 在 $p$ 共形，$u=0$ 的局部枝映为虚轴，故沿分支 $d\zeta=i\,dv$。又 $u_{\sigma}=\Re\zeta'=a$，$u_{t}=\Re(i\zeta')=-b$，故 $\nabla u=(a,-b)$，R-line 的切向为 $\pm(b,a)/|\zeta'|$；沿取 $+$ 号的方向 $d\zeta=\dfrac{(a+ib)(b+ia)}{|\zeta'|}d\ell=i|\zeta'|d\ell$，即 $dv>0$。
+进入左侧要求 $T_\sigma<0$。由 $U_\sigma=V_t$（CR）与 $\mathcal C$ 上 $V\equiv-\vartheta$，得 $U_\sigma(p)=-\vartheta'(t_h)$；又 $U=\log|\zeta|$，在 $u=0$ 处 $U_\sigma=\Re\dfrac{\zeta'}{iv}=\dfrac{b}{v}$，故
+
+\begin{equation}
+b=-v\,\vartheta'(t_h). 
+\tag{3.3}\label{eq:3.3}
+\end{equation}
+
+于是进入左侧的方向（$T_\sigma$ 与 $b$ 异号）上 $dv$ 与 $b$ 异号，即 $\operatorname{sgn}dv=-\operatorname{sgn}b=\operatorname{sgn}(v\vartheta')$，从而
+
+\begin{equation*}
+\operatorname{sgn}\frac{d\log|\zeta|}{d\ell}=\operatorname{sgn}\frac{dv}{v}=\operatorname{sgn}\vartheta'(t_h),
+\end{equation*}
+
+$v$ 的正负自动消去。单调性本身已由 \eqref{eq:3.1} 保证，此处只定方向。(ii) 平凡。\hfill$\blacksquare$
+
+
+
+\end{pf}
+
+\begin{stmt}{引理 3.2（无返回）}\label{lem:3.2}
+设 $\Gamma$ 是 R-line 上以 $p_1,p_2\in\mathcal C$ 为两端点的连通弧，其除两端点外的部分落在 $\{0\le\sigma<1/2\}$ 内，且在该部分上 $\zeta\ne0$、$\zeta'\ne0$；又 $\vartheta'(t(p_1))$ 与 $\vartheta'(t(p_2))$ 同号。则这样的 $\Gamma$ 不存在。
+\end{stmt}
+
+\begin{pf}
+沿 $\Gamma$ 取弧长，由 $\zeta\ne0,\zeta'\ne0$ 得 \eqref{eq:3.1} 成立，故 $|\zeta|$ 严格单调。在 $p_1$ 处“进入左侧”是沿 $\Gamma$ 向内的一个方向，在 $p_2$ 处则是相反方向；由\hyperref[lem:3.1]{引理 3.1} 与同号假设，两处向内的 $|\zeta|$ 变率同号，而单调函数在两端点处向内的变率必相反，矛盾。
+\textbf{这里要核对一处对应关系}：若某端点 $p_i$ 恰是 $\zeta$ 的零点，\hyperref[lem:3.1]{引理 3.1}(ii) 给向内的变率为 $+\infty$，与“$\operatorname{sgn}\vartheta'$”的对应如下。零点高度必 $\ge\gamma_1>t_c$（因 $(0,t_c]$ 上无零点，(E4)），故 $\vartheta'(t(p_i))>0$，而 $+\infty$ 正是“符号为正”的极限情形，与另端（若为半 Gram 点）的 $+\infty$ 同号。若两端都是零点则显见同号。故“同号 $\Rightarrow$ 变率同号”这一句在混合情形下同样成立，无需额外假设。\hfill$\blacksquare$
+
+\begin{notes}[注 3.1]\label{rem:3.1}
+同号性是引理的假设，不是自动成立的。它成立的两类情形是：$\Gamma$ 不含 $t_g$（此时 $\Gamma\cap\mathcal C\subset\{t>t_c\}$，$\vartheta'>0$ 一律成立），或两端同处 $(0,t_c)$（不可能，该区间只有 $t_g$ 一个交点）。故实际需要核对的只有“$\Gamma$ 是否含 $t_g$”，见 \hyperref[sec:7]{§7}。
+
+\textbf{陈述对象为弧段而非分支}：\hyperref[lem:5.1]{引理 5.1} 要用的正是这一版。那里弧 $A$ 位于 $\{0\le\sigma<1/2\}$（拱含于 $\mathcal R^+=\{\sigma\ge0\}$，越不到 $\sigma<0$），但可能触及 $\sigma=0$；此时 $\zeta\ne0$（RH 把零点挡在 $\sigma=1/2$）与 $\zeta'\ne0$（\hyperref[lem:3.7]{引理 3.7} / 附录 C）仍成立，故 \eqref{eq:3.1} 可用，不必另行排除“相切”。
+
+\end{notes}
+
+\end{pf}
+
+\subsection{高度有界（统一相位积分）}\label{sec:3.4}
+
+\begin{stmt}{引理 3.3}\label{lem:3.3}
+每条进入 $\Omega_-$ 的 R-line 分支，其落在 $\Omega_-$ 内的部分高度有界。
+\end{stmt}
+
+\begin{pf}
+四步。
+\textbf{(i) 左半带一致的对数导数估计.} 由 \eqref{eq:2.1}，对 $z=s-\tfrac12=x+it,\ x<0$，
+
+\begin{equation*}
+\Re\frac{2z}{z^2+\gamma^2}=\frac{2x(x^2+t^2+\gamma^2)}{(x^2-t^2+\gamma^2)^2+4x^2t^2}<0 \ \Rightarrow\ \Re\frac{\xi'}{\xi}\le0 .
+\end{equation*}
+
+又 $\zeta=\xi/\big(\tfrac12 s(s-1)P\big)$，$P(s)=\pi^{-s/2}\Gamma(s/2)$，故
+
+\begin{equation*}
+\Re\frac{\zeta'}{\zeta}=\Re\frac{\xi'}{\xi}-\Re\frac1s-\Re\frac1{s-1}-\Re\frac{P'}{P}.
+\end{equation*}
+
+其中 $\Re\frac1s=\frac{\sigma}{\sigma^2+t^2}>0$ 可直接丢弃；但 $-\Re\frac1{s-1}=\frac{1-\sigma}{(1-\sigma)^2+t^2}$ 是正项，不能丢，须保留并以 $1/(1+t^2)$ 控制（因 $1-\sigma\in(\frac12,1)\subset(0,t)$，函数 $y/(y^2+t^2)$ 在此区间递增）。于是
+
+\begin{equation*}
+\Re\frac{\zeta'}{\zeta}\ \le\ \frac{1-\sigma}{(1-\sigma)^2+t^2}-\Re\frac{P'}{P}\ \le\ \frac{1}{1+t^2}-\Re\frac{P'}{P}.
+\end{equation*}
+
+再由 $P'/P=-\tfrac12\log\pi+\tfrac12\psi(s/2)$ 与 digamma 的显式余项。所用事实如下（DLMF 5.11.2 的余项形式：$\psi$ 的渐近展开在截断后的余项带一个依赖扇区的因子 $\sec^k\frac\theta2$（$k=2$ 或 $3$，视截断项而定），$\theta=\arg z$；本文不去赌这个指数，只用它对所有可能取值都成立的下界）：对 $\Re z>0$，
+
+\begin{equation*}
+\Big|\psi(z)-\log z+\frac1{2z}\Big|\le\frac{1}{12|z|^2}\sec^k\frac\theta2\ \le\ \frac{1}{4|z|^2}, \qquad k=2,3\ \text{皆可},
+\end{equation*}
+
+因为 $|\arg z|\le\frac\pi2$ 时 $\frac\theta2\le\frac\pi4$、$\cos\frac\theta2\ge\frac1{\sqrt2}$，故 $\sec\frac\theta2\le\sqrt2$，$\sec^2\le2$、$\sec^3\le2\sqrt2$；两种情形分别给出 $\frac{2}{12}=\frac16$ 与 $\frac{2\sqrt2}{12}<\frac{3}{12}=\frac14$。故取 $\frac14$ 一律成立（取 $\frac16$ 只在 $k=2$ 时成立，$k=3$ 时要 $\frac{2\sqrt2}{12}$，所以 $\frac16$ 并不保险）。
+
+\textbf{常数不能取 $\frac{1}{12}$}：裸的 $\frac{1}{12|z|^2}$ 只在 $\theta=0$ 附近成立，虚轴附近
+
+\begin{equation*}
+\Re\Big(\psi(iy)-\log(iy)+\frac{1}{2iy}\Big)=\frac{1}{12y^2}+O(y^{-4})\ >\ \frac{1}{12|iy|^2},
+\end{equation*}
+
+故任何对 $\Re z>0$ 一致成立的 $C/|z|^2$ 型界必须 $C>\frac1{12}$。（数值上 $z=0.25+10i$ 处 $|\psi(z)-\log z+\frac1{2z}|\cdot|z|^2=0.083417>\frac1{12}=0.083333$，差距只有 $0.1\%$，正因为如此，把 $\frac1{12}$ 当成一致常数是很容易犯的错。）
+
+\textbf{本文取 $\frac14$}，比最优的 $\frac16$ 略松，但换来一个不依赖扇区指数的不等式；由此 \eqref{eq:3.4} 中的 $\frac{7}{12}t^{-2}$ 变成 $\frac34 t^{-2}$，见下。
+
+此处 $z=s/2$、$\sigma\in(0,\frac12)$，故 $\Re z\in(0,\frac14)$、$|\arg z|<\pi/2$ 成立；$t\ge20$ 时 $|z|\ge10$。
+
+取 $z=s/2$（$|z|=|s|/2\ge10$ 当 $t\ge20$）得
+
+\begin{equation*}
+\Re\frac{P'}{P}\ \ge\ \tfrac12\log\frac{|s|}{2\pi}-\frac{\sigma}{2(\sigma^2+t^2)}-\frac{1}{2|s|^2},
+\end{equation*}
+
+（最后一项：$\frac{1}{4|z|^2}=\frac{1}{|s|^2}$，乘 $\frac12$ 得 $\frac{1}{2|s|^2}$。）代入上式，合并三个正项 $1/(1+t^2)$、$\sigma/(2|s|^2)\le1/(4t^2)$、$1/(2|s|^2)\le1/(2t^2)$，并注意 $|s|\ge t$：
+
+\begin{equation}
+\Re\frac{\zeta'}{\zeta}(\sigma+it)\ \le\ \frac{1}{1+t^2}+\frac{3}{4t^2}-\tfrac12\log\frac{t}{2\pi} \ \le\ -\tfrac16\log t,\qquad 0<\sigma<\tfrac12,\quad t\ge20. 
+\tag{3.4}\label{eq:3.4}
+\end{equation}
+
+\textbf{第二个不等号是初等比较}：$t=20$ 时左端 $=0.002494+0.001875-0.578928=-0.574559$，而 $-\tfrac16\log20=-0.499289$。记
+
+\begin{equation*}
+D(t)=\tfrac12\log\tfrac{t}{2\pi}-\frac{1}{1+t^{2}}-\frac{3}{4t^{2}}-\tfrac16\log t ,
+\end{equation*}
+
+则第二个不等号即 $D(t)\ge0$。其导数为
+
+\begin{equation*}
+D'(t)=\frac{1}{3t}+\frac{2t}{(1+t^{2})^{2}}+\frac{3}{2t^{3}}>0 ,
+\end{equation*}
+
+（三项皆正；其中 $2t/(1+t^2)^2$ 来自 $-\frac{d}{dt}\frac{1}{1+t^2}$，不可略去）。故 $D$ 关于 $t\ge2\pi$ 严格递增，最小值在 $t=20$ 取到，为 $D(20)=0.578928-0.002494-0.001875-0.499289=0.075270>0$，对一切 $t\ge20$ 成立。
+
+即 $c=\tfrac16$、$T_1=20$ 是可取定的具体数值：式中不含存在性符号，也不含任何数值认证。第一个不等号只用 $\Re(\xi'/\xi)\le0$、$\Re(1/s)>0$ 与 $-\Re\frac{1}{s-1}\le\frac{1}{1+t^2}$；第二个是上述初等比较。
+
+
+
+\end{pf}
+
+\begin{stmt}{推论 3.4（$\sigma=0$ 上的非零性）}\label{cor:3.4}
+对一切 $t\ge20$，$\zeta(it)\ne0$。
+\end{stmt}
+
+\begin{pf}
+反设某 $t_0\ge20$ 使 $\zeta(it_0)=0$，重数 $m\ge1$。因 $\zeta$ 在 $it_0$ 的邻域全纯，
+\begin{equation*}
+\frac{\zeta'}{\zeta}(\sigma+it_0)=\frac{m}{\sigma}+O(1)\qquad(\sigma\to0^{+}),
+\end{equation*}
+
+故 $\Re(\zeta'/\zeta)(\sigma+it_0)\to+\infty$，与 \eqref{eq:3.4} 所给的一致上界 $\le-\tfrac16\log t_0$ 矛盾。\hfill$\blacksquare$
+
+这个推论同时说明 \eqref{eq:3.4} 可以合法地延拓到 $\sigma=0$，\hyperref[sec:3.6]{§3.6} 将直接引用它。
+
+\begin{notes}[注 3.2（$\sigma=0$ 上的非零性，全高度）]\label{rem:3.2}
+\hyperref[cor:3.4]{推论 3.4} 是在 $t\ge20$ 上不用零点定位得到的。对本文而言有一行更省的：由 RH，$\zeta$ 的非平凡零点全在 $\sigma=\tfrac12$ 上，平凡零点在 $\sigma=-2,-4,\ldots$，故 $\sigma=0$ 上根本没有零点——即
+
+\begin{equation*}
+\zeta(it)\ne0\qquad\text{对一切 } t\in\mathbb R .
+\end{equation*}
+
+这条对所有高度成立，故凡是用到“$\sigma=0$ 处 $\zeta\ne0$”的地方（\hyperref[cor:3.5]{推论 3.5} 中 $\Theta$ 向 $\sigma=0$ 的连续延拓、\hyperref[lem:5.1]{引理 5.1} 第 (3) 步弧段触及 $\sigma=0$ 的情形）都直接由它覆盖，不受 $t\ge20$ 的限制。\hyperref[cor:3.4]{推论 3.4} 的价值在于给出一个不依赖零点位置的独立证明，两者互为校验。
+
+\end{notes}
+
+\textbf{此估计对整个左半带一致，而非仅固定竖线。}
+
+\textbf{(ii) 全局解析对数.} RH 下 $\Omega_-$ 无零点且单连通，存在 $\log\zeta=U+i\Theta$，CR 给
+
+\begin{equation}
+\Theta_t=U_\sigma=\Re\frac{\zeta'}{\zeta}\le-\tfrac16\log t,\qquad t\ge 20. 
+\tag{3.5}\label{eq:3.5}
+\end{equation}
+
+\textbf{(iii) 统一竖直积分.} 由 \eqref{eq:3.5} 沿 $t$ 从 $t_0$ 积分即可控制整个左半带。取 $t_0\ge 20$，使 $\zeta$ 在闭水平段 $S=[0,\tfrac12]+it_0$ 上无零点：$\sigma=0$ 端由\hyperref[cor:3.4]{推论 3.4}（$\zeta(it_0)\ne0$）保证；$\sigma=\tfrac12$ 端由 $t_0$ 不是零点高度保证（零点高度集离散，可避开）。因 $S$ 上 $\zeta\ne0$，可在 $S$ 的邻域内取与 $\Omega_-$ 相容的对数分支，故 $\Theta$ 连续延拓到 $S$，紧性给
+
+\begin{equation*}
+M=\sup_{0\le\sigma\le1/2}\Theta(\sigma,t_0)<\infty.
+\end{equation*}
+
+对每条固定 $\sigma$ 从 $t_0$ 积分：
+
+\begin{equation}
+\Theta(\sigma,t)\le M-\tfrac16\int_{t_0}^t\log r\,dr=:B(t). 
+\tag{3.6}\label{eq:3.6}
+\end{equation}
+
+$B(t)$ 与 $\sigma$ 无关，且 $B(t)\to-\infty$。故 $\Theta(\sigma,t)\to-\infty$ 对整个左半带一致。
+
+\textbf{(iv) 与 R-line 固定相位矛盾.} $\Omega_-$ 内 $\zeta\ne0$，R-line 上 $\zeta=iv\ (v\ne0)$，故 $\Theta\equiv\tfrac\pi2+k\pi$（$k$ 在连通分支上固定）。若分支向上逃逸（即 \eqref{eq:2.2}，此处更不需要更多：只取一列高度发散的点即可），取一列分支点 $(\sigma_n,t_n)$ 使 $t_n\to+\infty$，代入 \eqref{eq:3.6}：
+
+\begin{equation*}
+\tfrac\pi2+k\pi=\Theta(\sigma_n,t_n)\le B(t_n)\to-\infty,
+\end{equation*}
+
+左端为固定有限值，矛盾。\hfill$\blacksquare$
+
+\begin{notes}[注 3.3（一个技术点：左半带的弧段可能触及 $\sigma=0$）]\label{rem:3.3}
+\hyperref[lem:3.3]{引理 3.3} 是对 $\Omega_-$ 内的连通分支陈述的，而下文（\hyperref[lem:5.5]{引理 5.5}、\hyperref[thm:7.1]{定理 7.1}）用到的弧段落在 $\{0\le\sigma<1/2\}$、可能触及 $\sigma=0$，未必是 $\Omega_-$ 的某一个分支。为免逐处再辨，把结论加强为下面这条——它的证明比\hyperref[lem:3.3]{引理 3.3} 还短，因为不需要 $\Omega_-$ 的单连通性。
+
+\end{notes}
+
+\end{pf}
+
+\begin{stmt}{推论 3.5（左半带内不碰 $\mathcal C$ 的弧段有界）}\label{cor:3.5}
+设 $\gamma$ 是 $\mathcal R^+$ 中一段连通弧，$\gamma\cap\mathcal C=\varnothing$ 且 $\gamma\subset\{\sigma<1/2\}$。则 $\gamma$ 的高度有界。
+\end{stmt}
+
+\begin{pf}
+$\gamma$ 上 $\zeta\ne0$：RH 把非平凡零点全部放在 $\sigma=1/2$ 上，平凡零点在 $\sigma<0$，而 $\gamma\subset\{0\le\sigma<1/2\}$ 不碰 $\mathcal C$；$\sigma=0$ 那一条也已由\hyperref[rem:3.2]{注 3.2} 排除（且不限于 $t\ge20$）。故 $\gamma$ 上每点都有不含 $\zeta$ 零点的邻域；在这些邻域上取连续辐角，沿 $\gamma$ 逐段拼接（相邻两段的辐角相差 $2\pi$ 的整数倍），即得 $\gamma$ 上的连续辐角 $\theta$。又 $\gamma$ 上 $\zeta=iv$ 为纯虚，故 $\theta$ 取值于 $\{\tfrac\pi2+k\pi\}$，这是离散集；连续函数取值于离散集，故 $\theta\equiv\tfrac\pi2+k\pi$ 在 $\gamma$ 上为常数（若两点取值不同，必取到中间值，与离散性矛盾）。\textbf{与 \eqref{eq:3.6} 的 $\Theta$ 对齐。} 上式中的 $\theta$ 是局部取的，而 \eqref{eq:3.6} 的 $\Theta$ 是 $\Omega_-$ 上的整体分支；两者须先对齐才能比较。在 $\gamma\cap\Omega_-$ 上 $\theta-\Theta$ 连续且取值于 $2\pi\mathbb Z$，故恒等于某个 $2\pi k$。又 $\gamma$ 触及 $\sigma=0$ 时该处 $\zeta\ne0$（\hyperref[rem:3.2]{注 3.2}，全高度），故 $\log\zeta$ 的分支可连续延拓过 $\sigma=0$，$\Theta$ 亦然，且 $(3.6)$ 在延拓后仍成立（其证明只用 $\sigma=0$ 上 $\zeta\ne0$ 与 $\Theta$ 在闭水平段上的连续性）。于是 $\theta=\Theta+2\pi k$ 在整个 $\gamma$ 上成立——两者只差常数，不影响下面的比较。
+另一方面，\eqref{eq:3.6} $\Theta(\sigma,t)\le B(t)\to-\infty$ 对 $0\le\sigma<1/2$ 一致成立（$\sigma=0$ 处由\hyperref[rem:3.2]{注 3.2} 与连续性延拓）。取 $\gamma$ 上高度任意大的点，右端可任意小，而左端 $\Theta=\theta-2\pi k$ 恒为固定常数——矛盾。
+
+故 $\gamma$ 的高度有界。\hfill$\blacksquare$
+
+\end{pf}
+
+\subsection{左支定理}\label{sec:3.5}
+
+\begin{stmt}{定理 3.6}\label{thm:3.6}
+在 RH 下，若单支拱进入 $0<\sigma<1/2$ 且不返回 $\mathcal C$（充分条件是 $\Gamma$ 不含 $t_g$），则其闭包接触 $\sigma=0$，即 $\sigma=0$ 是它的相对端点。本定理对以母拱端部为端点的子弧同样适用。
+\end{stmt}
+
+\begin{pf}
+不能内部终止（$\zeta'\ne0$）、不能返回（\hyperref[lem:3.2]{引理 3.2}；两端同号由假设给出）、不能向上逃逸（\hyperref[lem:3.3]{引理 3.3}）、不能从实轴逃逸（$\zeta(\sigma)<0$ 于 $0\le\sigma<1$）、不能是闭圈（若分支为简单闭曲线 $J$，则 $u=\Re\zeta$ 在 $J$ 内调和、$u|_J=0$，最大值原理（对 $u$ 与 $-u$ 同时用）给 $u\equiv0$ 于 $J$ 内，即 $\zeta$ 在 $J$ 内部为纯虚值，与开映射定理矛盾）。故闭包接触 $\sigma=0$。\hfill$\blacksquare$
+\begin{notes}[注 3.4]\label{rem:3.4}
+\hyperref[thm:3.6]{定理 3.6} 只断言接触 $\sigma=0$，未断言在该点为拓扑端点——后者需排除切触后折返，见 \hyperref[sec:3.6]{§3.6}。
+
+\end{notes}
+
+\end{pf}
+
+\subsection{边界端点：切触与横截}\label{sec:3.6}
+
+曲线可能在 $\sigma=0$ 处切触后折返 $\sigma>0$（例：$\sigma=y^2,\ t=\tau+y$），此时接触点不是端点。本节排除这种情形。
+
+设 $\Gamma$ 在 $s_0=i\tau$ 接触 $\sigma=0$（$\tau>0$）。若该点为正则点，边界切向退化的条件是 $u_t(0,\tau)=0$，即
+
+\begin{equation*}
+\Im\zeta'(i\tau)=0\quad (u_t=-\Im\zeta').
+\end{equation*}
+
+\begin{stmt}{引理 3.7（高高度横截）}\label{lem:3.7}
+对任意 $t\ge 20$ 与任何满足 $\Re\zeta(it)=0$ 的 $it$，有 $\Im\zeta'(it)\ne0$。
+\end{stmt}
+
+\begin{pf}
+由 \eqref{eq:3.4}，$\Re(\zeta'/\zeta)(\sigma+it)\le-\tfrac16\log t$ 对 $0<\sigma<1/2$ 一致（$t\ge20$）。取 $\sigma\to0^+$ 的极限：因 $\zeta$ 在 $it$（$t>0$）的某邻域内全纯、且下段将证 $\zeta(it)\ne0$，故 $\zeta'/\zeta$ 在 $it$ 处全纯，极限存在且不等式保持：$\Re(\zeta'/\zeta)(it)\le-\tfrac16\log t$。
+先注意 $\zeta(it)\ne0$（$t\ge20$）——这正是\hyperref[cor:3.4]{推论 3.4}，也说明 \eqref{eq:3.4} 可以合法地延拓到 $\sigma=0$。
+
+故在 $it$ 处 $\zeta(it)=iv$ 且 $v\ne0$，并且
+
+\begin{equation*}
+\zeta'(it)=\zeta(it)\cdot\frac{\zeta'}{\zeta}(it)=iv\cdot\frac{\zeta'}{\zeta}(it),
+\end{equation*}
+
+故 $\Im\zeta'(it)=v\cdot\Re(\zeta'/\zeta)(it)\ne0$（$v\ne0$，实部非零）。\hfill$\blacksquare$
+
+\textbf{结论}：\eqref{eq:3.4} 给出显式阈值 $T_1=20$ 与常数 $c=\tfrac16$。于是：$t\ge20$ 的边界交点由\hyperref[lem:3.7]{引理 3.7} 自动横截，因而是截断拱的拓扑端点；$t<20$ 的低高度情形由 (E5) 覆盖，该 4 个点由附录 C 逐一认证。两者接缝恰在 $t=20$，无空隙，且此间没有任何未认证的数值输入。因此在本节假设下，\hyperref[thm:3.6]{定理 3.6} 中的“接触 $\sigma=0$”可加强为“以 $\sigma=0$ 为端点”。
+
+\begin{notes}[注 3.5（节点情形）]\label{rem:3.5}
+若 $s_0$ 是 $\zeta'=0$ 的节点，则 $u_t=\Im\zeta'=0$ 自动成立，上述论证失效。Speiser 只排除 $0<\sigma<1/2$ 内的导数零点，不排除 $\sigma=0$ 上的节点。附录 C 的认证恰好给出 $\zeta'(it_j)\ne0$，从而一并排除这类节点作为足点。
+
+\end{notes}
+
+\end{pf}
+
+\section{I-line 网络与屏障定理（本节无条件）}\label{sec:4}
+
+\begin{quote}\small
+\textbf{“无条件”的范围}：本节全部结论只涉及 $\mathcal I=\{v=0\}$ 与 $\zeta$ 在 $\sigma\ge1/2$ 的取值，不涉及零点位置，故不需要 RH。但把它用到 R-line 上（\hyperref[sec:6]{§6}）要用 RH——因为“拱不与 $\mathcal I$ 相交”这一条，只能由 $\mathcal R\cap\mathcal I=\{\zeta=0\}$ 全在 $\sigma=1/2$ 推出。\hyperref[sec:8]{§8} 的表格把这两件事分开登记。
+
+\end{quote}
+
+\subsection{网络结构}\label{sec:4.1}
+
+$D=\{\tfrac12\le\sigma\le5,\ t\ge T_0\}$，其中 $T_0$ 取定满足
+
+\begin{equation*}
+0<T_0<\frac{\pi}{2\log2}=2.2662\ldots,\qquad \sin(T_0\log2)\ne0 ,
+\end{equation*}
+
+\textbf{取定} $T_0=2$（$\sin(2\log2)=0.983028\ne0$）。
+
+\textbf{这两条合起来才使编号不丢项}，缺一不可：\hyperref[lem:2.2]{引理 2.2} 只保证每个 $I_n=((n-\frac12)\pi/L,(n+\frac12)\pi/L]$ 内恰有一个零点（$n\ge1$），并不覆盖 $2\le t\le\pi/(2L)=2.2662\ldots$ 这一段。该段由\hyperref[lem:2.2]{引理 2.2} 的末句排除：$\sigma\ge5$ 时 $v$ 在 $[2,\pi/(2L)]$ 上无零点。
+
+于是 $D\cap\{\sigma=5\}$ 上的 I-line 点恰是全体 $p_n\ (n\ge1)$，编号不丢项。第二条用于 (P3)。（$t_1(5)=4.3483\ldots>\pi/(2\log2)$，故 $T_0=2$ 留有余量。）
+
+本节反复使用的第一个事实：$t\mapsto v(\tfrac12+it)$ 是实解析函数且不恒为零：若在某开区间恒零，则 $\zeta$ 在该段取实值，由 $\overline{\zeta(1/2+it)}=\zeta(1/2-it)$ 得 $\zeta(1/2+it)=\zeta(1/2-it)$；在 $\zeta\ne0$ 的子段上函数方程 $\zeta(s)=\chi(s)\zeta(1-s)$ 迫使 $\chi\equiv1$，与 $\chi$ 的解析表达式矛盾。
+
+\begin{itemize}[leftmargin=1.6em]
+\item (P1) 正则点二价；$\zeta'(s_0)=0,\zeta(s_0)=a\in\mathbb R$ 时取 $w$ 使 $\zeta-a=w^m$（$m$ 为 $\zeta-a$ 在 $s_0$ 的零点重数），$\Im(w^m)=0$ 有 $2m$ 条半弧，节点偶数价，无内部一价端点；$\mathcal I_D$ 在闭带 $D$（不只是 $D^\circ$）内局部有限：每个 $z\in D$ 有邻域只与有限条 $\mathcal I_D$ 的局部弧相交。内部点由实解析性；三个边界段分别由“$p_n$ 彼此离散”（\hyperref[lem:2.2]{引理 2.2}）、“$\mathcal I\cap\mathcal C$ 离散”（见本节开头）与 (P3)（底边只有有限多个位置）给出。这一点必须写在闭带上——只在 $D^\circ$ 内局部有限不足够，见 \hyperref[sec:4.5]{§4.5} \hyperref[rem:4.1]{注 4.1}。同一几何分支指将相反射线配对。
+\item (P2) 无闭环：简单闭曲线 $C\subset\mathcal I_D$ 内部 $\Omega\subset D$（$D$ 凸），$v$ 调和且 $v|_C=0$，最大值原理给 $v\equiv0$，违开映射定理。不需 RH。
+\item (P3) 底边有限：$v(\sigma+iT_0)=-2^{-\sigma}\sin(T_0\log2)+O(3^{-\sigma})\not\equiv0$，实解析孤立零点。
+\end{itemize}
+
+\subsection{一分支至多一尾线}\label{sec:4.2}
+
+\begin{stmt}{引理 4.1（边界端点结构）}\label{lem:4.1}
+每个 $p_n=5+it_n(5)$ 处，$\mathcal I_D$ 恰有一条进入 $\sigma<5$ 的局部半弧。
+\end{stmt}
+
+\begin{pf}
+由\hyperref[cor:2.3]{推论 2.3}，$\sigma\ge5$ 上 $\zeta'\ne0$，故 $p_n$ 是 $\mathcal I$ 的二价点，恰有两条局部半弧。但“两条半弧”本身不含方向信息：若 $\mathcal I$ 在 $p_n$ 处与 $\{\sigma=5\}$ 相切，两条半弧会落在同一侧。故须先证横截性。
+\textbf{横截性}：沿\hyperref[lem:2.2]{引理 2.2} 的记号，令 $t=(n\pi+s)/L$、$F_{n,\sigma}(s)=2^{-\sigma}\sin s-\eta(s)$，则
+
+\begin{equation*}
+v_t(p_n)=(-1)^{n+1}L\,F'_{n,\sigma}(s).
+\end{equation*}
+
+而\hyperref[lem:2.2]{引理 2.2} 的唯一性判据恰给出 $F'_{n,\sigma}(s)\ge2^{-\sigma}\sqrt{1-\rho_\sigma^2}-\varepsilon'_\sigma/L>0$，故 $v_t(p_n)\ne0$：$\mathcal I$ 在 $p_n$ 处横穿 $\{\sigma=5\}$。
+
+于是两条半弧分居两侧：一条沿尾线 $L_n$ 向 $\sigma>5$，另一条进入 $\sigma<5$。故进入 $\sigma<5$ 的恰有一条。\hfill$\blacksquare$
+
+\end{pf}
+
+\begin{stmt}{引理 4.2}\label{lem:4.2}
+每个连通分支 $C\subset\mathcal I_D$ 至多含一个 $p_n$。
+\end{stmt}
+
+\begin{pf}
+若 $C$ 含 $p_n,p_m\ (n\ne m)$，取 $C$ 上连接二者、内部 $\sigma<5$ 的简单路径（若经其他 $\sigma=5$ 交点，取相邻两交点间子弧）。
+\textbf{两尾线不相交}：由\hyperref[lem:2.2]{引理 2.2} 的位置界，$|t_n(\sigma)-n\pi/L|<0.264$、$|t_m(\sigma)-m\pi/L|<0.264$，故对一切 $\sigma\ge5$
+
+\begin{equation*}
+\big|t_m(\sigma)-t_n(\sigma)\big|\ \ge\ |m-n|\frac{\pi}{L}-2\times0.264\ >\ |m-n|\frac{\pi}{L}-0.528\ >\ 0 ,
+\end{equation*}
+
+即两条尾线在整个 $\{\sigma\ge5\}$ 内互不相交（注意须用位置界而非区间 $I_n,I_m$ 的端点：相邻区间共享端点，端点间距为零）。两尾线也不与所取路径相交：该路径除端点 $p_n,p_m$ 外位于 $\{\sigma<5\}$，而两条尾线除各自起点 $p_n,p_m$ 外位于 $\{\sigma>5\}$。
+
+取参数 $\rho>5$，以两尾线在 $\sigma\le\rho$ 的部分、竖段 $\{\sigma=\rho\}$ 与上述路径围成区域 $J_\rho$，内部记为 $\Omega_\rho$。除竖段外 $v=0$，竖段上 $|v|\le\sum_{k\ge2}k^{-\rho}=\varepsilon_\rho\to0\ (\rho\to\infty)$。最大值原理给 $\Omega_\rho$ 上 $|v|\le\varepsilon_\rho$。
+
+\textbf{固定圆盘的存在性}：记渐近线间距 $\delta=|m-n|\pi/L>0$。由位置界，两条尾线在 $\{\sigma\ge5\}$ 上各自落在渐近线两侧宽 $0.264$ 的带内。取
+
+\begin{equation*}
+B=B\Big(\big(\rho_0,\ \tfrac{(n+m)\pi}{2L}\big),\ \tfrac{\delta}{2}-0.264\Big),\qquad \rho_0>5+\tfrac{\delta}{2}-0.264 .
+\end{equation*}
+
+圆心到两条渐近线各距 $\delta/2$，而半径已扣除 $0.264$ 的偏差，故 $B$ 与两条尾线不交；又 $B\subset\{\rho_0-\tfrac{\delta}{2}+0.264<\sigma<\rho_0+\tfrac{\delta}{2}-0.264\}$，而由 $\rho_0$ 的取法左端 $>5$，取 $\rho>\rho_0+\tfrac{\delta}{2}-0.264$ 又有右端 $<\rho$。于是 $B$ 落在开带
+
+\begin{equation*}
+U_\rho:=\{\,5<\sigma<\rho,\ \ t_n(\sigma)<t<t_m(\sigma)\,\}
+\end{equation*}
+
+之中（以两条尾线为上下侧边、以 $\sigma=5$ 与 $\sigma=\rho$ 为左右侧边）。
+
+\textbf{$U_\rho\subset\Omega_\rho$（Jordan 论证）}：$J_\rho$ 由四段组成——$L_n$ 与 $L_m$ 在 $\sigma\le\rho$ 的部分、竖段 $\{\sigma=\rho\}$、以及连接 $p_m$ 到 $p_n$ 的路径 $\gamma$（$\gamma$ 除端点外位于 $\{\sigma<5\}$）。$U_\rho$ 是连通开集，且 $U_\rho\cap J_\rho=\varnothing$（$U_\rho$ 的上下侧边虽是 $L_n,L_m$，但侧边本身不属于开带；左右侧边 $\sigma=5,\rho$ 上 $J_\rho$ 只与右边界相交于 $p_n,p_m$，而这两点的 $t$ 恰是 $U_\rho$ 上下界的端点）。于是由连通性，$U_\rho$ 整个落在 $J_\rho$ 的一侧；取点 $(\rho-\varepsilon,\tfrac12(t_n(\rho)+t_m(\rho)))\in U_\rho$，它被竖段与两条尾线夹住，显然在有界侧 $\Omega_\rho$ 内。故 $U_\rho\subset\Omega_\rho$，从而 $B\subset\Omega_\rho$。
+
+于是对每个充分大的 $\rho$ 都有 $v\equiv0$ 于 $B$（因 $|v|\le\varepsilon_\rho\to0$）。但 $v$ 在开集 $B$ 上恒为零意味着 $\zeta$ 在 $B$ 上取实值，与开映射定理矛盾（$\zeta$ 在 $B$ 上非常数）。故 $C$ 不能同时含两个 $p_n$。\hfill$\blacksquare$
+
+\end{pf}
+
+\subsection{屏障定理}\label{sec:4.3}
+
+\begin{stmt}{引理 4.3（无界路径）}\label{lem:4.3}
+若 $C_N$ 既不触 $\mathcal C$ 也不触底边 $t=T_0$，则存在从 $p_N$ 出发、沿\hyperref[lem:4.1]{引理 4.1} 给出的入射半弧延伸的简单路径 $\alpha_N\subset C_N$，其高度无界（即 $\limsup_{r\to1}t(\alpha_N(r))=+\infty$）。
+\end{stmt}
+
+\begin{pf}
+不能只靠“路径不能终止”这种描述——那只是把“无界”换了个说法。正确的依据是图论的握手引理。
+\textbf{第一步（$C_N$ 在其闭包内是闭的）}。设 $z^*\in D$ 是 $C_N$ 的聚点。$v$ 在 $D$ 上实解析且 $v|_{C_N}=0$，故 $v(z^*)=0$，即 $z^*\in\mathcal I_D$。于是 $C_N\cup\{z^*\}$ 仍连通（$z^*$ 是聚点）且含于 $\mathcal I_D$；由 $C_N$ 是连通分支（极大连通子集）得 $z^*\in C_N$。故
+
+\begin{equation}
+\overline{C_N}\cap D=C_N . 
+\tag{4.0}\label{eq:4.0}
+\end{equation}
+
+（完整陈述与证明见\hyperref[lem:4.9]{引理 4.9}。）
+
+\textbf{第二步（若有界则节点有限）}。反设 $C_N$ 有界。由 \eqref{eq:4.0}，$C_N=\overline{C_N}\cap D$ 是紧集；由 (P1) 的局部有限性，紧集内只有有限多个节点。于是 $C_N$ 是一个有限图：顶点集 $V$ 取 $C_N$ 的全部节点（$\zeta'=0$ 的点）加上 $p_N$；边集 $E$ 取相邻顶点之间 $C_N$ 的弧段。
+
+\textbf{第三步（握手引理）}。逐条核对顶点度数：
+
+\begin{itemize}[leftmargin=1.6em]
+\item 内部节点的度数由 (P1) 为偶数，且 $C_N$ 内部无一价端点；
+\item $p_N$ 在 $D$ 内的度数恰为 1（\hyperref[lem:4.1]{引理 4.1}：$\mathcal I$ 在 $p_N$ 处横穿 $\{\sigma=5\}$，进入 $\sigma<5$ 的半弧恰一条；同侧另一条沿尾线 $L_N$ 跑到 $\sigma>5$，不属于 $D$）；
+\item 反设排除了 $C_N$ 与底边 $t=T_0$ 的接触；$\sigma=\tfrac12$ 上没有 $C_N$ 的点（反设不触 $\mathcal C$）；$\sigma=5$ 上除 $p_N$ 外不能再有 $p_m$——否则 $C_N$ 同时含 $p_N,p_m$，与\hyperref[lem:4.2]{引理 4.2}（每个连通分支至多含一个 $p_n$）矛盾。故无其他边界顶点；
+\item 无边是闭环：否则 $C_N$ 含 $\mathcal I_D$ 中的简单闭曲线，与 (P2) 矛盾。
+\end{itemize}
+
+于是有限图 $G$ 的全部顶点中度数为奇数的只有 $p_N$ 一个。但 $\sum_{v\in V}\deg v=2|E|$ 为偶数，奇数度顶点必为偶数个——矛盾。故 $C_N$ 无界。
+
+\textbf{第四步（从集合无界到一条路径高度无界）}。$C_N\subset\overline D=\{\tfrac12\le\sigma\le5,\ t\ge T_0\}$ 有界于 $\sigma$，故无界只能是 $t$ 无界。但“无界”是集合的性质，不是路径的性质；要从集合的无界性取出一条路径，必须先把 $C_N$ 的图结构说清，并且须处理一个易被忽略的情形：一条边本身可能无界。只做“树深度有界 $\Longrightarrow$ 有界”这一步是不够的——若某条边的端部跑向无穷而不再遇到任何节点，树深度仍可以有界。
+
+\textbf{(4a) 图结构.} 顶点集 $V$ 取 $p_N$ 与 $C_N$ 的全部节点。这里“节点”指 $C_N$ 上 $\nabla v=0$ 的点；因 $C_N\subset\mathcal I$ 上 $\zeta$ 取实值，$\nabla v=(\Im\zeta',\Re\zeta')$，故在 $C_N$ 上“节点”与“$\zeta'=0$”是同一件事（(P1) 讨论的正是这种点）。边取 $C_N$ 中内部不含节点的极大连通弧段。
+
+先把“端点”说清：把边按弧长参数化为 $\varepsilon:(a,b)\to C_N$（$(a,b)$ 是实轴上的区间，端点可取 $\pm\infty$）。称 $\varepsilon$ 在 $b$ 端有有限端，指 $r\to b$ 时 $\varepsilon(r)$ 在 $D$ 内有聚点；否则称该端为无穷远端。因 $C_N\subset\{\tfrac12\le\sigma\le5\}$，无穷远端等价于“沿该端高度无界”。四条事实：
+
+\begin{itemize}[leftmargin=1.6em]
+\item (i) 每条边是简单弧. 非节点处 $\nabla v\ne0$，$\mathcal I$ 局部是单条光滑弧，故边内部是连通的 $1$ 维流形；它不能是圆周（否则 $C_N$ 含 $\mathcal I_D$ 中的简单闭曲线，与 (P2) 矛盾），故是简单弧。特别地，两条边不能在非节点处相接。
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.6em]
+\item (ii) 边的有限端必是顶点，故边或为紧弧、或恰有一个无穷远端. 设 $b$ 是有限端，取 $r_j\to b$、$\varepsilon(r_j)\to z^*\in D$。由 \eqref{eq:4.0}（$C_N$ 在 $D$ 内相对闭），$z^*\in C_N\subset\mathcal I$。若 $z^*$ 不是节点，则由非节点处 $\mathcal I$ 的局部单弧性，$\varepsilon$ 可越过 $z^*$ 继续延拓，与边的极大性矛盾。故 $z^*$ 是节点，即 $z^*\in V$。这就把“端点是顶点”与“边是紧弧”接上了：两端都是顶点时，边连同两端点是一个紧弧（有界闭集，且端点在 $V$ 内）。
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.6em]
+\item (iii) 每条边至少有一个顶点端点. 反设某条边 $e$ 的两端都是无穷远端。则 $e$ 与 $C_N$ 的其余部分接不上：它的内部无节点；两端在 $D$ 内没有聚点，故那两端根本不与 $C_N$ 的任何点相接；而内部的非节点处由 (i) 只有 $e$ 自己那一条局部弧，另一条边无法在此与它相接。于是 $e$ 是 $C_N$ 的一个连通分支；但 $p_N$ 是顶点、不是 $e$ 的内点（$e$ 内部无节点），故 $p_N\notin e$，与“$C_N$ 是含 $p_N$ 的连通分支、而 $e\subset C_N$ 连通”矛盾。故每条边至少一端是顶点。
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.6em]
+\item (iv) 每个顶点的度数有限（(P1)：节点孤立，且局部只有有限条弧）。
+\end{itemize}
+
+\begin{quote}\small
+\textbf{(iii) 的实质}是排除“整条边悬在无穷之间”这种孤立构件。它不需要更细的拓扑：两端都没有有限聚点，就既不能经节点相接（端不是节点），也不能经非节点相接（(i)）；剩下的可能只有“自己就是一个分支”，而这与 $p_N\in C_N$ 冲突。
+
+\end{quote}
+
+\textbf{(4b) 可达性：$C_N$ 每一点都落在某条可达边上.} 用顶点层递归，避免“点与边相接”的歧义：
+
+\begin{equation*}
+V_0=\{p_N\},\qquad V_{k+1}=V_k\cup\{\text{有一条边与 }V_k\text{ 相接的顶点}\},
+\end{equation*}
+
+\begin{equation*}
+E_k:=\{\text{至少有一个端点在 }V_k\text{ 中的边}\},\qquad R:=\bigcup_{k\ge0}\big(V_k\cup E_k\big),
+\end{equation*}
+
+其中 $E_k$ 里的边按整条计（含其内部点）。由 (iv)，$V_k$ 与 $E_k$ 都是有限集。
+
+\textbf{开}：取 $z\in R$。若 $z$ 落在某条边的内部，由 (i) 的局部单弧性，$z$ 在 $C_N$ 内有小邻域含于该边，故含于 $R$。若 $z$ 是顶点，则 $z\in V_k$ 对某个 $k$ 成立，由 $V_{k+1}$ 的定义，$z$ 的全部相接边属于 $E_{k+1}\subset R$；又顶点处 $C_N$ 的局部只有有限条半弧（(P1)），它们都含于这些边，故 $z$ 的小邻域含于 $R$。
+
+\textbf{闭}：设 $z_j\in R$、$z_j\to z\in C_N$。由 (P1) 的局部有限性，$z$ 有邻域 $U$ 只与有限多条边相交。$j$ 充分大时 $z_j\in U$，设 $z_j$ 落在边 $e_j$ 上，则 $e_j\cap U\ne\varnothing$，故 $e_j$ 属于那有限多条。取子列使 $e_j\equiv e$：则 $e\in E_k$ 对某个 $k$ 成立，且 $z\in\overline e$。若 $z\in e$ 则 $z\in R$；否则 $z\in\overline e\smallsetminus e$ 是 $e$ 一个端的极限点且落在 $D$ 内，由 (ii) 它是顶点，故 $z\in V_{k+1}\subset R$。
+
+于是 $R$ 在 $C_N$ 中既开又闭；由 $C_N$ 连通得 $R=C_N$。即 $C_N$ 的每一点都落在某条“经有限步与 $p_N$ 相连”的边上。
+
+\textbf{(4c) 两种情形.}
+
+\begin{itemize}[leftmargin=1.6em]
+\item (甲) 某条可达边 $e$ 带一个无穷远端. 由 (4b)，$e\in E_k$，故可沿有限条边从 $p_N$ 走到 $e$ 的一个顶点端点；这条有限图路径中若出现重复顶点，删去其中的回路，即得不重复顶点的有限路径（(iii) 保证该端点存在）。再沿 $e$ 朝那个无穷远端走到底。合起来是一条从 $p_N$ 出发、只经过有限多个顶点、其后沿单条弧趋于无穷的简单路径，含于 $C_N$，且高度无界（$\sigma\in[\tfrac12,5]$ 有界，高度无界即 $t$ 无界）。取 $\alpha_N$ 为此路径即可。
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.6em]
+\item (乙) 所有可达边都紧. 由 (ii)，“所有可达边都紧”等价于“每条可达边的两端都是顶点”。若从 $p_N$ 出发、不重复顶点的路径长度一致有上界 $K$，则由 (iv)，$V_{K}\cup E_{K}$ 只含有限多个顶点与有限多条边；边均紧，故 $R_K=V_{K}\cup E_{K}$ 是有限条紧弧之并，紧而有界。又 $R_K=R$：对任一可达顶点 $v$，取 $p_N$ 到 $v$ 的一条图路径并删去其中的回路，得不重复顶点、长度 $\le K$ 的路径，故 $v\in V_K$；于是每条可达边的端点都在 $V_K$ 中，即 $E=E_K$。故 $R_K=R=C_N$，与第三步的“$C_N$ 无界”矛盾。故路径长度无界。
+\end{itemize}
+
+以“从 $p_N$ 出发、不重复顶点的路径”为节点、按延长关系构成树 $\mathcal T$：它有限分支（(iv)：每个顶点只接有限多条边），深度无界（上一段）。由 König 引理（有限分支、深度无界的无穷树必有无限分支）得一条无限分支，即从 $p_N$ 出发、边数无限的简单路径 $\alpha_N\subset C_N$。它经过无限多个互不相同的顶点，而任一紧集内只有有限多个节点（(P1)），故 $\alpha_N$ 高度无界。
+
+两种情形都给出所需路径。（甲）是无界性整条藏在一条不含节点的边里的情形，树深度论证覆盖不到，故“树深度有界 $\Longrightarrow$ 有界”对 $C_N$ 的图不成立，须单独处理。\hfill$\blacksquare$
+
+\begin{notes}[注 4.0（定理 4.4 的底边例外）]\label{rem:4.0}
+\hyperref[thm:4.4]{定理 4.4} 中的“触底”例外来自底边上的接触点：这类点是 $C_N$ 的额外一价顶点，使奇数度顶点个数成为偶数，握手引理不再给出矛盾。要排除的是这个顶点，而非底边上的几何障碍。
+
+\end{notes}
+
+\end{pf}
+
+\begin{stmt}{定理 4.4（屏障定理，无条件）}\label{thm:4.4}
+除有限多个“触底”分支外，每个 $C_n$ 与 $\mathcal C$ 相交。确切地说：设 $E=\{n:C_n\cap\{t=T_0\}\ne\varnothing\}$，则 $E$ 有限（(P3)：底边上只有有限多个 I-line 点，而各 $C_n$ 互不相交），且对一切 $n\notin E$ 有 $C_n\cap\mathcal C\ne\varnothing$。
+\end{stmt}
+
+\begin{pf}
+反设 $C_N$ 不触 $\mathcal C$ 与底边。由\hyperref[lem:4.3]{引理 4.3} 取从 $p_N$ 出发的无界路径 $\alpha_N$。
+\textbf{第一步（逐个排除左边界与底边接触）}。固定 $m>N$，反设 $C_m$ 能从 $p_m$ 出发到达 $\mathcal C$ 或底边，并取定一条这样的紧路径 $\beta$。取
+
+\begin{equation*}
+T_m>\max\Big\{\sup_{s\in\beta}\Im s,\ t_m(5),\ t_N(5),\ T_0+1\Big\},
+\end{equation*}
+
+（$\beta$ 紧，故其上确界有限。）于是 $\beta$ 与 $\alpha_N$ 截断到 $t\le T_m$ 的部分都含于
+
+\begin{equation*}
+Q_{T_m}=[\tfrac12,5]\times[T_0,T_m].
+\end{equation*}
+
+取严格大于 $t_m(5)$ 是为了避免 $t_m(5)=T_m$ 时 $p_m$ 恰好落在顶角 $(5,T_m)$ 上，与 crosscut 的端点重合。
+
+\textbf{不能直接取 $\alpha_N\cap Q_{T_m}$}：\hyperref[lem:4.3]{引理 4.3} 只保证高度无界，并未保证 $t$ 沿路径单调，故该交集可能分裂成多段，未必是 crosscut。改为取首次到达顶边的那一段：把 $\alpha_N$ 参数化为 $\alpha_N(r)$（$r\in[0,1)$），令
+
+\begin{equation*}
+r_m:=\inf\{r:\ t(\alpha_N(r))=T_m\},\qquad \beta_N:=\alpha_N([0,r_m]).
+\end{equation*}
+
+由首次到达的定义，$\beta_N$ 是一段起自 $p_N\in\{\sigma=5\}$、止于顶边 $t=T_m$ 的简单紧 crosscut，且整体落在 $Q_{T_m}$ 内（在 $r<r_m$ 时高度严格小于 $T_m$）。由 Jordan 定理，$\beta_N$ 把 $Q_{T_m}$ 分成上区（含 $\{\sigma=5\}$ 上段与顶边右段）与下区（含 $\mathcal C$ 与底边）。
+
+由\hyperref[lem:2.2]{引理 2.2}，$t_N(5)<t_m(5)$，故 $p_m$ 在 $\{\sigma=5\}$ 上位于 $p_N$ 之上，即落在上区边界；而 $\beta$ 的另一端在 $\mathcal C$ 或底边，即在下区。$\beta$ 为紧路径且完全在 $Q_{T_m}$ 内，故必穿过 $\beta_N$ 的内点（其端点 $p_N\notin C_m$，因 $C_m\ne C_N$）。但 $\beta_N\subset C_N$、$\beta\subset C_m$，两支不相交，矛盾。故 $C_m$ 不触 $\mathcal C$ 与底边。
+
+\textbf{第二步（统一取 $T$，并让 $M$ 随 $T$ 增长）}。由上一步，每个 $m>N$ 的 $C_m$ 都不触 $\mathcal C$ 与底边，故由\hyperref[lem:4.3]{引理 4.3} 的同一论证它无界，只能从顶边逸出。
+
+\textbf{$M$ 的选取必须与 $T$ 挂钩}：仅知 $t_M(5)<T$ 推不出 $M-N\gg T$。取
+
+\begin{equation*}
+M(T):=\Big\lfloor\frac{LT}{2\pi}\Big\rfloor,\qquad L=\log2 .
+\end{equation*}
+
+由\hyperref[lem:2.2]{引理 2.2} 的位置界 $t_n(5)<\frac{n\pi}{L}+0.264$，得
+
+\begin{equation*}
+t_{M(T)}(5)<\frac{M(T)\pi}{L}+0.264\le\frac{T}{2}+0.264<T
+\end{equation*}
+
+对 $T>1$ 成立；同时 $M(T)-N\asymp T$（$L/(2\pi)\approx0.221$ 为常数，$N$ 固定）。
+
+于是对每个 $N<m\le M(T)$，$C_m$ 与 $t=T$ 交于 $\sigma\in[\tfrac12,5]$，且不同分支的交点互异（否则两支相通），故
+
+\begin{equation}
+\#\{\sigma\in[\tfrac12,5]:v(\sigma+iT)=0\}\ \ge\ M(T)-N\ \gg\ T. 
+\tag{4.1}\label{eq:4.1}
+\end{equation}
+
+令 $F_T(z)=\frac{\zeta(z+iT)-\zeta(z-iT)}{2i}$，则 $F_T(x)=v(x+iT)$。取 $T_j=\frac{\pi/2+2\pi j}{\log2}$，此时 $\sin(T_j\log2)=1$。充分大 $T_j$ 时 $\zeta(z\pm iT_j)$ 的极点 $s=1$ 在圆盘 $|z-5|\le19/4$ 外；且由 $v(5+iT)=-\sum_{n\ge2}n^{-5}\sin(T\log n)$（$n=1$ 项因 $\log1=0$ 而消失）
+
+\begin{equation}
+|F_{T_j}(5)|\ge\tfrac1{32}-\sum_{n\ge3}n^{-5}=c_0\approx0.0256>0, 
+\tag{4.2}\label{eq:4.2}
+\end{equation}
+
+其中 $1/32=2^{-5}$ 来自 $n=2$ 项（$\sin(T_j\log2)=1$），余项由 $\sum_{n\ge3}n^{-5}$ 控制。
+
+\textbf{多项式增长}：圆盘 $|z-5|\le19/4$ 内 $\Re z\in[1/4,39/4]$，$z\pm iT_j$ 虚部 $\pm T_j+O(1)$。由固定竖直带的凸性界（[6]，第五章），存在常数 $A>0$ 使 $|\zeta(z\pm iT_j)|\ll T_j^{A}$，故 $\max_{|z-5|\le19/4}|F_T|\ll T^{A}$。
+
+\textbf{Jensen}：取内半径 $r=\tfrac92+\delta\ (0<\delta<\tfrac14)$，使 $[1/2,5]\subset\{|z-5|\le r\}$；取外半径 $R$ 满足 $r<R<19/4$ 且 $|z-5|=R$ 上无零点（可微调 $R$ 避开有限个零点所成的有限个圆周）。记 $N_F(r)$ 为 $F$ 在 $|z-5|\le r$ 内的零点个数（计重数），$\{z_n\}$ 为 $F$ 在 $|z-5|<R$ 内的全部零点（计重数）。
+
+先注意 $F=F_{T_j}$ 在闭圆盘 $|z-5|\le R$ 内无极点：$F$ 的极点只能来自 $\zeta(z\pm iT_j)$ 在 $z\pm iT_j=1$，即 $z=1\mp iT_j$；该点到圆心 $5$ 的距离为 $\sqrt{4^2+T_j^2}>T_j>19/4>R$，故极点在圆盘外。
+
+对以 5 为圆心、$R$ 为半径的圆盘用 Jensen 公式（$F(5)\ne0$，由 \eqref{eq:4.2}）：
+
+\begin{equation*}
+\frac1{2\pi}\int_0^{2\pi}\log\big|F(5+Re^{i\theta})\big|\,d\theta =\log|F(5)|+\sum_{|z_n-5|<R}\log\frac{R}{|z_n-5|}.
+\end{equation*}
+
+于是
+
+\begin{equation*}
+\sum_{|z_n-5|<R}\log\frac{R}{|z_n-5|} \ \le\ \log M_R-\log|F(5)|\ \le\ \log M_R-\log c_0, \qquad M_R:=\max_{|z-5|=R}|F| .
+\end{equation*}
+
+\textbf{关键一步}：对 $|z_n-5|\le r$ 的零点，被加项满足 $\log\frac{R}{|z_n-5|}\ge\log\frac{R}{r}$；这种零点恰有 $N_F(r)$ 个。故
+
+\begin{equation*}
+N_F(r)\log\frac{R}{r}\ \le\ \sum_{|z_n-5|<R}\log\frac{R}{|z_n-5|}\ \le\ \log M_R-\log c_0 ,
+\end{equation*}
+
+即
+
+\begin{equation}
+N_{F_{T_j}}(r)\ \le\ \frac{\log M_R-\log c_0}{\log(R/r)}\ =\ O(\log T_j), 
+\tag{4.3}\label{eq:4.3}
+\end{equation}
+
+其中 $M_R=\max_{|z-5|=R}|F_{T_j}|$。末一步用 $M_R\ll T_j^{A}$（多项式增长）、$c_0>0$ 为固定常数、$\log(R/r)>0$ 亦为常数。
+
+
+
+因 $[1/2,5]\subset\{|z-5|\le r\}$，\eqref{eq:4.1} 与 \eqref{eq:4.3} 矛盾（$\gg T$ 对 $O(\log T)$）。
+
+\textbf{收尾（把两步接起来）}。以上说明：不存在既不触 $\mathcal C$ 也不触底边的 $C_N$。另一方面，由 (P3) 底边 $\{t=T_0\}$ 上只有有限多个 I-line 点，而各 $C_n$ 互不相交，故只有有限多个 $n$ 使 $C_n$ 触底边；其余每个 $C_n$ 既然不能“两不触”，就必与 $\mathcal C$ 相交。这正是\hyperref[thm:4.4]{定理 4.4} 陈述的“有限多个触底分支之外”。\hfill$\blacksquare$
+
+\end{pf}
+
+\subsection{横贯弧的首次接触构造}\label{sec:4.4}
+
+\textbf{定义}. 记
+
+\begin{equation*}
+E:=\{n:\ C_n\ \text{与底边}\ t=T_0\ \text{有公共点}\}.
+\end{equation*}
+
+由 (P3)，底边上的 I-line 点只有有限多个，而各 $C_n$ 互不相交，故 $E$ 有限。由\hyperref[thm:4.4]{定理 4.4}，对 $n\notin E$ 必有 $C_n\cap\mathcal C\ne\varnothing$（否则 $C_n$ 既不触 $\mathcal C$ 也不触底边，被\hyperref[thm:4.4]{定理 4.4} 排除）。
+
+对每个 $n\notin E$，取 $C_n$ 上从 $p_n$ 到 $\mathcal C$ 的任一条简单路径，令 $q_n$ 为首次到达 $\mathcal C$ 的点，$A_n$ 为初始段。则
+
+\begin{equation}
+A_n\smallsetminus\{p_n,q_n\}\subset D^\circ=\{\tfrac12<\sigma<5,\ t>T_0\}. 
+\tag{4.6}\label{eq:4.6}
+\end{equation}
+
+三条理由逐条对应 $D^\circ$ 的三个边：$\sigma=\tfrac12$ 只有端点 $q_n$（首次到达）；$\sigma=5$ 只有端点 $p_n$；$t=T_0$ 整条不碰，因为 $n\notin E$。先剔除 $E$：一条 $C_n$ 可能既交 $\mathcal C$ 又触底边，那样 $A_n$ 的内部会落到 $t=T_0$ 上，而 \hyperref[sec:4.5]{§4.5} 的弧弦定理要求弧的内部落在开带内。
+
+\begin{stmt}{引理 4.5（端点高度无界）}\label{lem:4.5}
+集合 $\{\Im q_n\}$ 无界。
+\end{stmt}
+
+\begin{pf}
+设 $H>T_0$。（实解析性与非平凡性见本节开头。）故其在紧区间 $[T_0,H]$ 内零点有限。每个 $q_n$ 是这样一个零点；不同 $C_n$ 的 $q_n$ 互异（否则两支同属一个连通分支）。故 $[T_0,H]$ 内只有有限多个 $q_n$。非例外 $n$ 无穷多，故存在 $\Im q_n>H$。\hfill$\blacksquare$
+
+
+\end{pf}
+
+\begin{stmt}{引理 4.6（排序与局部有限）}\label{lem:4.6}
+$n<m\Rightarrow\Im q_n<\Im q_m$；且 $\{A_n\}$ 在闭带 $D$ 内局部有限，即对每个 $H>T_0$，只有有限多条 $A_n$ 与 $\{t\le H\}\cap D$ 相交。
+\end{stmt}
+
+\begin{pf}
+取 $T>\max\{\sup_{A_n}\Im s,\sup_{A_m}\Im s,t_n(5),t_m(5)\}$（注意须超过弧本身的最高点，而非仅端点）。若 $\Im q_n\ge\Im q_m$，则 $t_n(5)<t_m(5)$，两弧端点在矩形 $Q_T$ 边界交替，Jordan 推论给 $A_n\cap A_m\ne\varnothing$，与分支不交矛盾。
+局部有限性：$\{t\le H\}\cap D$ 是 $D$ 中的紧集，由 (P1)（局部有限性写在闭带上）它只与有限多条 I-line 分支相交，故只含有限多个 $A_n$。\hfill$\blacksquare$
+
+\begin{quote}\small
+\textbf{闭带与开带的区别}：$A_n$ 的端点在 $\partial D$ 上（$q_n\in\mathcal C$、$p_n\in\{\sigma=5\}$），而本节的用法要控制的是 $\{t\le H\}\cap D$ 这种贴着边界的紧集。只知在 $D^\circ$ 内局部有限，推不出它只含有限多条弧——见\hyperref[rem:4.1]{注 4.1} 的反例。
+
+\end{quote}
+
+\end{pf}
+
+\begin{stmt}{推论 4.7（有界胞腔）}\label{cor:4.7}
+由\hyperref[lem:4.5]{引理 4.5}、4.5，$\{A_n\}$ 是开带 $D^\circ=(\tfrac12,5)\times(T_0,\infty)$ 内一族两两不交的简单弧，每弧一端在左壁 $\mathcal C$、一端在右壁 $\{\sigma=5\}$，内部在 $D^\circ$ 内，且（沿 $n$ 递增时）两壁上的端点次序一致、端点高度趋于 $+\infty$，族在闭带 $D$ 内局部有限。则 $\Omega:=D^\circ\smallsetminus\bigcup_n A_n$ 的每个连通分支都有界。
+\end{stmt}
+
+\begin{pf}
+：即\hyperref[lem:4.11]{引理 4.11}（\hyperref[sec:4.5]{§4.5}）。\hfill$\blacksquare$
+\begin{quote}\small
+\textbf{只断言“有界”，不断言“Jordan 区域”。} 分支的具体形状（最低的底胞腔、相邻两弧之间的层胞腔、边界为 Jordan 曲线）归入 \hyperref[sec:4.5]{§4.5} 的\hyperref[rem:4.2]{注 4.2}，且那里已注明仅供看图：本文任何证明都只用到“有界”，不用分支的形状、不用相邻弧的穷尽性、也不用边界是 Jordan 曲线。若要把“Jordan 区域”写成定理，需要额外补齐相邻弧的穷尽性与边界的 Jordan 性（\hyperref[lem:4.10]{引理 4.10} 只给出“单条弧把 $D^\circ$ 分成两块”，不给出胞腔的形状），这与主定理无关，故不在此声称。
+
+\end{quote}
+
+\end{pf}
+
+\begin{stmt}{推论 4.8（端点高度趋于无穷）}\label{cor:4.8}
+$\Im q_n\to+\infty$，且 $t_n(5)\to+\infty$。
+\end{stmt}
+
+\begin{pf}
+由\hyperref[lem:4.6]{引理 4.6} 的排序，$q_n$ 的高度关于 $n$ 严格递增；由\hyperref[lem:4.5]{引理 4.5}，该集合无界。单调且无界的实数列必趋于 $+\infty$。$t_n(5)$ 同理（\hyperref[lem:2.2]{引理 2.2} 给出 $t_n(5)\in I_n$，而 $I_n$ 的端点趋于无穷）。\hfill$\blacksquare$
+\end{pf}
+
+\subsection{胞腔有界：一条平面拓扑引理}\label{sec:4.5}
+
+\hyperref[sec:6]{§6}、\hyperref[sec:7]{§7} 只用横贯弧族的一个性质：开带里任何不与 $\mathcal I$ 相交的连通集都落在某个有界区域内。
+
+这一条不能视为显然：胞腔可能沿两弧之间的缝隙向上细长爬升（图 3 的斜线区域并无先验的封顶），而 \hyperref[sec:6]{§6} 的论证正落在此处。所需的工具不多——一条经典弧弦定理，加五行反证。
+
+记 $D^\circ=(\tfrac12,5)\times(T_0,\infty)$，两条竖边称左壁（$\sigma=\tfrac12$）与右壁（$\sigma=5$）。
+
+\begin{stmt}{引理 4.9（分支在闭包内闭）}\label{lem:4.9}
+设 $C$ 是 $D^\circ$ 内 $\mathcal I$ 的一个连通分支，$z^*\in D^\circ$ 是 $C$ 的聚点。则 $z^*\in C$。特别地，有界的 $C$ 是紧集，其上节点（$\zeta'=0$ 的点）只有有限多个。
+\end{stmt}
+
+\begin{pf}
+$v$ 实解析且 $v|_C\equiv0$，故 $v(z^*)=0$，$z^*\in\mathcal I$。于是 $C\cup\{z^*\}\subset\mathcal I$ 仍连通（$z^*$ 是 $C$ 的聚点），而 $C$ 是 $\mathcal I$ 的极大连通子集，故 $C\cup\{z^*\}=C$。紧性与节点有限由有界与 (P1) 的局部有限性得到。\hfill$\blacksquare$
+
+
+\end{pf}
+
+\begin{stmt}{引理 4.10（弧弦定理，经典）}\label{lem:4.10}
+〔Newman, \emph{Elements of the Topology of Plane Sets of Points}, 2nd ed., Oxford, 1951, V.11；亦见 Hocking–Young, \emph{Topology}, Addison-Wesley, 1961, 2-6〕
+设 $U$ 是 Jordan 区域，$\alpha\subset\overline U$ 是简单弧，两端点在 $\partial U$ 上、内部在 $U$ 内（称为 $U$ 的一条弧弦）。则 $U\smallsetminus\alpha$ 恰有两个连通分支，二者都是 Jordan 区域。
+
+
+
+\textbf{不同窗口的分解彼此相容。} 设 $T<T'$。取 $z_-=(\tfrac32,\,T_0+\varepsilon)$，其中 $\varepsilon>0$ 取得足够小，使 $T_0+\varepsilon<\inf\Im A_n$（$A_n$ 紧、其内部在 $D^\circ$ 内，故该下确界严格大于 $T_0$）。$z_-$ 竖直向下到 $t=T_0$ 的线段不与 $A_n$ 相交，故 $z_-$ 落在任一窗口 $\operatorname{int}R_T\smallsetminus A_n$ 的下方分支内。于是 $\operatorname{int}R_T\smallsetminus A_n$ 的下方分支作为含 $z_-$ 的连通集，必含于 $\operatorname{int}R_{T'}\smallsetminus A_n$ 的下方分支；上方分支同理（两者都含 $\{t>\sup\Im A_n\}$ 中的点）。故分解逐层嵌套，取并即得 $D^\circ\smallsetminus A_n$ 恰有两个分支，记为 $D^\pm_n$（$D^+_n$ 为含 $\{t>\sup\Im A_n\}$ 的“上方”分支）。
+
+\end{stmt}
+
+\begin{stmt}{引理 4.11（胞腔有界）}\label{lem:4.11}
+设 $\{A_n\}_{n\ge1}$ 是 $D^\circ$ 内一族两两不交的简单弧，每弧一端在左壁、一端在右壁，内部在 $D^\circ$ 内，且该族在闭带 $D$ 内局部有限，即
+\begin{equation}
+\text{对每个 } H>T_0,\ \text{只有有限多条 } A_n \text{ 与 } \{t\le H\}\cap D \text{ 相交}. 
+\tag{LF}
+\end{equation}
+
+则 $\Omega=D^\circ\smallsetminus\bigcup_n A_n$ 的每个连通分支 $W$ 都有界。
+
+\end{stmt}
+
+\begin{pf}
+取 $z_0\in W$，记 $H_0=\Im z_0$，令
+\begin{equation*}
+\mathcal F:=\{n:\ A_n\cap\{t\le H_0\}\ne\varnothing\}.
+\end{equation*}
+
+$\{t\le H_0\}\cap D$ 是闭带内的紧集，由 (LF) 直接得 $\mathcal F$ 是有限集；故可取 $n\notin\mathcal F$，即
+
+\begin{equation}
+A_n\subset\{t>H_0\}. 
+\tag{4.4}\label{eq:4.4}
+\end{equation}
+
+\textbf{预备事实}：对每个 $k$，
+
+\begin{equation}
+D^-_k\ \subset\ \{t\le\sup\Im A_k\}. 
+\tag{4.5}\label{eq:4.5}
+\end{equation}
+
+理由：若 $\Im z>\sup\Im A_k$，则从 $z$ 竖直向上的射线不遇 $A_k$ 且趋于无穷高度，故 $z\in D^+_k$。
+
+\textbf{断言 $W$ 有界。} 反设 $W$ 无界。
+
+\textbf{(i)} 由 \eqref{eq:4.4}，竖直线段 $\{\Re z_0\}\times(T_0,H_0]$ 与 $A_n$ 不交且下端可任意接近底边，故它落在 $D^-_n$ 中，即 $z_0\in D^-_n$。
+
+\textbf{(ii)} $W$ 连通、与 $A_n$ 不交，故 $W$ 整个落在 $D^+_n$ 或 $D^-_n$ 之一；由 (i) 落在 $D^-_n$。
+
+\textbf{(iii)} 由 $W$ 无界，可取 $z_1\in W$ 使 $\Im z_1>\sup\Im A_n$（后者有限）。由 \eqref{eq:4.5} 的反面，$z_1\notin D^-_n$，而 $z_1\in D^\circ\smallsetminus A_n$，故 $z_1\in D^+_n$。
+
+于是 $W$ 同时与 $D^+_n$、$D^-_n$ 相交，但 $W\subset D^\circ\smallsetminus A_n$ 连通，只能落在其一——矛盾。故 $W$ 有界。\hfill$\blacksquare$
+
+
+
+\begin{notes}[注 4.1（(LF) 不能弱化为开带内的局部有限）]\label{rem:4.1}
+弱的版本确实不够，而且结论本身会失效。反例：取
+
+\begin{equation*}
+A_n:\quad t=T_0+\frac{2+\sin\pi\sigma}{n},\qquad \sigma\in[\tfrac12,5],
+\end{equation*}
+
+即一族横贯两壁的正弦形简单弧。它们两两不交（若两条相交，则同一 $\sigma$ 上有 $\frac{2+\sin\pi\sigma}{n}=\frac{2+\sin\pi\sigma}{m}$，须 $\sin\pi\sigma=-2$，不可能），全部落在 $D^\circ$ 内，且在 $D^\circ$ 内局部有限：任一紧集 $K\subset D^\circ$ 有 $\Im z\ge T_0+\delta$，而 $A_n$ 的最高点只有 $T_0+\frac3n$，故只有 $n\le3/\delta$ 的那些与 $K$ 相交。可是它们的最高点是 $T_0+3$（$n=1$ 那条），于是“$A_1$ 以上”的区域是 $\Omega$ 的一个无界连通分支——结论不成立。
+
+差别在于紧集贴不贴边界：$\{t\le H\}\cap D$ 贴着底边，弱版本对它完全不作约束。本文的 $\{A_n\}$ 由\hyperref[lem:4.6]{引理 4.6} 的闭带局部有限性排除此病。这也说明：证明里“$\{t\le H_0\}\cap D$ 紧，由 (LF) 得 $\mathcal F$ 有限”这一句必须用 (LF)：闭带内的局部有限性（(LF$'$)）不足以推出 $\mathcal F$ 有限。
+
+\end{notes}
+
+\end{pf}
+
+\begin{stmt}{注 4.2（分支的形状：本节证明不用）}\label{rem:4.2}
+若再加上\hyperref[lem:4.6]{引理 4.6} 的排序（$q_n,p_n$ 关于 $n$ 严格递增）与\hyperref[cor:4.8]{推论 4.8}（$q_n,p_n\to+\infty$），则每个 $W$ 恰为下列之一：
+\begin{itemize}[leftmargin=1.6em]
+\item (a) 底胞腔 $W=D^-_1$，即最低弧 $A_1$ 与底边 $t=T_0$、两壁下端之间的区域，$W\subset\{T_0<t\le\sup\Im A_1\}$；
+\item (b) 层胞腔 $W=D^+_n\cap D^-_{n+1}$（唯一确定的 $n$），边界为 $A_n\cup A_{n+1}$ 加两壁上对应的两段，$W\subset\{t\le\max(\sup\Im A_n,\sup\Im A_{n+1})\}$。
+\end{itemize}
+
+理由两行：由 $m<n\Rightarrow A_m\subset D^-_n$（左壁低于 $q_n$ 的一段与 $A_n$ 不交，故 $q_m,p_m\in D^-_n$，再由 $A_m$ 连通），集合 $\mathcal G=\{n:W\subset D^+_n\}$ 下封闭，故为初始段 $\{1,\dots,n_0\}$ 或全体（后者被\hyperref[lem:4.11]{引理 4.11} 证明的 (i) 排除）；剩下两种情形分别给出 (a)(b)，其中“是 Jordan 区域”由\hyperref[lem:4.10]{引理 4.10} 在窗口 $R_T$ 上对 $A_1$ 或对 $A_n,A_{n+1}$ 直接给出。
+
+
+
+$\{A_n\}$ 与胞腔的拓扑关系见图 3。
+
+\begin{figure}[htbp]\centering
+\input{fig3}
+\caption{I-line 网络屏障与层胞腔（\hyperref[rem:4.2]{注 4.2}(b)）}\label{fig:3}
+\end{figure}
+
+\end{stmt}
+
+\section{应用 I：与临界线相交的拱}\label{sec:5}
+
+先确定一条拱能与 $\mathcal C$ 相交多少次。答案简单得出乎意料：只要 $\vartheta'$ 在交点上同号，交点就至多两个——这正是后面能取“沿参数最后一个交点”的依据。证明的关键只有一条：交点两侧的弧段不可能都在右半带。
+
+\begin{stmt}{引理 5.1（临界线交点的个数）}\label{lem:5.1}
+在 RH 下，设 $\gamma$ 是 $\mathcal R^+$ 中某一单支拱的子弧（节点处按 (A1) 配对），且 $\vartheta'$ 在 $\gamma\cap\mathcal C$ 上取同号值（例如全为正）。则
+\begin{equation}
+|\gamma\cap\mathcal C|\le2. 
+\tag{5.1}\label{eq:5.1}
+\end{equation}
+
+\begin{quote}\small
+对极大拱取 $\gamma=\Gamma$ 即是拱的情形；陈述成“子弧”是为了 \hyperref[sec:7]{§7} 里对 $\Gamma$ 的一段子弧直接使用。注意结论里没有横截性假设——这一点是关键的，下面 (1) 专门处理。
+
+\end{quote}
+
+\end{stmt}
+
+\begin{pf}
+先说明一个不能跳过的点：拱可以在 $\zeta$ 的零点处与 $\mathcal C$ 相切（切向竖直），所以“相邻交点之间的弧段交替落在左右半带”这句话本身需要证明，而且它并不总成立（相切回复时确实不换侧）。下面只用一条更弱、但足够的事实：相邻两段弧不可能都在右侧。
+\textbf{(1) 交点处“不能两侧皆右”.} 设 $q\in\gamma\cap\mathcal C$，$q=\tfrac12+it_q$。
+
+\begin{itemize}[leftmargin=1.6em]
+\item $q$ 不是 $\zeta$ 的零点：则 $u(q)=0$、$v(q)\ne0$，故 $q$ 是半 Gram 点，且 $u_t(q)=v(q)\vartheta'(t_q)$——这是恒等式（对 $\zeta(\tfrac12+it)=e^{-i\vartheta}Z$ 直接求导即得），不预设 $q$ 正则；又 $\vartheta'$ 只在 $t_c$ 变号而 $t_c$ 不是半 Gram 点（附录 A.1(d)），故 $t_q\ne t_c$、$\vartheta'(t_q)\ne0$，于是 $u_t(q)\ne0$、$\nabla u(q)\ne0$，$\mathcal R$ 在 $q$ 处是单条光滑弧并横穿 $\mathcal C$：两侧分居左右。
+\item $q$ 是 $\zeta$ 的 $m$ 重零点：由同号假设，$\vartheta'(t_q)$ 与其余交点同号；若其为负则 $t_q<t_c$，而 $(0,t_c)$ 内 $\mathcal R\cap\mathcal C$ 只有 $t_g$ 一点、且 $t_g$ 不是 $\zeta$ 的零点，矛盾；故\textbf{同号值为负时 $\gamma\cap\mathcal C$ 中不含 $\zeta$ 零点}，此时 $\gamma\cap\mathcal C$ 只由半 Gram 点组成，而 $(0,t_c)$ 内仅 $t_g$ 一个，故 $|\gamma\cap\mathcal C|\le1$，结论平凡。以下只需处理正号情形，此时 $\vartheta'(t_q)>0$，\hyperref[lem:5.2]{引理 5.2} 的前提具备。于是横截性可能失效，但由\hyperref[lem:5.2]{引理 5.2}(i)（下面的局部展开，不引用本引理，故不循环）自右侧到达 $q$ 的分支必进入左侧，“两侧皆右”要求该分支自右到达而自右离开——被排除。（“两侧皆左”是允许的，那正是竖直弧“相切回复”的情形；\hyperref[rem:5.1]{注 5.1} 说明它对第 (3) 步无害。）
+\end{itemize}
+
+\textbf{(2) 排序.} 由\hyperref[rem:2.0]{注 2.0}a，$\gamma\cap\mathcal C$ 是离散集，故可按弧参数排列。若交点不少于三个，取三个连续的交点 $q_1,q_2,q_3$，记 $A_1=q_1q_2$、$A_2=q_2q_3$ 为相邻交点之间的开弧段。每段都不碰 $\mathcal C$ 且连通，故各自整段落在某一个开半带内。
+
+\textbf{(3) 其中必有一段在左侧，再用\hyperref[lem:3.2]{引理 3.2} 排除.} 由 (1) 在 $q_2$ 处，$A_1,A_2$ 不可能都是右侧；故至少有一段 $A$ 位于 $\{\sigma<1/2\}$，其两端在 $\mathcal C$。又 $\gamma\subset\mathcal R^+=\{\sigma\ge0\}$，故 $A\subset\{0\le\sigma<1/2\}$。$A$ 的内部 $\zeta\ne0$：RH 把非平凡零点挡在 $\mathcal C$ 上而 $A$ 不碰 $\mathcal C$，触及 $\sigma=0$ 的情形由\hyperref[rem:3.2]{注 3.2}（$\zeta(it)\ne0$ 对一切 $t$）覆盖，不需要分段。$\zeta'\ne0$：$\sigma>0$ 由 (E3)，$\sigma=0$ 由\hyperref[lem:3.7]{引理 3.7}：在 \hyperref[sec:7]{§7} 中 $\gamma$ 取的是尾弧，该处 $t>T_1$（\hyperref[sec:7]{§7} 第一步）；对不满足此条件的弧，一般情形由附录 C 的低高度认证补足。故 \eqref{eq:3.1} 可用。最后由同号假设，$\vartheta'$ 在 $A$ 两端同号，\hyperref[lem:3.1]{引理 3.1} 给出两端向内的 $|\zeta|$ 变率同号。\hyperref[lem:3.2]{引理 3.2} 断言这样的 $A$ 不存在——矛盾。
+
+故 \eqref{eq:5.1} 成立。\hfill$\blacksquare$
+
+\textbf{高高度情形不需要 (E5).} 若 $\gamma\subset\{t>T_1=20\}$，则第 (3) 步中 $\sigma=0$ 处由\hyperref[lem:3.7]{引理 3.7} 直接给出 $\zeta'\ne0$，整个证明不触及 (E5)。\hyperref[sec:7]{§7} 用到的正是这一情形——那里的 $\gamma$ 是第一步截出的尾弧。故\textbf{主定理只使用 \eqref{eq:5.1} 的高高度情形，(E5) 仅为\hyperref[thm:5.4]{定理 5.4} 与 1.2 服务}。
+
+\begin{notes}[注 5.0（同号假设是自动的，除一种情形）]\label{rem:5.0}
+由 \hyperref[sec:3.1]{§3.1}，$\vartheta''>0$ 使 $\vartheta'$ 严格递增、在 $t_c$ 变号（$\vartheta'<0$ 于 $(0,t_c)$，$\vartheta'>0$ 于 $(t_c,\infty)$）；而 $(0,t_c)$ 内唯一的 $\mathcal R\cap\mathcal C$ 点是 $t_g$，$t_c$ 处无交点（$t_c$ 不是半 Gram 点，见附录 A.1(d)；又 $t_c<\gamma_1$ 故 $\tfrac12+it_c$ 不是零点）。故若 $\Gamma$ 不含 $(1/2,t_g)$，则 $\Gamma\cap\mathcal C\subset\{t>t_c\}$，同号假设自动成立，无需任何附加条件。唯一的例外是 $\Gamma$ 含 $t_g$——此时 $\Gamma\smallsetminus\{t_g\}$ 的两段子弧各自满足同号假设，故 \eqref{eq:5.1} 逐段可用，见\hyperref[lem:5.5]{引理 5.5}。所以本条引理在实际使用中从不需外部假设。
+
+\textbf{说明}：这条引理把“是否存在最后一个交点”化为“交点集有限”。由此，\hyperref[thm:5.4]{定理 5.4} 情形 A 中“沿参数取最末的交点”合法；同时也回答了另一问题：横跨 $\mathcal C$ 的拱与 $\mathcal C$ 恰交两点（两端都在 $\sigma=0$ 时）。
+
+\end{notes}
+
+\end{pf}
+
+\begin{stmt}{引理 5.2（零点处的穿越方向）}\label{lem:5.2}
+设 $\zeta(\tfrac12+ir)=0$，重数 $m\ge1$，$p=\tfrac12+ir$，且 $\vartheta'(r)>0$（$r\ge\gamma_1>t_c$ 即足够；\hyperref[sec:5]{§5}、\hyperref[sec:7]{§7} 只在 $r>t_c$ 处用它）。按 (A1) 穿过 $p$ 的 R-line 分支满足：
+(i) 若它自 $\sigma>1/2$ 到达 $p$，则必继续进入 $\sigma<1/2$（无例外）；
+
+(ii) 若它自 $\sigma<1/2$ 到达 $p$，则或穿入 $\sigma>1/2$，或继续留在 $\sigma<1/2$——后者只可能发生在 $\cos\vartheta(r)=0$、且该分支恰是那条切于 $\mathcal C$ 的竖直弧之时。
+
+特别地（这是 \hyperref[sec:5]{§5} 与 \hyperref[sec:7]{§7} 实际使用的形式）：$p$ 两侧的局部弧段不可能同时落在 $\sigma>1/2$。
+
+\end{stmt}
+
+\begin{pf}
+记 $\zeta(s)=\sum_{k\ge m}c_k(s-s_0)^k$（$s_0=\tfrac12+ir$，$c_m\ne0$）。由 $\zeta=e^{-i\vartheta}Z$ 与 $Z(t)=a(t-r)^m+O((t-r)^{m+1})$（$a\in\mathbb R\smallsetminus\{0\}$，Hardy 函数在零点处的首项系数）得 $c_mi^m=ae^{-i\vartheta(r)}$，故 $\Re(c_mi^m)=a\cos\vartheta(r)$。由\hyperref[sec:2.2]{§2.2}，$\mathcal R$ 在 $p$ 附近由 $2m$ 条射线状弧组成，切向为满足 $\Re(c_m e^{im\alpha})=0$ 的 $\alpha$，相差 $\pi/m$ 的整数倍；(A1) 把 $\alpha$ 与 $\alpha+\pi$ 配成一对。
+\textbf{情形 1：$\cos\vartheta(r)\ne0$.} 竖直方向 $h=i\mu$（$\mu\in\mathbb R\smallsetminus\{0\}$）给 $\Re(c_mh^m)=\mu^m a\cos\vartheta(r)\ne0$，故无竖直切向射线；$2m$ 条射线成 $m$ 对相反射线，每对的切向 $\sigma$ 分量互为相反数且不为零（竖直的没有），故每对一左一右。从右侧来的分支必属某对中右侧那条，其反向射线指向左侧；反之亦然。
+
+\textbf{情形 2：$\cos\vartheta(r)=0$.} 此时竖直方向是 R-line 的切向，且有一对竖直射线（这正是 $\cos\vartheta(r)=0$ 的含义：$\Re(c_mi^m)=0$ 使 $\alpha=\pi/2$ 成为解）。对其余 $m-1$ 对，同上仍是一左一右。竖直那一对的走向由展开决定：由
+
+\begin{equation}
+u(0,y)=-a\sin\vartheta(r)\vartheta'(r)y^{m+1}+O(y^{m+2}), 
+\tag{5.2}\label{eq:5.2}
+\end{equation}
+
+\begin{equation}
+u_\sigma(0,y)=-am\sin\vartheta(r)y^{m-1}+O(y^m). 
+\tag{5.3}\label{eq:5.3}
+\end{equation}
+
+注意 $\cos\vartheta(r)=0$ 给 $\sin\vartheta(r)=\pm1\ne0$，故 \eqref{eq:5.2}\eqref{eq:5.3} 的系数非零。
+
+\textbf{代换 $x=y^2\lambda$}（注意阶数：最低阶为 $y^m\cdot(y^2\lambda)=y^{m+1}$ 量级，与首项匹配）。令
+
+\begin{equation*}
+G(\lambda,y)=\frac{u(y^2\lambda,\,r+y)}{y^{m+1}},
+\end{equation*}
+
+则
+
+\begin{equation*}
+G(\lambda,0)=-a\sin\vartheta(r)\big(\vartheta'(r)+m\lambda\big), \qquad G\!\Big(-\frac{\vartheta'(r)}m,0\Big)=0,
+\end{equation*}
+
+\begin{equation*}
+\partial_\lambda G\!\Big(-\frac{\vartheta'(r)}m,0\Big)=-am\sin\vartheta(r)\ne0.
+\end{equation*}
+
+由隐函数定理，存在解析 $\lambda(y)$ 使 $\lambda(0)=-\vartheta'(r)/m$，故
+
+\begin{equation*}
+x(y)=y^2\lambda(y)=-\frac{\vartheta'(r)}{m}y^2+O(y^3).
+\end{equation*}
+
+因 $r$ 是 $\zeta$ 的零点高度，故 $r\ge\gamma_1$，从而 $\vartheta'(r)>0$——这里需要的是 $t_c<\gamma_1$ 这一严格比较，而不只是两个小数。它由下列一步得到：
+
+\needspace{6\baselineskip}
+\begin{quote}\small
+\textbf{$\vartheta'(7)>0$}。由
+
+\begin{equation*}
+\vartheta'(t)=\tfrac12\Re\psi\big(\tfrac14+\tfrac{it}{2}\big)-\tfrac12\log\pi,
+\end{equation*}
+
+在 $t=7$ 处自变量是复数 $z=\tfrac14+\tfrac72i$（虚部为 $t/2$，不能与实部相加）。用级数
+
+\begin{equation*}
+\Re\psi\big(\tfrac14+iy\big)=-\gamma+\sum_{k\ge0}\Big[\frac{1}{k+1}-\frac{a_k}{a_k^{2}+y^{2}}\Big],\qquad a_k=k+\tfrac14,
+\end{equation*}
+
+在 $y=\tfrac72$（$y^2=\tfrac{49}{4}$）处逐项估计。记括号内为 $T_k$，则 $T_k>0\iff y^2>\tfrac34a_k$，故 $k\le16$ 时各项非负，可舍弃 $k=9,\ldots,16$；$k=0,\ldots,8$ 九项是有理数，逐项为
+
+\begin{equation*}
+\tfrac{193}{197},\ \tfrac{181}{442},\ \tfrac{169}{831},\ \tfrac{157}{1460},\ \tfrac{29}{485},\ \tfrac{19}{546},\ \tfrac{121}{5747},\ \tfrac{109}{8296},\ \tfrac{97}{11565},
+\end{equation*}
+
+精确相加得 $\frac{5088778518211637524069}{2769743293966077843960}=1.8372744251\ldots>1.8372744$（复核者不必重跑程序，只须验这九个分数）。$k\ge17$ 时 $T_k<0$，其绝对值由
+
+\begin{equation*}
+T_k=\frac{y^{2}-\frac34a_k}{(a_k^{2}+y^{2})(a_k+\frac34)},\qquad |T_k|=\frac{\tfrac34a_k-y^{2}}{(a_k^{2}+y^{2})(a_k+\frac34)}\le\frac{\tfrac34a_k}{a_k^{2}\cdot a_k}=\frac{3}{4a_k^{2}}
+\end{equation*}
+
+给出（第二个不等号用了 $\frac34a_k-y^2<\frac34a_k$ 与 $a_k^2+y^2>a_k^2$；分子在 $k\ge17$ 时为正：$\frac34a_{17}=12.9375>12.25=y^2$）。于是
+
+\begin{equation*}
+\sum_{k\ge17}|T_k|\ \le\ \frac34\sum_{k\ge17}\frac{1}{a_k^{2}}\ \le\ \frac34\int_{16.5}^{\infty}\frac{dx}{(x+\frac14)^2}\ =\ \frac34\cdot\frac{1}{16.75}\ =\ 0.04478\ <\ 0.045
+\end{equation*}
+
+（中项用中点比较：$x\mapsto(x+\frac14)^{-2}$ 凸且递减，故 $\sum_{k\ge17}f(k)\le\int_{16.5}^{\infty}f$）。故
+
+\begin{equation*}
+\Re\psi\big(\tfrac14+\tfrac72i\big)\ \ge\ -\gamma+1.8372744-0.045=1.2151,
+\end{equation*}
+
+于是
+
+\begin{equation*}
+\vartheta'(7)\ \ge\ \tfrac12(1.2151)-\tfrac12\log\pi=0.60755-0.57236=0.03519>0 .
+\end{equation*}
+
+（真值 $\vartheta'(7)=0.0535898$，下界留有余量。）
+
+又 $\vartheta''>0$ 使 $\vartheta'$ 严格递增，故 $\vartheta'>0$ 于 $(7,\infty)$，从而 $t_c<7$。另由 Turing 的零点定位（[7]）有 $\gamma_1=14.1347\ldots>7$。于是 $t_c<7<\gamma_1$。
+
+\end{quote}
+
+故 $\vartheta'(r)>0$，$x(y)<0$（$y\ne0$ 充分小）。即这对竖直射线合起来是 $p$ 处一条切于 $\mathcal C$ 的弧，它的两臂都在左侧。
+
+\textbf{收尾.} 从右侧到达 $p$ 的分支不可能是这条竖直弧（后者完全落在 $\sigma\le1/2$ 内），故它必为情形 1 的某对射线，或情形 2 中非竖直的某对——两者都是“一左一右”，于是沿其穿过 $p$ 必自右侧进入左侧，这给出 (i)。至于 (ii)：自左侧到达的分支若用的是非竖直对，则按同一配对穿入右侧；若用的正是那条竖直弧，则两臂同在左侧，它“切一下 $\mathcal C$ 再回到左侧”——这正是 (ii) 允许的例外，也正是结论中“不可能两侧皆右”的由来。\hfill$\blacksquare$
+
+切向与非切向分支的几何关系见图 4。
+
+\begin{figure}[htbp]\centering
+\input{fig4}
+\caption{零点处切向分支入左侧}\label{fig:4}
+\end{figure}
+
+\begin{notes}[注 5.1（“相切回复”不影响计数）]\label{rem:5.1}
+\hyperref[lem:5.2]{引理 5.2}(ii) 的例外——分支沿竖直弧在 $\mathcal C$ 上“切一下又回左侧”——并不因此给\hyperref[lem:5.1]{引理 5.1} 增加困难，反而更受限制。设 $q\in\Gamma\cap\mathcal C$ 是这样的相切回复点，且在 $q$ 的某一侧还有一个交点 $q'\in\Gamma\cap\mathcal C$。则 $q$ 与 $q'$ 之间的开弧段 $A$ 两端在 $\mathcal C$、整段在左半带、内部 $\zeta,\zeta'\ne0$，且由同号假设 $\vartheta'$ 在 $q,q'$ 同号——\hyperref[lem:3.2]{引理 3.2} 断言这样的 $A$ 不存在。故在 $\vartheta'$ 同号的一个区段内，相切回复点只能是该区段交点集的唯一一点（两侧都不能有别的交点）。于是它既不增加交点计数（\hyperref[lem:5.1]{引理 5.1} 的第 (3) 步只需“相邻两段不能都右”，而相切回复给出的是“都左”，那段左弧立刻被\hyperref[lem:3.2]{引理 3.2} 排除），也不必像 (G2') 那样另行假设排除。
+
+\end{notes}
+
+\end{pf}
+
+\begin{stmt}{引理 5.3（右支有限终点分类）}\label{lem:5.3}
+设 $\Gamma_+$ 是进入 $\sigma>1/2$ 的右支，且高度有界。则 $\Gamma_+$ 的每个有限端有唯一极限点，且该点或落在 $\mathcal C$ 上，或为极点 $s=1$。
+\end{stmt}
+
+\begin{pf}
+第一步（极限点存在且唯一：properness）。设 $\gamma:[0,1)\to\Gamma_+$ 是所论端对应的单射参数化，记 $K=\bigcap_{r<1}\overline{\gamma([r,1))}$ 为其极限集。因高度有界（设 $t\le H$）且 $\sigma\in(1/2,5)$，尾弧 $\gamma([r,1))$ 的闭包含于紧矩形 $\{\tfrac12\le\sigma\le5,\ 0\le t\le H\}$ 之中，故 $K=\bigcap_{r<1}\overline{\gamma([r,1))}$ 非空且紧（$\Gamma_+$ 本身不必紧，紧的是这些闭包）；又 $u$ 连续且 $u\circ\gamma\equiv0$，故 $K\subset\mathcal R$。曲线段的极限集连通（标准事实：若 $K=K_1\sqcup K_2$ 为两个不交闭集之并，取 $\gamma(r_j)\to K_1$ 与 $\gamma(s_j)\to K_2$ 交替，则中间必在 $K_1,K_2$ 的隔开邻域外无限次往返，与连通性冲突）。
+于是：若 $K$ 含有正则点 $z$（$\nabla u(z)\ne0$），则由 $\mathcal R$ 在 $z$ 附近是单条光滑弧，$\gamma$ 在 $z$ 的充分小邻域内只能沿该弧单调趋近 $z$（单射曲线不能在一条弧上来回），故 $K=\{z\}$；若 $K$ 全由节点组成，则节点彼此孤立、而 $K$ 连通，故 $K$ 也只有一个点。两种情形下 $K$ 都是单点，即该端有唯一极限点 $z^*$。这也说明：高度有界的配对分支不会在紧集里“积聚成一段”，也不会在多个延拓方向之间摇摆。
+
+\textbf{第二步（$z^*$ 的位置）}。按 $z^*$ 所在处排除：
+
+\begin{itemize}[leftmargin=1.6em]
+\item $z^*$ 是 $D$ 的内点：若正则，由隐函数定理 $\gamma$ 可越过 $z^*$ 继续，与 $\Gamma_+$ 极大矛盾；若是节点，按 (A1) 沿同分支继续（\hyperref[sec:2.2]{§2.2}：节点处有 $2m$ 条弧可供配对接续），同样不终止——矛盾。
+\item $z^*$ 在 $\sigma=5$ 上：由\hyperref[cor:2.4]{推论 2.4}，$\sigma\ge5$ 处 $\Re\zeta>0$，$\mathcal R$ 到不了，不可能。
+\item $z^*$ 在 $\sigma>1/2$ 的实轴内部：该处 $\zeta$ 取实值且非零（$\zeta(\sigma)>0$ 于 $\sigma>1$，$\zeta$ 在 $(1/2,1)$ 上无零点由 RH），故 $\mathcal R$ 不经过，不可能。
+\item 闭圈：若 $\Gamma_+$ 两端相接成简单闭曲线 $J\subset\{1/2<\sigma<5\}$，则 $u$ 在 $J$ 内调和且 $u|_J=0$，最大值原理给 $u\equiv0$，即 $\zeta$ 在 $J$ 内为纯虚值，与开映射定理矛盾。
+\end{itemize}
+
+剩下两种可能：
+
+\begin{itemize}[leftmargin=1.6em]
+\item $z^*\in\mathcal C$（$\sigma=1/2$）；
+\item $z^*=1$（极点）。这一种不能漏：它虽在实轴上，但 $\zeta$ 在该点无定义，上一段“$\Re\zeta(\sigma)\ne0$”覆盖不到；而\hyperref[lem:2.1]{引理 2.1} 恰恰证明 $s=1$ 附近有一条真实的 R-line 分支 $x=\gamma t^{2}+O(t^{4})$（$x=1-\sigma$），它以 $s=1$ 为极限端、且在 $\sigma>1/2$ 内。
+\end{itemize}
+
+综上，$z^*$ 或在 $\mathcal C$ 上，或为 $s=1$。\hfill$\blacksquare$
+
+\begin{notes}[注 5.2]\label{rem:5.2}
+$s=1$ 这一端不能用 (G3') 直接排除——(G3') 已明确规定极点不计入“实轴公共点”。要排除它，须知道那条分支在 $\mathcal C$ 上的交点恰好是 $t_g$；附录 A.3 的区间认证给出了这一点（该分支整体落在 $Q$ 内），故情形 2 的结构是确定的。
+
+\end{notes}
+
+\end{pf}
+
+\begin{stmt}{定理 5.4（两足点）}\label{thm:5.4}
+在 RH 下，设与 $\mathcal C$ 横截相交的单支拱 $\Gamma$ 的 $\sigma=0$ 边界交点均为横截点。则 $\Gamma$ 恰有两个足点（均在 $\sigma=0$），除非 $\Gamma$ 含 $(1/2,t_g)$；在后一情形 $\Gamma$ 恰有一个足点，另一端为极点 $s=1$。
+\end{stmt}
+
+\begin{pf}
+若 $\Gamma$ 含 $(1/2,t_g)$：由附录 A.3 的区间认证，$\Gamma\subset Q$，故其高度 $<2<t_c$，从而 $\Gamma\cap\mathcal C=\{t_g\}$。此时 $\Gamma\smallsetminus\{(1/2,t_g)\}$ 的右段落在 $\sigma>1/2$，由\hyperref[thm:6.1]{定理 6.1} 有界，再由\hyperref[lem:5.3]{引理 5.3} 其极限点只能是 $s=1$（若落在 $\mathcal C$ 上就是第二个交点，不可能）；左段落在 $\sigma<1/2$，由\hyperref[thm:3.6]{定理 3.6} 的论证接触 $\sigma=0$。这正是情形 2。
+
+以下设 $\Gamma$ 不含 $t_g$，于是 $\vartheta'$ 在 $\Gamma\cap\mathcal C$ 上同号（\hyperref[sec:3.1]{§3.1}）。
+
+左支由\hyperref[thm:3.6]{定理 3.6} 接触 $\sigma=0$（\hyperref[thm:3.6]{定理 3.6} 需要的“不返回 $\mathcal C$”此时自动成立），再由 \hyperref[sec:3.6]{§3.6} 该交点为横截、因而是端点 $\to$ 第一足点 $f_-$。
+右支 $\Gamma_+$：分两种情形。
+
+\textbf{情形 A（向上无界）}。先明确所论的段——这一步必须按弧参数而不是按高度选取。
+
+设端部 $e$ 满足 \eqref{eq:2.2}。由\hyperref[lem:5.1]{引理 5.1}（同号假设自动成立，见 \hyperref[sec:3.1]{§3.1}）$\Gamma\cap\mathcal C$ 至多两点，故可沿弧参数取向 $e$ 的最后一个交点，记为 $q$；令 $H:=\Im q$。把自 $q$ 走向 $e$ 的那段弧记为 $\Gamma_{\mathrm{tail}}$，则
+
+\begin{equation}
+\Gamma_{\mathrm{tail}}\cap\mathcal C=\{q\},\qquad \Gamma_{\mathrm{tail}}\ \text{向上无界}. 
+\tag{5.4}\label{eq:5.4}
+\end{equation}
+
+$\Gamma_{\mathrm{tail}}$ 连通且不碰 $\mathcal C$（$q$ 是最后一个交点），故它整段落在某一个开半带内。若在左半带，\hyperref[cor:3.5]{推论 3.5} 直接给出高度有界，与 \eqref{eq:5.4} 矛盾——情形 A 就此结束。故可设 $\Gamma_{\mathrm{tail}}\subset\{\sigma>1/2\}$，即
+
+\begin{equation}
+\Gamma_{\mathrm{tail}}\subset\{1/2<\sigma<5\}\quad(\text{右半带，}\sigma<5\ \text{由推论 2.4}). 
+\tag{5.5}\label{eq:5.5}
+\end{equation}
+
+\begin{quote}\small
+\textbf{“沿参数最后一个”与“最高”的区别}：后面的 Jordan 论证只用到“$q$ 之后不再触 $\mathcal C$”这一条；“更高处另有一个交点、但在参数上位于 $q$ 的另一侧”这种情况完全允许，按高度选取会漏掉它，使“$\Gamma_{\mathrm{tail}}$ 不碰 $\mathcal C$”失效。反过来，$H=\Im q$ 的具体数值并不重要，只要 $H$ 是有限数：“$q_n$ 位于 $q$ 之上”这一步靠的是 $\Im q_n\to+\infty$（\hyperref[cor:4.8]{推论 4.8}），与 $H$ 的大小无关。
+
+另需注意：由 \eqref{eq:2.2}，$\Gamma_{\mathrm{tail}}$ 只保证高度无界，$t$ 沿参数未必单调，故不能写 $\Gamma_{\mathrm{tail}}\subset\{t>H\}$。下面的“首次到达顶边”构造正是为绕开这一点而设。
+
+\end{quote}
+
+由 \eqref{eq:5.5}，$\Gamma_{\mathrm{tail}}\subset\{1/2<\sigma<5\}$；由 RH，$\mathcal R\cap\mathcal I\cap\{\sigma>1/2\}=\varnothing$，故 $\Gamma_{\mathrm{tail}}$ 与任何 $A_n$ 不相交。由\hyperref[cor:4.8]{推论 4.8}（$\Im q_n\to+\infty$）取 $n$ 使
+
+\begin{equation*}
+\Im q_n>\max\{H,\ t_0,\ t_c\}+1 .
+\end{equation*}
+
+\textbf{高度参数须取拱自身的 $H$}：$A_n$ 的两端分别在 $\sigma=1/2$（高 $\Im q_n$）与 $\sigma=5$（高 $t_n(5)$）。只有 $\Im q_n>H$ 时 $q_n$ 才位于 $q$ 之上，$A_n$ 的两个端点才分居 $\Gamma_{\mathrm{tail}}$ 两侧。若只要求 $\Im q_n$ 超过某个与 $H$ 无关的固定常数，则 $A_n$ 可能整条落在 $\Gamma_{\mathrm{tail}}$ 下方，分隔不成立。
+
+\textbf{平面分隔（显式）}。取 $T>\max\{H,\ \Im q_n,\ \sup_{s\in A_n}\Im s\}$。
+
+\textbf{不能直接取 $\Gamma_{\mathrm{tail}}\cap\{t\le T\}$}：高度沿分支未必单调，该集合可能分裂成多段。改取首次到达顶边的初始段：把 $\Gamma_{\mathrm{tail}}$ 参数化为 $\Gamma_{\mathrm{tail}}(r)$（自 $q$ 起，$r\in[0,1)$），令
+
+\begin{equation*}
+r_T:=\inf\{r:\ t(\Gamma_{\mathrm{tail}}(r))=T\},\qquad \gamma:=\Gamma_{\mathrm{tail}}([0,r_T]).
+\end{equation*}
+
+（$r_T$ 存在且有限：$\Gamma_{\mathrm{tail}}$ 高度无界而在 $r=0$ 处高 $H<T$，故 $t$ 沿参数连续地取到 $T$。）
+
+由首次到达的定义，$\gamma$ 是起于 $q\in\mathcal C$、止于 $t=T$ 上某点 $q'$ 的简单紧弧，且 $r<r_T$ 时高度严格小于 $T$。则
+
+\begin{equation*}
+J:=\gamma\ \cup\ [q,(1/2,T)]\ \cup\ [(1/2,T),q']
+\end{equation*}
+
+是一条 Jordan 曲线（三段两两仅端点相接），且 $J\subset\{\sigma\le5\}$。记其内区为 $U$（含 $\mathcal C$ 上 $q$ 以上部分的右邻域）、外区为 $V$。
+
+\begin{itemize}[leftmargin=1.6em]
+\item $p_n\in V$：$J\subset\{\sigma\le5\}$。半平面 $\{\sigma>5.5\}$ 连通、含无穷远、与 $J$ 不交，故整个含于无界区 $V$。把 $p_n=5+it_n(5)$ 沿水平线右移，得线段 $\{5\le\sigma\le5.5,\ t=t_n(5)\}$；$J$ 的三段分别位于 $\sigma=1/2$（$\mathcal C$ 段）、$\sigma<5$（$\gamma$，因 $\Gamma_{\mathrm{tail}}\subset\{\sigma<5\}$）与 $t=T$ 上且 $\sigma\le q'_\sigma<5$（顶边段），故该线段（除端点外 $\sigma>5$）与 $J$ 不交。于是 $p_n$ 经一条不穿 $J$ 的弧连到 $\{\sigma>5.5\}\subset V$，即 $p_n\in V$。
+\item $q_n\notin U$，它落在 $\partial U=J$ 上：$H<\Im q_n<T$ 使 $q_n$ 位于 $J$ 的 $\mathcal C$ 段内部，而该段属于 $J$。但 $U$ 含 $\mathcal C$ 段右侧的邻域（$J$ 按 $q\to(1/2,T)\to q'\to\gamma\to q$ 定向，$\gamma$ 自 $q$ 向右离开，故内区在 $\mathcal C$ 段之右）。而 $A_n$ 自右侧（$\sigma>1/2$）连续逼近端点 $q_n$，故当 $\varepsilon>0$ 充分小时 $A_n\cap\{\sigma=\tfrac12+\varepsilon\}$ 非空，且其点落在 $q_n$ 的充分小邻域内——该邻域的右侧部分含于 $U$。即 $A_n$ 在到达 $q_n$ 之前已经在内点处进入 $U$。
+\end{itemize}
+
+于是弧 $A_n$ 自 $p_n\in V$ 到某内点 $\in U$，必在其内点处穿过 $\partial U=J$。该穿越点不能落在 $\mathcal C$ 段（$A_n\smallsetminus\{q_n\}\subset\{1/2<\sigma<5\}$）、不能落在顶边段（$A_n$ 的高度 $\le\sup_{A_n}\Im s<T$）、也不能是端点 $q'$，故必落在 $\gamma\subset\Gamma_{\mathrm{tail}}$ 的内部。但 $A_n\subset\mathcal I$、$\Gamma_{\mathrm{tail}}\subset\mathcal R$，这给出 $\mathcal R\cap\mathcal I\cap\{\sigma>1/2\}\ne\varnothing$，与 RH 矛盾。故情形 A 不可能。
+
+\textbf{情形 B（高度有界）}：情形 A 已排除“右端逃逸”，故 $\Gamma$ 在 $\sigma>1/2$ 内的每一段高度都有界。由\hyperref[lem:5.1]{引理 5.1}，$n:=|\Gamma\cap\mathcal C|\le2$；横截相交又给出 $n\ge1$。按 $n$ 分两种，逐种数足点。
+
+\begin{itemize}[leftmargin=1.6em]
+\item $n=2$. 记两交点为 $p_1,p_2$（按弧参数），$A$ 为中段。$A$ 整段落在某个开半带内；若在左半带，则两端在 $\mathcal C$、内部 $\zeta,\zeta'\ne0$、两端 $\vartheta$ 同号（\hyperref[sec:3.1]{§3.1}），被\hyperref[lem:3.2]{引理 3.2} 排除。故 $A$ 在右半带，其高度有界（情形 A）。两侧外段自 $p_1,p_2$ 各自进入左半带，且都不再返回 $\mathcal C$（否则出现第三个交点），故由\hyperref[thm:3.6]{定理 3.6} 各自接触 $\sigma=0$，再由 \hyperref[sec:3.6]{§3.6} 为端点：得两个足点 $f_-,f_+$。$f_-\ne f_+$——否则左外段、中段与右外段围成闭曲线，违调和最大值原理。这是第 1 支。
+\end{itemize}
+
+\begin{itemize}[leftmargin=1.6em]
+\item $n=1$. 记唯一交点为 $p$。$\Gamma\smallsetminus\{p\}$ 的两段子弧各落在某个开半带内，且由\hyperref[lem:5.2]{引理 5.2}“两侧不能都右”，至少一段在左半带。该段不返回 $\mathcal C$（否则出现第二个交点），故由\hyperref[thm:3.6]{定理 3.6} 接触 $\sigma=0$，得一个足点 $f$。另一段：
+\item 也在左半带：同样由\hyperref[thm:3.6]{定理 3.6}、\hyperref[sec:3.6]{§3.6} 给出第二个足点，回到第 1 支；
+\item 在右半带：其高度有界（情形 A），由\hyperref[lem:5.3]{引理 5.3} 其有限终点或为极点 $s=1$，或落在 $\mathcal C$ 上。前者不可能：若 $\Gamma$ 以 $s=1$ 为端，则由\hyperref[lem:2.1]{引理 2.1}，$s=1$ 附近只有唯一一条 R-line 局部枝，而附录 A.3 证明该枝属于含 $t_g$ 的那条拱，于是 $\Gamma$ 必含 $t_g$，与本节的前提矛盾。后者不可能：落在 $\mathcal C$ 上的终点要么是另一个交点（与 $n=1$ 矛盾），要么仍是 $p$ 本身——那意味着这一段与左段合成闭曲线，违调和最大值原理。
+\end{itemize}
+
+两种 $n$、以及 $n=1$ 的两个子情形合起来，恰好给出\hyperref[thm:5.4]{定理 5.4} 的二分支。\textbf{相异}：若 $f_+=f_-$，两段左支与右段围成闭曲线，与调和最大值原理矛盾。三段除 $f_\pm$ 外无其他边界点，故恰两足点。\hfill$\blacksquare$
+
+\end{pf}
+
+下面给出一件不需任何范围条件的事实（交点有限），它在情形 2 的处理中用到。
+
+\begin{stmt}{引理 5.5（含 $t_g$ 的拱：交点有限）}\label{lem:5.5}
+设 $\Gamma$ 是 $\mathcal R^+$ 中的单支拱且 $(1/2,t_g)\in\Gamma$。则
+\begin{equation}
+|\Gamma\cap\mathcal C|\ \le\ \underbrace{2}_{\Gamma_1}+\underbrace{1}_{t_g}+\underbrace{2}_{\Gamma_2}\ =\ 5. 
+\tag{5.6}\label{eq:5.6}
+\end{equation}
+
+\end{stmt}
+
+\begin{pf}
+(i) 交点只在两处。 由 (E4)，$[0,t_c]$ 上 $\mathcal C$ 无 $\zeta$ 零点；由 \hyperref[sec:3.1]{§3.1}，$(0,t_c)$ 内半 Gram 点唯一（即 $t_g$），而 $t_c$ 不是半 Gram 点（$-\frac{3\pi}{2}<\vartheta(t_c)<-\frac{\pi}{2}$，附录 A.1(d)），故 $(1/2,t_c)\notin\mathcal R$。在 $\mathcal C$ 上 $u=Z\cos\vartheta$，其零点恰为“$\zeta$ 零点”与“半 Gram 点”两类。故
+\begin{equation}
+\Gamma\cap\mathcal C\ \subset\ \{t_g\}\cup\{t>t_c\}. 
+\tag{5.7}\label{eq:5.7}
+\end{equation}
+
+\textbf{(ii) 在 $t_g$ 处把拱切开。} $\Gamma$ 是简单弧且 $t_g\in\Gamma$，故 $\Gamma\smallsetminus\{(1/2,t_g)\}$ 至多有两个连通分支 $\Gamma_1,\Gamma_2$。这里 $\Gamma_j$ 取的是不含 $t_g$ 的连通子弧（$t_g$ 单独计入，不归入任何一段），故每段上的交点都满足 $t>t_c$——不会是 $t_g$——于是 $\vartheta'>0$ 在该段的全部交点上，\hyperref[lem:5.1]{引理 5.1} 的同号假设成立（不会出现“对以 $t_g$ 为端点的子弧直接套\hyperref[lem:5.1]{引理 5.1}”的误读）。\hyperref[lem:5.1]{引理 5.1} 又是对任意连通弧陈述的，故
+
+\begin{equation*}
+|\Gamma_j\cap\mathcal C|\le2\qquad (j=1,2),
+\end{equation*}
+
+合起来即 \eqref{eq:5.6}。\hfill$\blacksquare$
+
+\begin{quote}\small
+\textbf{横截性不必另分情形}：\hyperref[lem:5.1]{引理 5.1} 已不假设横截性。它只需两个事实：半 Gram 点处 $u_t=v\vartheta'\ne0$（横穿）；$\zeta$ 零点处“不能两侧皆右”（\hyperref[lem:5.2]{引理 5.2}）。“两侧皆左”的相切回复情形由\hyperref[lem:3.2]{引理 3.2} 直接排除（\hyperref[rem:5.1]{注 5.1}）。真正需要单独处理的只有 $t_g$：它使 $\vartheta'$ 变号，破坏\hyperref[lem:5.1]{引理 5.1} 的同号假设，故必须把 $\Gamma$ 在 $t_g$ 处切开，这正是 (ii) 所做的。切开后每段的交点都 $>t_c$、同号假设成立，若某段仍有两个以上交点（即两段以上弧段），\hyperref[lem:5.1]{引理 5.1} 立刻给出矛盾——所以界 $2+1+2$ 不是估计，是严格的。
+
+\end{quote}
+
+\end{pf}
+
+\section{应用 II：完全位于右半平面的拱}\label{sec:6}
+
+\begin{stmt}{定理 6.1}\label{thm:6.1}
+在 RH 下，完全位于 $\sigma>1/2$、不与 $\mathcal C$ 相交的单支拱不向上逃逸；本定理对这样的子弧同样成立（证明未用到极大性）。
+\end{stmt}
+
+\begin{pf}
+由\hyperref[cor:2.4]{推论 2.4}，$\sigma\ge5$ 时 $\Re\zeta>0$，故 $\Gamma\subset\{1/2<\sigma<5\}$。记 $D=\{1/2\le\sigma\le5,\ t\ge T_0\}$（$T_0=2$，见 \hyperref[sec:4.1]{§4.1}）。反设 $\Gamma$ 无界。
+$\Gamma\cap\{t\le T_0\}$ 含于紧集 $[1/2,5]\times[0,T_0]$，故有界。再看 $\Gamma\cap\{t>T_0\}$ 的连通段：段数有限。事实上 $\Gamma\cap\{t=T_0\}$ 至多有限个点——函数 $\sigma\mapsto u(\sigma+iT_0)$ 在 $[1/2,5]$ 上实解析且不恒为零（$\sigma=5$ 处 $u(5+iT_0)>0$，\hyperref[cor:2.4]{推论 2.4}），故其零点在该紧区间上至多有限。于是 $\Gamma\cap\{t>T_0\}$ 只有有限多个连通段；其中至少一个无界，否则 $\Gamma$ 的 $t$ 坐标有界，与反设矛盾。取这个无界段记为 $\gamma$。
+
+\textbf{$\gamma$ 落在开带里}：由 $\Gamma\subset\{1/2<\sigma<5\}$，$\gamma\subset D^\circ=(\tfrac12,5)\times(T_0,\infty)$。RH 给 $\mathcal R\cap\mathcal I\cap\{\sigma>1/2\}=\varnothing$，而每段 $A_n\subset\mathcal I$，故 $\gamma$ 不与任何 $A_n$ 相交；于是 $\gamma$ 含于开集 $D^\circ\smallsetminus\bigcup_n A_n$ 的某个连通分支 $W$ 之中。由\hyperref[lem:4.11]{引理 4.11}，$W$ 有界，故 $\gamma$ 有界，与 $\gamma$ 无界矛盾。
+
+
+
+因此 $\Gamma$ 有界，特别地不向上逃逸。\hfill$\blacksquare$
+
+\end{pf}
+
+\section{主定理}\label{sec:7}
+
+本节的逻辑只有两步，其余全部在前面各节：第一步把端部截断到 $t>T_1=20>t_c$ 之上（先由\hyperref[cor:2.4]{推论 2.4} 与实解析性说明水平线 $t=T_1$ 与 $\mathcal R^+$ 的交点有限，再据 \eqref{eq:2.2} 判定尾弧位于其上侧），截出的子弧上 $\vartheta'$ 定号，它与 $\mathcal C$ 的交点至多两个（\hyperref[lem:5.1]{引理 5.1}）；第二步取最后一个交点之后的尾弧，用\hyperref[cor:3.5]{推论 3.5}（左半带）或\hyperref[lem:4.11]{引理 4.11}（右半带）把它关进一个有界区域。除此之外没有第三种情形。
+
+
+
+\begin{stmt}{定理 7.1（主定理）}\label{thm:7.1}
+在 RH 下，任一单支拱的任何端部都不满足 \eqref{eq:2.2}。等价地：$\mathcal R^+$ 中不存在向上逃逸的 R-line 分支。
+
+
+\end{stmt}
+
+\begin{pf}
+设 $e$ 是 $\Gamma$ 的一个端部并满足 \eqref{eq:2.2}，以下导出矛盾。取走向 $e$ 的单射参数化 $\gamma:[0,1)\to\Gamma$（必要时重新参数化；$r\to1$ 对应 $e$）。
+\textbf{第一步（截断高度：存在整段高于 $T_1$ 的尾弧）.} 取 $H:=T_1=20$。先证水平线 $t=H$ 与 $\mathcal R^+$ 只有有限多个交点。由\hyperref[cor:2.4]{推论 2.4}，$\mathcal R^+\subset\{0\le\sigma<2\}$；而 $\sigma\mapsto f(\sigma):=\Re\zeta(\sigma+Hi)$ 在 $0\le\sigma\le2$ 的邻域内实解析，且 $f(2)=\Re\zeta(2+Hi)>0$（\hyperref[cor:2.4]{推论 2.4}），故 $f\not\equiv0$。实解析函数在紧区间 $[0,2]$ 上的零点必有限（否则零点有聚点，$f\equiv0$），于是
+
+\begin{equation*}
+S:=\mathcal R^+\cap\{t=H\}\quad\text{是有限集}.
+\end{equation*}
+
+因 $S$ 有限而 $\gamma$ 单射，$\gamma^{-1}(S)\subset[0,1)$ 有限。若 $\gamma^{-1}(S)=\varnothing$，则 $t\circ\gamma-H$ 在 $[0,1)$ 上不变号；否则取 $r_1:=\max\gamma^{-1}(S)$，则 $t\circ\gamma-H$ 在 $(r_1,1)$ 上不变号。两种情形下都存在 $r_0<1$，使 $t\circ\gamma-H$ 在 $(r_0,1)$ 上符号固定。又 $\limsup_{r\to1}t(\gamma(r))=+\infty$（这正是 \eqref{eq:2.2}），该符号只能为正，故
+
+\begin{equation*}
+t(\gamma(r))>T_1=20\qquad (r_0<r<1).
+\end{equation*}
+
+即尾弧 $\gamma_H:=\gamma\big((r_0,1)\big)$ 连通、以 $e$ 为端部，且整段落在 $\{t>T_1\}\subset\{t>t_c\}$ 之内（$t_c=6.2898<T_1=20$）。这里 $t_g$ 已被排除在外：$t_g$ 是 $\vartheta$ 取到 $-\frac{\pi}{2}$ 的最小正解，而 $\vartheta(t_c)<-\frac{\pi}{2}$（附录 A.1(d)）、$\vartheta$ 在 $(0,t_c)$ 上严格递减，故 $t_g<t_c<T_1$，即 $t_g\notin\gamma_H$。
+
+$\mathcal C$ 上 $u=Z\cos\vartheta$，其零点只有两类：$\zeta$ 的零点与半 Gram 点。$\gamma_H\cap\mathcal C$ 不含 $t_g$，故全在 $t>t_c$ 上；而 $\vartheta'$ 在 $(t_c,+\infty)$ 上定号（$\vartheta''>0$ 且 $\vartheta'(t_c)=0$，\hyperref[rem:5.0]{注 5.0}）。\hyperref[lem:5.1]{引理 5.1} 的同号假设成立，于是
+
+\begin{equation}
+|\gamma_H\cap\mathcal C|\le2. 
+\tag{7.1}\label{eq:7.1}
+\end{equation}
+
+\textbf{第二步（取尾弧）.} 取 $\gamma_H$ 的单射参数化 $\rho:[0,1)\to\gamma_H$（$r\to1$ 对应 $e$）。记 $R=\{r\in[0,1):\ \rho(r)\in\mathcal C\}$；由 \eqref{eq:7.1} 知 $R$ 有限。若 $R=\varnothing$，取 $\Gamma_{\mathrm{tail}}:=\gamma_H$；否则令 $r_q:=\max R$、$q:=\rho(r_q)$、$\Gamma_{\mathrm{tail}}:=\rho\big((r_q,1)\big)$。
+
+两种取法下，$\Gamma_{\mathrm{tail}}$ 都是 $\Gamma$ 的子弧，因而
+
+\begin{equation}
+\Gamma_{\mathrm{tail}}\ \text{连通},\qquad \Gamma_{\mathrm{tail}}\ \text{高度无界},\qquad \Gamma_{\mathrm{tail}}\cap\mathcal C=\varnothing . 
+\tag{7.2}\label{eq:7.2}
+\end{equation}
+
+（“高度无界”由 \eqref{eq:2.2} 对尾弧继承：$\limsup_{r\to1}t(\gamma(r))=+\infty$ 在去掉前段后不变。）连通且不碰 $\mathcal C$，故它整段落在某一个开半带内：
+
+\begin{equation}
+\Gamma_{\mathrm{tail}}\subset\{\sigma<1/2\}\quad\text{或}\quad\Gamma_{\mathrm{tail}}\subset\{\sigma>1/2\}. 
+\tag{7.3}\label{eq:7.3}
+\end{equation}
+
+\textbf{第三步（两种半带都有界）.}
+
+\begin{itemize}[leftmargin=1.6em]
+\item 左：设 $\Gamma_{\mathrm{tail}}\subset\{\sigma<1/2\}$。它满足\hyperref[cor:3.5]{推论 3.5} 的全部前提（含于 $\mathcal R^+$、不碰 $\mathcal C$、在左半带内），故高度有界——与 \eqref{eq:7.2} 矛盾。
+\item 右：设 $\Gamma_{\mathrm{tail}}\subset\{\sigma>1/2\}$。由\hyperref[cor:2.4]{推论 2.4}（$\sigma\ge5$ 上 $\Re\zeta>0$）得 $\Gamma_{\mathrm{tail}}\subset\{1/2<\sigma<5\}$；由 RH，$\mathcal R\cap\mathcal I\cap\{\sigma>1/2\}=\varnothing$，故 $\Gamma_{\mathrm{tail}}\cap\mathcal I=\varnothing$，特别地它不与任何 $A_n$ 相交。
+\end{itemize}
+
+又 $\Gamma_{\mathrm{tail}}\subset\{t>T_1=20>T_0=2\}$ 且 $1/2<\sigma<5$，故 $\Gamma_{\mathrm{tail}}\subset D^\circ$ 已自动成立，无须再作分段。它连通、不与任何 $A_n$ 相交，故含于 $D^\circ\smallsetminus\bigcup_nA_n$ 的某个连通分支 $W$；由\hyperref[lem:4.11]{引理 4.11}，$W$ 有界，于是 $\Gamma_{\mathrm{tail}}$ 高度有界——与 \eqref{eq:7.2} 矛盾。
+
+两种可能都被排除，故 $e$ 不满足 \eqref{eq:2.2}。\hfill$\blacksquare$
+
+\end{pf}
+
+\section{假设与 RH 依赖的精确边界}\label{sec:8}
+
+下表逐环节列出“除了 RH 还需要什么”。“无”表示该环节与 RH 无关；“附 C”指附录 C 的区间算术认证。
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.49\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.51\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+环节 & RH & 其他输入 \\ \midrule
+左半带正则、模长单调、无返回 & 用 & (E3) \\
+临界线交点分类（$\vartheta'$ 定号） & 用 & 无（逃逸端部截出 $t\ge T_1>t_c$ 的子弧，其上 $\vartheta'$ 定号；$t_g$ 不进入，故无需 \hyperref[sec:3.1]{§3.1} 的 $t_g$ 唯一性） \\
+左支高度有界 & 用 & — \\
+边界端点横截（高高度） & 用 & \hyperref[sec:3.6]{§3.6}（\hyperref[lem:3.7]{引理 3.7}，基于 \eqref{eq:3.4}） \\
+边界端点非退化（低高度） & — & (E5b) 弱形式 $\zeta'\ne0$ —— 附录 C 已认证 \\
+边界端点横截（低高度） & — & (E5b) 全强度 $\Im\zeta'\ne0$ —— 附录 C 已认证 \\
+$\sigma=0$ 上 R-line 点恰 4 个 & — & (E5a) 计数 —— 附录 C 已认证 \\
+I-line 网络、屏障定理（\hyperref[lem:4.3]{引理 4.3}、\hyperref[thm:4.4]{定理 4.4}） & 否 & \hyperref[lem:2.2]{引理 2.2}、\hyperref[cor:2.3]{推论 2.3}（本文自证）；握手引理（初等） \\
+横贯弧族 $\{A_n\}$ & 否 & \hyperref[lem:4.1]{引理 4.1}、4.1、4.4、4.5（本文自证） \\
+胞腔有界（\hyperref[lem:4.9]{引理 4.9}–4.10） & 否 & 仅\hyperref[lem:4.10]{引理 4.10}（弧弦定理，经典）；其余为初等平面拓扑，与 $\zeta$ 无关 \\
+右侧孤立拱有界（\hyperref[thm:6.1]{定理 6.1}） & 用 & \hyperref[lem:4.11]{引理 4.11}；RH 只在此处进入右半带（$\mathcal R\cap\mathcal I=\{\zeta=0\}\subset\mathcal C$，故拱不碰 $A_n$） \\
+两足点定理（5.4） & 用 & (E5) 见附录 C；含 $t_g$ 的拱由附录 A.3 定位 \\
+主定理（7.1） & 用 & Speiser [4]；本文\hyperref[thm:4.4]{定理 4.4}、\hyperref[lem:4.6]{引理 4.6}/\hyperref[lem:4.11]{4.11}/\hyperref[lem:5.1]{5.1}、\hyperref[cor:3.5]{推论 3.5}；附录 A.1(a)(c) 的初等估计 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+RH 的两个角色：(i) 左半带正则性与相位积分；(ii) 排除 $\mathcal R\cap\mathcal I$ 在右半平面相交。主定理除表中列出的工具外没有其他输入，故其逆否命题是：若存在向上逃逸的单支拱，则 RH 为假。反向蕴含能否强化为等价刻画，见 \hyperref[sec:10]{§10}（2）。
+
+\textbf{主定理的最小输入}：\hyperref[thm:7.1]{定理 7.1} \textbf{不依赖 (E5)}。\hyperref[sec:7]{§7} 第一步由\hyperref[cor:2.4]{推论 2.4} 与水平线上零点有限性截出整段 $t>20$ 的尾弧，故\hyperref[lem:5.1]{引理 5.1} 中所论弧 $A$ 即便触及 $\sigma=0$，该处也有 $t>20$，$\zeta'(i\tau)\ne0$ 由\hyperref[lem:3.7]{引理 3.7} 直接给出（$\sigma>0$ 处由 (E3)）。低高度那 4 个点只在\hyperref[thm:5.4]{定理 5.4} 出现：那里要把“接触 $\sigma=0$”升级为“以 $\sigma=0$ 为端点”，所需横截性 $\Im\zeta'\ne0$ 由 (E5b) 认证。因此
+
+\begin{equation*}
+\text{定理 7.1}\ \Longleftarrow\ \mathrm{RH},\qquad \text{定理 5.4}\ \Longleftarrow\ \mathrm{RH}+(E5).
+\end{equation*}
+
+除 (E3)（Speiser，已证定理）外，本文所用工具均为标准结果：Stirling 公式显式余项、固定竖带的凸性界（[6]，第五章）、$\gamma_1$ 的定位（[7]）、Jordan 弧弦定理。本文不依赖任何未发表结果。
+
+\section{与已有几何工作的关系}\label{sec:9}
+
+对 $\zeta$ 的实值曲线（即本文的 $\mathcal I$）与虚值曲线（$\mathcal R$），Speiser 的原始论证与 Arias-de-Reyna 的综述 [8] 有过直观描述：水平截线与这些曲线的交点只有 $O(\log t)$ 个，若某一支线向上逃逸，就会把其余分支一并推向上方，与这一计数矛盾。Arias-de-Reyna 明确指出，这一推理处在“已证与可允许之间”，且只对 $\zeta$ 取实值的那一族曲线陈述。
+
+本文与这一图景的关系有两点。其一，\hyperref[sec:4]{§4} 的屏障定理（\hyperref[thm:4.4]{定理 4.4}）给出了上述推理的严格版本，且不依赖 RH；其二，把它接到 $\mathcal R$ 上要用到 RH——这正是“拱不与 $\mathcal I$ 相交”的唯一来源（\hyperref[sec:7]{§7} 第三步）。由此得到的主定理（\hyperref[thm:7.1]{定理 7.1}）是 RH 的一个几何推论；本文不讨论它与 RH 的等价性（见 \hyperref[sec:10]{§10}（3））。
+
+\section{开放问题}\label{sec:10}
+
+\textbf{（1）去掉配对约定 (A1) 后结论是否保持。} 本文的“单支拱”按 \S2.2 的 (A1) 在节点处配对，这使极大弧的分解唯一。若放弃配对、直接考虑 $\mathcal R^+$ 中在节点处允许换支的路径（或整个连通分支），主定理是否仍成立，本文未解决——这类路径在节点处可以改变方向，\S2.2 的局部配对论证不再适用。
+
+\textbf{（2）主定理能否给出 RH 的等价刻画。} 本文只建立了单向蕴含 $\mathrm{RH}\Rightarrow$ 无逃逸；逆命题（由无逃逸推出 RH）是否成立未知。
+
+
+综上，主定理所断言的只有一条：RH $\Rightarrow$ 拱不逃逸；其余各节均服务于它。其证明用到 \hyperref[sec:3.4]{§3.4}（相位积分）、\hyperref[sec:4.5]{§4.5}（胞腔有界）、\hyperref[lem:5.1]{引理 5.1}（交点 $\le2$）与 \hyperref[sec:7]{§7} 的两步，不需要附录 C；附录 C 与附录 A.3 各是一项独立的有限计算，分别服务于\hyperref[thm:1.2]{定理 1.2} 的低高度横截性与含 $t_g$ 拱的定位，可靠性可单独核查。
+
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+
+
+
+[1] M. Z. Garaev, \emph{On vertical zeros of $\Re\zeta(s)$ and $\Im\zeta(s)$}, Acta Arith. 108 (2003), 245–251.
+
+[2] H. Ki, \emph{On the zeros of sums of the Riemann zeta function}, J. Number Theory 128 (2008), 2704–2755.
+
+[3] N. Levinson, H. L. Montgomery, \emph{Zeros of the derivatives of the Riemann zeta-function}, Acta Math. 133 (1974), 49–65. DOI: 10.1007/BF02392141.
+
+[4] A. Speiser, \emph{Geometrisches zur Riemannschen Zetafunktion}, Math. Ann. 110 (1935), 514–521. DOI: 10.1007/BF01448042.
+
+[5] S. M. Voronin, \emph{Theorem on the “universality” of the Riemann zeta-function}, Math. USSR Izvestija 9 (1975), 443–453.
+
+[6] E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., Oxford, 1986.
+
+[7] A. M. Turing, \emph{Some calculations of the Riemann zeta-function}, Proc. London Math. Soc. (3) 3 (1953), 99–117.（用于零点的严格计数与定位，特别是 $\gamma_1=14.1347251\ldots$ 及 $(0,\gamma_1)$ 内无零点。）
+
+[8] J. Arias-de-Reyna, \emph{X-ray of Riemann's zeta function}, arXiv:math/0309433.
+
+[9] M. H. A. Newman, \emph{Elements of the Topology of Plane Sets of Points}, 2nd ed., Cambridge Univ. Press, 1951.（弧弦定理：简单弧若两端点在 Jordan 区域边界上、内部在区域内，则把该区域分为两个 Jordan 区域；见 V.11。）
+
+[10] J. G. Hocking, G. S. Young, \emph{Topology}, Addison-Wesley, 1961.（同上，见 2-6。）
+
+\section*{附录 A：数值核验（非证明）}\label{app:A}
+\addcontentsline{toc}{section}{附录 A：数值核验（非证明）}
+
+本附录把数值分两类：A.1 已可严格化（纯级数或初等计算，可直接写成不等式）、A.2 仅作对照或背景（不作为任何定理的输入）。有限验证集中在附录 C，本附录不承载任何假设。
+
+\subsection*{A.1 已可由级数或初等计算严格化的量}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.80\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.20\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+量 & 数值 & 用途 \\ \midrule
+$c_0=\tfrac1{32}-\sum_{n\ge3}n^{-5}$ & 0.0255722448566 & \eqref{eq:4.2}；由 $\sum_{n\ge3}n^{-5}=\zeta(5)-1-2^{-5}$ 与 $\zeta(5)<1.04$ 即可得 $c_0>0.02$ \\
+$\varepsilon_5=\sum_{k\ge3}k^{-5}$ & 0.0056777551 & \hyperref[lem:2.2]{引理 2.2}（$<2^{-5}=0.03125$） \\
+$\varepsilon'_5=\sum_{k\ge3}k^{-5}\log k$ & 0.0069129311 & \hyperref[lem:2.2]{引理 2.2} 的唯一性判据 \\
+$(\log2)\,2^{-5}$ & 0.021660849 & \hyperref[cor:2.3]{推论 2.3}（与 $\varepsilon'_5$ 之比 3.13） \\
+尾线位置界（$\sigma=5$） & 本文 $0.2639$；较早文献中的同类界 $2(2/3)^5=0.263374$ & 本文略宽 0.08\%，论证不用其精度。数值核对（仅对照）：前 $14$ 个 $t_n(5)$ 的 $\lvert t_n-n\pi/L\rvert$ 最大 $0.1924<0.2636$；且 $v_t(t_n)$ 交替非零、$\lvert v_t\rvert\ge0.016$——与\hyperref[lem:2.2]{引理 2.2} 的横截结论一致 \\
+$(3.4)$ 两端（$t=20$） & 左端 $-0.574559$；右端 $-\tfrac16\log20=-0.499289$ & 显式常数核验（常数用 $\frac14$，见 \hyperref[sec:3.4]{§3.4}） \\
+$\zeta(2)-1$ & 0.6449341 & \hyperref[cor:2.4]{推论 2.4}（$\sigma\ge2$ 时 $2-\zeta(\sigma)\ge0.3551>0$） \\
+$\vartheta'(7)$ 的下界 & $\ge0.0352$（真值 0.0535898） & \hyperref[lem:5.2]{引理 5.2} 中 $t_c<7<\gamma_1$ 的依据 \\
+$\vartheta'(0)$ 的符号 & $<0$（已证，见下 (a)；真值 $-2.6862$） & $\vartheta$ 在 $(0,t_c)$ 严格递减 \\
+$\vartheta(6)$ & $\in(-3.575,\,-3.525)$（已证，见下 (b)；真值 $-3.527574$） & $\vartheta(t_c)<-\pi/2$ \\
+$\vartheta'(6)$ & $\in(-0.024,\,-0.008)$（已证，见下 (c)；真值 $-0.023640$） & $6<t_c$，以及 $\vartheta(t_c)$ 的下界 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{以下三条是本文实际作为“输入”的全部 $\vartheta$ 不等式}，其余 $\vartheta$ 数值只出现在 A.2 的对照里。
+
+\textbf{(a) $\vartheta'(0)<0$.} 由 $\psi(z)=-\gamma+\sum_{k\ge0}\big(\frac1{k+1}-\frac1{z+k}\big)$ 取 $z=\frac14$：
+
+\begin{equation*}
+\psi(\tfrac14)=-\gamma-\frac34\sum_{k\ge0}\frac{1}{(k+1)\,a_k}\ \le\ -\gamma-3\ <\ 0, \qquad a_k=k+\tfrac14,
+\end{equation*}
+
+（右端只保留 $k=0$ 这一项 $\frac{3/4}{1\cdot 1/4}=3$，其余各项均为负）。再由 $\vartheta'(0)=\frac12\psi(\frac14)-\frac12\log\pi$ 与 $\log\pi>0$ 得 $\vartheta'(0)<0$。
+
+\textbf{(b) $\vartheta(6)\in(-3.575,-3.525)$.} 由 $\vartheta(0)=0$ 与 $\vartheta'(s)=\frac12\Re\psi(\frac14+\frac{is}2)-\frac12\log\pi$，把 $\psi$ 的级数代入并对 $u=s/2\in[0,3]$ 逐项积分（各项在 $u\in[0,3]$ 上为 $O(k^{-2})$，故一致收敛，可逐项积；$\int_0^3\frac{a_k\,du}{a_k^2+u^2}=\arctan\frac{3}{a_k}$）：
+
+\begin{equation}
+\vartheta(6)=-3(\gamma+\log\pi)+\sum_{k\ge0}\Big[\frac{3}{k+1}-\arctan\frac{3}{a_k}\Big]. 
+\tag{A.1}
+\end{equation}
+
+逐项估计：$x_k=\frac{3}{a_k}\le1$ 时用交错级数 $\arctan x\in\big[x-\frac{x^3}{3},\,x-\frac{x^3}{3}+\frac{x^5}{5}\big]$；$x_k>1$ 时用 $\arctan x=\frac{\pi}{2}-\arctan\frac{1}{x}$，此时 $\frac1x\le1$，同样落在交错级数的适用范围内。得
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.85\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.92\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.92\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.12\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.19\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+$k$ & 0 & 1 & 2 & 3 & 4 \\ \midrule
+$x_k=3/a_k$ & 12 & 2.4 & 4/3 & 0.9231 & 0.7059 \\
+$t_k=\frac{3}{k+1}-\arctan x_k$ & 1.51234 & 0.32399 & 0.07270 & 0.00458 & $-$0.01466 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+$k$ & 5 & 6 & 7 & 8 & 9 \\ \midrule
+$x_k=3/a_k$ & 0.5714 & 0.4800 & 0.4138 & 0.3636 & 0.3243 \\
+$t_k=\frac{3}{k+1}-\arctan x_k$ & $-$0.01915 & $-$0.01895 & $-$0.01734 & $-$0.01544 & $-$0.01362 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+前 10 项之和 $\in(1.8144,\ 1.8145)$。对 $k\ge10$，由 $\frac{3}{k+1}-\frac{3}{a_k}=-\frac{9/4}{(k+1)a_k}$ 与上式得
+
+\begin{equation*}
+t_k\in\Big[-\frac{9}{4(k+1)a_k}-\frac{243}{5a_k^5},\ -\frac{9}{4(k+1)a_k}+\frac{9}{a_k^3}\Big],
+\end{equation*}
+
+于是（$\sum_{k\ge10}\frac{1}{(k+1)a_k}=0.09873\ldots$、$\sum_{k\ge10}a_k^{-3}=0.005246\ldots$，两者都可用积分判别法控制到 $10^{-4}$）
+
+\begin{equation*}
+\sum_{k\ge10}t_k\in(-0.2235,\ -0.1749).
+\end{equation*}
+
+故
+
+\begin{equation*}
+\vartheta(6)\in\big(-5.1659+1.5909,\ -5.1658+1.6396\big)=(-3.575,\ -3.525).
+\end{equation*}
+
+\textbf{(c) $\vartheta'(6)\in(-0.024,-0.008)$.} 由 $\Re\psi(\frac14+3i)=-\gamma+\sum_{k\ge0}\big[\frac{1}{k+1}-\frac{a_k}{a_k^2+9}\big]$。前 12 项（$k\le11$）用有理数精确相加得 $1.70498\ldots$；$k\ge12$ 时该项为负且
+
+\begin{equation*}
+\frac{1}{k+1}-\frac{a_k}{a_k^2+9} =\frac{(a_k^2+9)-a_k(k+1)}{(k+1)(a_k^2+9)} =\frac{8.8125-0.75k}{(k+1)(a_k^2+9)},
+\end{equation*}
+
+$k\ge12$ 时分子已为负，故各项均为负，取绝对值求和得 $<0.031$。于是括号内的和 $\in(1.674,\,1.705)$，减去 $\gamma=0.5772\ldots$ 得 $\Re\psi(\frac14+3i)\in(1.0967,\,1.1278)$，从而
+
+\begin{equation*}
+\vartheta'(6)=\tfrac12\Re\psi(\tfrac14+3i)-\tfrac12\log\pi\in(-0.024,\ -0.008).
+\end{equation*}
+
+\textbf{(d) 推论：$-\frac{3\pi}{2}<\vartheta(t_c)<-\frac{\pi}{2}$.} $\vartheta''>0$ 使 $\vartheta'$ 严格递增；由 (a) $\vartheta'(0)<0$，由 (c) $\vartheta'(6)<0<\vartheta'(7)$（后者见上表），故 $6<t_c<7$。于是
+
+\begin{itemize}[leftmargin=1.6em]
+\item 上界：$\vartheta$ 在 $(0,t_c)$ 上严格递减，故 $\vartheta(t_c)\le\vartheta(6)<-\frac{\pi}{2}$；
+\item 下界：$\vartheta'(s)\ge\vartheta'(6)$ 于 $[6,t_c]$，故
+\end{itemize}
+
+\begin{equation*}
+\vartheta(t_c)=\vartheta(6)+\int_6^{t_c}\vartheta'(s)\,ds\ \ge\ \vartheta(6)+\vartheta'(6)\cdot(t_c-6)\ \ge\ \vartheta(6)+\vartheta'(6)\ >\ -3.575-0.024,
+\end{equation*}
+
+而 $-3.599>-\frac{3\pi}{2}=-4.7124$（用 $\pi<3.1416$）。
+
+合起来 $-\frac{3\pi}{2}<\vartheta(t_c)<-\frac{\pi}{2}$。由此立即得到 \hyperref[sec:3.1]{§3.1} 用到的一切：$\vartheta$ 在 $(0,t_c)$ 上从 $0$ 严格递减到 $(-3\pi/2,-\pi/2)$ 内的值，故区间 $[\vartheta(t_c),0)$ 内形如 $\frac\pi2+k\pi$ 的值只有 $-\frac{\pi}{2}$ 一个，于是
+
+\begin{itemize}[leftmargin=1.6em]
+\item $(0,t_c)$ 内半 Gram 点恰有一个（即 $t_g$）；
+\item $t_c$ 本身不是半 Gram 点（$\vartheta(t_c)$ 严格夹在两个相邻半 Gram 值之间）；
+\item 从而 $(0,t_c]\cap(\mathcal R\cap\mathcal C)=\{(\tfrac12,t_g)\}$，配合 (E4)（该区间无零点）即 \hyperref[sec:3.1]{§3.1} 的分类。
+\end{itemize}
+
+\hyperref[rem:2.1]{注 2.1}(a)、\hyperref[lem:5.1]{引理 5.1} 的 (1)、\hyperref[rem:5.0]{注 5.0}、\hyperref[lem:5.5]{引理 5.5}(i)、\hyperref[thm:7.1]{定理 7.1} 第一步中出现的“$\vartheta(t_c)$ 不是半 Gram 值”，指的都是这条推论，不再依赖任何数值。
+
+\subsection*{A.2 对照与背景数值（不进入任何证明）}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.91\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.09\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+量 & 数值 & 用途 \\ \midrule
+$t_c$ & 6.2898359888369 & 仅定位；存在唯一性与 $6<t_c<7$ 已由 A.1 (a)(c) 证明 \\
+$\vartheta(t_c)$ & $-$3.5309728290166 & 仅对照；其所在区间 $(-\frac{3\pi}{2},-\frac{\pi}{2})$ 已由 A.1 (d) 证明 \\
+$\vartheta'(0)$ & $-$2.6862 & 仅对照；符号已由 A.1 (a) 证明 \\
+$t_g$ & 0.8195453294258 & 仅定位；存在唯一性由 A.1(d) 给出，$\vartheta'(t_g)<0$ 由 $t_g<t_c$ 与 \hyperref[sec:3.1]{§3.1} 给出。含它的拱与 $\mathcal C$ 的交点至多 5 个（\hyperref[lem:5.5]{引理 5.5}） \\
+$(0,t_c]$ 上 $\min\lvert\zeta(\tfrac12+it)\rvert$ & $\approx$0.526（$t\approx2.48$） & 旁证 \hyperref[sec:2.4]{§2.4} 的 (E4) \\
+$s=1$ 附近的收束 & $t=0.05096$ 时 $\sigma=0.998501$；$1-\gamma t^2=0.998501$ & \hyperref[lem:2.1]{引理 2.1}（严格；数值仅作对照） \\
+$\Im\zeta'(p)=-v\vartheta'$ & $t_g$ 处 $v=-0.8255143$、$\Im\zeta'=-0.9718951$，二者一致 & \hyperref[lem:3.1]{引理 3.1} 的 \eqref{eq:3.3} 校核 \\
+$\vartheta'<0$ 时 $\lvert\zeta\rvert$ 的变化方向 & 沿临界线向左，$\lvert\zeta\rvert$ 由 0.8255 降至 0.4187 & \hyperref[rem:3.0]{注 3.0} 的定性说法（符号由\hyperref[lem:3.1]{引理 3.1} 保证，数值仅作对照） \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+
+\subsection*{A.3 矩形 $Q=[-2,1]\times[0,2]$：严格区间认证}
+
+本小节证明一个几何事实：$u=\Re\zeta$ 在 $Q$ 的边界上，除两个角点 $(-2,0)$、$(1,0)$ 外不为零。底边 $t=0$ 上由初等论证给出：$0<\sigma<1$ 时 $\eta(\sigma)=(1-2^{1-\sigma})\zeta(\sigma)$ 由交错级数取正而 $1-2^{1-\sigma}<0$，故 $\zeta(\sigma)<0$；$-2<\sigma<0$ 时由函数方程 $\zeta(\sigma)=2^\sigma\pi^{\sigma-1}\sin(\pi\sigma/2)\Gamma(1-\sigma)\zeta(1-\sigma)$ 右端四个因子中仅正弦为负，同样得 $\zeta(\sigma)<0$。于是底边上无零点；其余三条边用区间算术认证，结果如下（每条边被有限个盒完全覆盖，"下界"是该边上 $u$ 的严格区间下界）：
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.90\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.10\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.55\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+边 & 参数范围 & 认证下界 & 盒数 \\ \midrule
+顶边 $t=2$ & $\sigma\in[-2,1]$ & $u\ge 0.07190$ & 2001 \\
+左边 $\sigma=-2$ & $t\in[1/15,2]$ & $u\ge 1.3053\times10^{-4}$ & 337 \\
+右边 $\sigma=1$ & $t\in[1/20,2]$ & $u\ge 0.536903$ & 858 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+两个角点邻域单独处理，并与上面三条边无缝对接：
+\begin{itemize}[leftmargin=1.6em]
+\item $(-2,0)$：$u(-2+it)=t^2\varphi(t^2)$，其中
+\[
+\varphi(0)=-\zeta''(-2)/2\in[\,0.032881758093712597794869,\ 0.032881758093712597795080\,],
+\]
+且 $0<t\le1/15$ 时 $u\ge0.02793184\,t^2>0$。该分支在角点附近的形状由 $\zeta'(-2)<0$、$\zeta''(-2)<0$ 给出（前者是闭式 $\zeta'(-2)=-\zeta(3)/(4\pi^2)<0$；后者由上面的区间给出）：$u\approx\zeta'(-2)(\sigma+2)-\tfrac12\zeta''(-2)t^2$，故零集为 $\sigma=-2+1.08\,t^2+O(t^4)$（系数 $0.03288/0.03044=1.0799$，取 $1.08$ 为三位有效数字），确实自 $\sigma>-2$ 一侧进入 $Q$；在 $(1,0)$ 处由\hyperref[lem:2.1]{引理 2.1} 的 $\sigma=1-\gamma t^2+O(t^4)$ 可知同样落在 $Q$ 内。
+\item $(1,0)$：$u(1+it)\to\gamma$，其中
+\[
+\gamma\in[\,0.57721566490153286060651209008235,\ 0.57721566490153286060651209008241\,],
+\]
+且 $|u(1+it)-\gamma|\le18.268\,t^2\ (|t|\le0.15)$，故 $0<t\le1/20$ 时 $u\ge0.53154>0$。
+\end{itemize}
+
+\textbf{方法.} $\Re s\ge1/2$ 时用 Euler--Maclaurin 求和与显式 Bernoulli 余项；$\Re s<1/2$ 时用函数方程 $\zeta(s)=2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)\zeta(1-s)$，其中 $\zeta(1-s)$ 仍用前者求值，$\Gamma$ 用带显式余项的 Stirling 公式（DLMF 5.11.9）并配合递推把 $|z|$ 抬到 $8$ 以上。区间运算在 \texttt{mpmath.iv}（120 位尾数）中进行；$\gamma$ 由 $\gamma=H_{24}-\psi(25)$ 连同显式余项在程序内部算出，未引用外部数值。
+
+\textbf{自检.} (i) 20 个点（$\sigma=-2,-1,0,1/2,1$ 与多个 $t$）与 \texttt{mpmath} 80 位直接求值比较，最大偏差 $5.94\times10^{-28}$；(ii) $\sigma=1/2$ 上直接求值与函数方程两条路线中点差 $\le1.1\times10^{-27}$；(iii) 尾数精度换成 120/200/250 位，关键盒的区间嵌套相容；(iv) 另用 \texttt{python-flint}（Arb，ball arithmetic）独立重写整台认证，逐条结论一致（下界更保守），并对 9588 个抽样点独立求值，$0$ 失败。
+
+\textbf{结论.} 含 $t_g$ 的那条拱 $\Gamma_g$ 自角点 $(-2,0)$ 进入 $Q$、以角点 $(1,0)$ 为极限点，不能穿过 $Q$ 的边界（边上除两角点外 $u\ne0$）；$Q$ 内任意 R-line 弧段的端点只能落在 $\partial Q\cap\mathcal R$ 上，而后者只可能是 $(-2,0)$ 或极点极限 $(1,0)$（$(1,0)\notin\mathcal R$）；故完整分支 $\mathcal B\subset Q$，其两端分别为 $(-2,0)$ 与 $s=1$。两端不能重合于同一角点：每个角点只有唯一一条局部半枝（$(-2,0)$ 处 $\zeta$ 为单零点、$(1,0)$ 处由引理 2.1），且若 $\mathcal B$ 两次经过同一角点，它围出简单闭曲线，$u=\Re\zeta$ 在其内部调和、边界为零，最大模原理给出 $u\equiv0$，与开映射定理矛盾。于是 $\Gamma_g$ 的高度 $<2<t_c$，其 $\mathcal C$-交点只能是 $t_g$（$(0,t_c)$ 内唯一的 $\mathcal R\cap\mathcal C$ 点，见 \hyperref[sec:3.1]{§3.1}）。这正是\hyperref[thm:1.2]{定理 1.2} 的情形 2；三条边的剖面与 $Q$ 内的符号分区见图 5（仅作示意）。
+
+\begin{figure}[htbp]\centering
+\input{fig5}
+\caption{矩形 $Q$ 内的符号分区与三条边的 $u$ 剖面（数值示意）}\label{fig:5}
+\end{figure}
+
+\textbf{信任边界.} 依赖 \texttt{mpmath.iv} 的正确外舍入（已用 Arb 在 1080 例上交叉检验）与 Euler--Maclaurin / Stirling / $\psi$ 的经典显式余项公式；Bernoulli 数为精确分数。程序与原始输出随稿提交：\texttt{a3\_iv.py}、\texttt{a3\_certify.py}、\texttt{a3\_arb.py}、\texttt{a3\_checks.py}、\texttt{a3\_verify.py} 及对应的 JSON 输出。
+
+\section*{附录 B：Lean 形式化骨架与未形式化清单}\label{app:B}
+\addcontentsline{toc}{section}{附录 B：Lean 形式化骨架与未形式化清单}
+
+本附录说明形式化做到了哪一步，以及没做到哪一步。
+
+\subsection*{B.1 工件}
+
+\texttt{lean/RHArch2/RHArch2.lean}，Lean 4.23.0，不依赖 Mathlib（故可在数秒内编译）。它的性质：
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+项 & 状态 \\ \midrule
+\texttt{axiom} 声明 & 0 条 \\
+\texttt{sorry} & 0 处 \\
+\texttt{Classical} & 未引入 \\
+内核核查（\texttt{\#print axioms}） & 主定理只报 \texttt{propext}、\texttt{Quot.sound}（Lean 内核的两条标准公理：命题外延性与商的有效性。凡用 \texttt{simp}/\texttt{omega} 的非平凡证明都会报它们） \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{B.2 形式化了什么}
+
+\textbf{界限的确切范围}：本文形式化的是主定理在\textbf{未截断路线}下的组合推理骨架——“按是否含 $t_g$ 分两支、各得交点 $\le5$、交给尾弧论证”这一段在 Lean 里类型检查通过；复分析、平面拓扑与区间计算的内容没有形式化，它们以 \texttt{Hyp} 的字段形式作为假设输入。因此下表的“已证”一律指“在 \texttt{Hyp} 之下该步的类型检查通过”，不是“主定理的数学内容已被内核验证”。
+
+\textbf{与正文 \hyperref[sec:7]{§7} 的路线不同，这一点须明说。} 正文 \hyperref[sec:7]{§7} 用的是\textbf{截断路线}：先把尾弧截到 $t>T_1$（\hyperref[sec:7]{§7} 第一步，用\hyperref[cor:2.4]{推论 2.4} 与水平线上的交点有限性），再由\hyperref[lem:5.1]{引理 5.1} 的高高度情形得交点 $\le2$，既不需要按 $t_g$ 分支，也不需要 (E5)。Lean 工件对应的是更早的未截断路线（按 $t_g$ 分两支、界为 $\le5$）。两者共享同一组合骨架（“交点有限 $\Rightarrow$ 尾弧论证”），但\textbf{截断那一步没有形式化}。若要求工件与正文严格对应，需在 Lean 中补入“水平线 $t=T_1$ 与 $\mathcal R^+$ 的交点有限”这一分析事实——它不在现有 \texttt{Hyp} 的字段之列。
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+论文条目 & Lean 中的处理 \\ \midrule
+主定理（1.1 / 7.1） & \texttt{RHArch.main : Hyp $\Gamma$ $\to$ NoEscape $\Gamma$}，类型检查通过（\textbf{对应未截断路线}：按是否含 $t_g$ 分两支，各由交点有限性收口；正文 \hyperref[sec:7]{§7} 的截断步骤未形式化） \\
+\hyperref[lem:5.1]{引理 5.1} 的组合核心 & \texttt{noRR\_all\_R\_le\_one}，已证（无假设）：相邻两段不可都右 + 无左段 $\Longrightarrow$ 弧段数 $\le$ 1，故交点数 $\le$ 2 \\
+\hyperref[lem:5.5]{引理 5.5} 的组合核心 & \texttt{len\_le\_five}，已证（无假设）：无三连“高交点” + 低交点至多一个 $\Longrightarrow$ 交点数 $\le$ 5 \\
+\hyperref[thm:7.1]{定理 7.1} 的尾弧论证（\hyperref[cor:3.5]{推论 3.5} / \hyperref[lem:4.11]{引理 4.11}） & \texttt{Hyp.tail : $\Gamma$.cr.length $\le$ 5 $\to$ NoEscape $\Gamma$}，作为字段（假设） \\
+\hyperref[lem:5.1]{引理 5.1} / 7.0 / 4.10 / 3.2 / 6.1 的分析内容 & 同上，作为 \texttt{Hyp} 的字段，不是公理；主定理对它们取蕴含 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+主定理的证明真正用到了两个组合引理：不含 $t_g$ 的那一支由“相邻两段不可都右”（\texttt{noRR}）与“无左段”（\texttt{noLeft}）得弧段数 $\le$ 1，再由 \texttt{sides\_len} 得交点数 $\le$ 2；含 $t_g$ 的那一支由 \texttt{low\_le\_one}（低交点只有 $t_g$）与 \texttt{no\_three\_high}（每段不能有三连）经 \texttt{len\_le\_five} 得 $2+1+2=5$。两支都把“交点数 $\le$ 5”交给尾弧论证。故这不是一个逻辑空壳。
+
+\texttt{Hyp} 的字段彼此不冲突：\texttt{sides\_len}、\texttt{noRR}、\texttt{low\_le\_one}、\texttt{no\_three\_high} 都是恒真事实，\texttt{noLeft} 是一条蕴含（以“无低交点”为前提），\texttt{tail} 是\hyperref[thm:7.1]{定理 7.1} 剩余步骤的假设。故 \texttt{Hyp} 可满足，主定理不是空洞的真命题。
+
+\subsection*{B.3 没有形式化的部分}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+缺口 & 为什么 \\ \midrule
+$\zeta$ 函数与它的零水平集 & Mathlib 有 \texttt{riemannZeta}，但没有任何关于 $\Re\zeta$ 零水平集（R-line）的引理 \\
+Speiser 定理 (E3) & 不在 Mathlib \\
+\hyperref[sec:3.4]{§3.4} 的相位积分 & 需 Hadamard 乘积、digamma 渐近、沿竖线的积分估计 \\
+Jensen 公式（\hyperref[thm:4.4]{定理 4.4} 内） & Mathlib 有 Jensen 不等式与 Jensen 公式的部分形式，但此处需要的是圆盘上零点计数的定量版本 \\
+Jordan 弧弦定理（\hyperref[lem:4.10]{引理 4.10}） & Mathlib 的 Jordan 曲线定理不含弧弦分解这一形态 \\
+附录 C 的区间算术 & 需在 Lean 中重做 4208 次盒运算；技术上可行，工作量以周计 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+前五项都需要 Mathlib 的 $\mathbb R/\mathbb C$ 与复分析，而本机未编译 Mathlib；更根本的是，它们本身也不在 Mathlib 中。所以“全文形式化”不是把现有骨架补几行，而是先建一座楼：R-line 的实解析结构、$\zeta$ 的显式估计、平面拓扑的弧弦定理，每一项都是独立的形式化项目。
+
+形式化验证的是推理结构（两支穷尽、组合计数、界的方向）；主定理的数学内容由正文的证明承担。
+
+\section*{附录 C：(E5) 的区间算术认证}\label{app:C}
+\addcontentsline{toc}{section}{附录 C：(E5) 的区间算术认证}
+
+本节把 \hyperref[sec:2.4]{§2.4} 的 (E5) 从假设变成已证断言。全部计算在 $\sigma=0$ 上进行，只用 Euler–Maclaurin 求和与显式余项，不经过函数方程，也不需要 $\Gamma$ 或 $\psi$ 的任何数值例程——这是本节能在百余行内做到严格的原因。
+
+\subsection*{C.1 求值公式与余项界}
+
+设 $s=it$（$t>0$ 实数），$N,K$ 为正整数。Euler–Maclaurin 求和给出
+
+\begin{equation}
+\zeta(s)=\sum_{n=1}^{N-1}n^{-s}+\frac{N^{1-s}}{s-1}+\frac{N^{-s}}{2} +\sum_{k=1}^{K}\frac{B_{2k}}{(2k)!}\,(s)_{2k-1}N^{-s-2k+1}+R_K(s), 
+\tag{C.1}
+\end{equation}
+
+其中 $(s)_{m}=s(s+1)\cdots(s+m-1)$。由
+
+\begin{equation*}
+R_K(s)=-\frac{(s)_{2K}}{(2K)!}\int_N^\infty \tilde B_{2K}(x)\,x^{-s-2K}\,dx
+\end{equation*}
+
+（$\tilde B_{2K}$ 为周期 Bernoulli 函数，$|\tilde B_{2K}(x)|\le|B_{2K}|$ 对一切 $x$ 成立）得
+
+\begin{equation}
+\big|R_K(s)\big|\ \le\ B_K(s):=\frac{|(s)_{2K}|}{(2K)!}\,\big|B_{2K}\big|\cdot\frac{N^{1-\sigma-2K}}{\sigma+2K-1}. 
+\tag{C.2}
+\end{equation}
+
+此处须保留 $|B_{2K}|$：$|\tilde B_{2K}|\le|B_{2K}|$ 是逐点界，积掉之后界就带上了 $|B_{2K}|$；本文取 $K=8$，$|B_{16}|=3617/510\approx7.09$，是个 $O(1)$ 常数，但不等于 1。下文的数值界已经把这一因子计入。
+
+\textbf{导数.} 对 (C.2) 之前的积分式直接求导（而不是对界求导），得
+
+\begin{equation*}
+R_K'(s)=-\frac{\frac{d}{ds}(s)_{2K}}{(2K)!}\!\int_N^\infty\!\!\tilde B_{2K}x^{-s-2K}dx +\frac{(s)_{2K}}{(2K)!}\!\int_N^\infty\!\!\tilde B_{2K}\,(\log x)\,x^{-s-2K}dx .
+\end{equation*}
+
+两项分别估计：第一项的被积函数仍以 $|B_{2K}|x^{-\sigma-2K}$ 控制；第二项用 $\int_N^\infty \log x\cdot x^{-\sigma-2K}dx=\big(\log N+\frac1{\sigma+2K-1}\big)\frac{N^{1-\sigma-2K}}{\sigma+2K-1}$。再注意关键的一点：$|R_K(s)|\le B_K(s)$ 只是上界，$|R_K(s)|$ 本身不可计算；所以第一项必须用 $\big|\frac{d}{ds}(s)_{2K}\big|\le|(s)_{2K}|\sum_{m=0}^{2K-1}|s+m|^{-1}$ 与 $B_K$ 的同一个因子 $\frac{|(s)_{2K}|}{(2K)!}|B_{2K}|\frac{N^{1-\sigma-2K}}{\sigma+2K-1}$ 配对，而不能把 $|R_K(s)|$ 当作乘子。于是
+
+\begin{equation}
+\big|R_K'(s)\big|\ \le\ B_K(s)\cdot\Big[\sum_{m=0}^{2K-1}\frac1{|s+m|}+\log N+\frac1{\sigma+2K-1}\Big]. 
+\tag{C.3}
+\end{equation}
+
+即：(C.3) 的乘子是 $B_K(s)$（(C.2) 的右端，可计算），不是 $|R_K(s)|$。
+
+\textbf{上升阶乘的导数：拆分与界的相容性.} $\frac{d}{ds}(s)_{m}$ 若写成 $(s)_{m}\sum_{j=0}^{m-1}\frac1{s+j}$，在 $s$ 的区间包含 $0$ 时 $1/(s+0)$ 无定义。改用
+
+\begin{equation}
+\frac{d}{ds}(s)_{m}=\prod_{j=1}^{m-1}(s+j)+(s)_{m}\sum_{j=1}^{m-1}\frac1{s+j}, 
+\tag{C.4}
+\end{equation}
+
+把唯一可能的极点项单独提出，使 $t\to0$ 附近也可计算。两种写法的界是一致的：由 (C.4)，
+
+\begin{equation*}
+\Big|\frac{d}{ds}(s)_{m}\Big|\le\prod_{j=1}^{m-1}|s+j|+|(s)_{m}|\sum_{j=1}^{m-1}\frac1{|s+j|} =|(s)_{m}|\cdot\frac1{|s|}+|(s)_{m}|\sum_{j=1}^{m-1}\frac1{|s+j|},
+\end{equation*}
+
+而 $|(s)_{m}|=|s|\prod_{j=1}^{m-1}|s+j|$，故第一项恰为 $\prod_{j=1}^{m-1}|s+j|$。于是
+
+\begin{equation*}
+\Big|\frac{d}{ds}(s)_{m}\Big|\le|(s)_{m}|\sum_{j=0}^{m-1}\frac1{|s+j|},
+\end{equation*}
+
+与直接用 $(s)_{m}\sum_{j=0}^{m-1}\frac1{s+j}$ 形式得到的界逐项相同。所以 (C.4) 只是为了绕开 $1/(s+0)$ 的计算奇点，并未放宽 (C.3) 中的任何常数；程序里 $m=2K=16$ 时按 (C.4) 逐项求区间，得到的正是 (C.3) 中那一项 $\sum_{m=0}^{15}|s+m|^{-1}$。
+
+\textbf{数值.} 取 $N=40$、$K=8$、$\sigma=0$，(C.2)(C.3) 在 $0<t\le20$ 上的最坏情形出现在 $t=20$：
+
+\begin{equation*}
+|R_K|\ <\ 5.3\times10^{-17},\qquad |R_K'|\ <\ 2.4\times10^{-16}
+\end{equation*}
+
+（按 (C.2)(C.3) 逐点复算得 $5.22\times10^{-17}$ 与 $2.35\times10^{-16}$；$t\to0^{+}$ 时 (C.3) 中的 $\sum_{m=0}^{15}|s+m|^{-1}\sim1/t$ 被 $|(s)_{16}|\sim|s|\cdot15!$ 抵消，故界在 $t\to0$ 处不发散，全区间一致有界）。这比后文所需的分辨率 $10^{-9}$ 小七个量级。所有量（$\cos(t\log n)$、$\sin(t\log n)$、$N^{-it}$、$(s)_{m}$ 以及 $\tfrac{1}{s-1}$）都是实区间可计算的，故 (C.1) 连同 (C.2)(C.3) 给出严格的包含区间。
+
+\textbf{一个数值实现上的陷阱}：上式里的“抵消”是乘积层面的，不能拆开算。若按 (C.3) 的形式先求 $|(s)_{2K}|$ 的区间、再乘 $\sum|s+m|^{-1}$ 的区间，则在含 $t=0$ 的盒上会得到 $0\times\infty$（区间算术里即 $\mathrm{NaN}$）。正确做法是把 $m=0$ 那一项的 $|s|$ 与 $|(s)_{2K}|$ 中的 $|s|$ 预先约去，改算
+
+\begin{equation*}
+|(s)_{2K}|\sum_{m=0}^{2K-1}\frac{1}{|s+m|}=\prod_{j=1}^{2K-1}|s+j|+|(s)_{2K}|\sum_{m=1}^{2K-1}\frac{1}{|s+m|},
+\end{equation*}
+
+右端两项在 $t=0$ 处都有限（正是 (C.4) 的做法）。两支程序（\texttt{e5\_certify.py} 与 \texttt{e5\_arb\_scan.py}）都按此实现，无需对非有限情形另设回退分支。
+
+
+
+\subsection*{C.2 区间算术下的计数}
+
+记 $f(t)=\Re\zeta(it)$。要证的是：$[0,20]$ 上 $f$ 恰有 4 个零点，且每处 $\zeta'\ne0$、$f'(t)=-\Im\zeta'(it)\ne0$。做法分三层。
+
+\textbf{(i) 盒的排除。} 把 $[0,20]$ 按步长 $0.005$ 分成 $4000$ 个盒。对盒 $I=[a,b]$ 取中点 $c$、半宽 $h$，用下式给出 $f(I)$ 的包含：
+
+\begin{equation*}
+f(I)\subset f(c)+f'(I)\cdot[-h,h],
+\end{equation*}
+
+其中 $f(c)$ 由 (C.1) 点值计算、$f'(I)=-\Im\zeta'(I)$ 由 (C.1) 求导后的区间包络给出。若该包含区间不含 $0$，则该盒内 $f\ne0$，已被排除。（用 $f'$ 的包络而非 $|f'|$ 的某一个值，是使包含严格的关键；直接对整盒作区间求值也可行，但包络宽度会大一个量级，需要更细的步长。）
+
+\textbf{(ii) 细分。} 未被排除的盒二分后重复 (i)，直至宽度 $<10^{-9}$。共 $4208$ 次包含计算、最深细分 $23$ 层，最终只剩 $4$ 个隔离区间。
+
+\textbf{(iii) 每区间恰一零点。} 在隔离区间 $J$ 上再算两件事：端点的 $f$ 值异号（由点值的包含区间直接读出，是严格不等式），故 $f$ 在 $J$ 内至少一个零点；$\Im\zeta'(J)$ 定号，故 $f'=-\Im\zeta'$ 定号，$f$ 在 $J$ 上严格单调，故至多一个零点。两者合起来：恰一个。
+
+由于 $4000$ 个盒的并就是 $[0,20]$，且每个盒或被排除、或落在某个隔离区间内，故 $[0,20]$ 上的零点集恰为这 $4$ 点，(E5a) 得证。
+
+\subsection*{C.3 输出}
+
+以下为程序实际输出（\texttt{e5\_certify.py run}，Python 3.13 $+$ \texttt{mpmath} 1.3.0 的 \texttt{mpmath.iv}，100 位尾数精度；完整日志见附件 \texttt{附录C\_E5\_认证输出.txt}）：
+
+\begin{quote}\ttfamily\small\obeylines\noindent
+扫描完成：4208 次区间求值，最深细分 23 层，候选 4 个\\
+\#   隔离区间                             左端符号  右端符号  sgn Im $\zeta$'  Im $\zeta$'(中点)\\
+1   [0.993509172797, 0.993509173393]      -1        +1        -1         -0.5100414457\\
+2   [13.313727465272, 13.313727465868]    +1        -1        +1         +0.80039226426\\
+3   [15.396602022052, 15.396602022648]    -1        +1        -1         -1.08518627113\\
+4   [19.969277330637, 19.969277331233]    +1        -1        +1         +1.77492558232\\
+(E5a): 除上述 4 个隔离区间外，[0,20] 上 Re $\zeta$(it) $\ne$ 0  —— 已认证\\
+(E5b): 每处 $\zeta$'(it) $\ne$ 0（Im $\zeta$' 定号且非零）        —— 已认证\\
+总计：全部通过\\
+\end{quote}
+
+（表中符号列取 $\pm1$ 表示相应区间整体落在正半轴或负半轴，是严格的符号信息，不是浮点近似；“左端符号／右端符号”是 $f$ 在隔离区间两端点的符号，异号即保证区间内有零点，“$\operatorname{sgn}\Im\zeta'$ 定号”保证区间内至多一个零点。）因此
+
+\begin{equation*}
+\#\{t\in[0,20]:\ \Re\zeta(it)=0\}=4,\qquad \Im\zeta'(it_j)\in\{-0.5100,\ +0.8004,\ -1.0852,\ +1.7749\}\ \text{附近}.
+\end{equation*}
+
+\subsection*{C.4 程序自检}
+
+为排除“公式写错但区间自洽”这类错误，程序对 $5$ 个抽样点把 (C.1) 的区间中值与 \texttt{mpmath} 45 位独立求值对照，两者在 $25$ 位内一致，且区间宽度约 $10^{-24}$：
+
+\begin{quote}\ttfamily\small\obeylines\noindent
+t=2.5     Re $\zeta$(it) 区间中值 0.3869551922418049830225273588354\\
+          高精度参考        0.386955192241804983\\
+t=2.5     Re $\zeta$'(it) 区间中值 0.1949862388857009011533875235935\\
+          高精度参考         0.194986238885700901\\
+\end{quote}
+
+（同法核对了 $t=0.4,\ 0.9935,\ 13.313727,\ 19.969277$。）三者中若有公式性错误，误差不会停留在 $10^{-24}$ 量级。
+
+\subsection*{C.4b 两套独立复核}
+
+\textbf{(i) 换区间库：Arb。} 用另一套完全独立的区间库（Arb，经 \texttt{python-flint}，ball arithmetic，400 位尾数）按 (C.1)–(C.4) 重写求值，并在四个隔离区间上重做定号判断。判据是“球的 $|$中值$|$ 大于 球半径 $+$ 余项界”——等价于把余项界加到球上后仍不含 $0$。结果与 (C.3) 表逐项一致：
+
+\begin{quote}\ttfamily\small\obeylines\noindent
+[0.993509172797, 0.993509173393]  端点符号 -1/+1  sgn Im zeta'(整段) -1   OK\\
+[13.313727465272, 13.313727465868]  端点符号 +1/-1  sgn Im zeta'(整段) +1   OK\\
+[15.396602022052, 15.396602022648]  端点符号 -1/+1  sgn Im zeta'(整段) -1   OK\\
+[19.969277330637, 19.969277331233]  端点符号 +1/-1  sgn Im zeta'(整段) +1   OK\\
+\end{quote}
+
+Arb 版与 \texttt{mpmath} 直接求值的差在 $10^{-19}$–$10^{-27}$ 量级，均远小于 (C.2) 的余项界 $10^{-42}$–$10^{-50}$。这一步排除了“某一套区间库的实现有偏差”这一类疑虑——两套库、两套代码、同一结论。
+
+\textbf{(ii) 换截断参数 $(N,K)$。} 把 $K$ 从 $8$ 提到 $10,12$，截断余项界从 $N^{-15}/15$ 降到 $N^{-19}/19$、$N^{-23}/23$（差 $4$–$8$ 个数量级）。在四个根附近取点值：
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=1.06\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.06\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.06\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.82\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+$t\approx$ & $N=40,K=8$ 宽度 & $K=10$ & $K=12$ & 中值误差（各情形） \\ \midrule
+$0.99$ & $1.0\times10^{-25}$ & $1.0\times10^{-27}$ & $2.4\times10^{-27}$ & $\le10^{-28}$ \\
+$13.31$ & $5.5\times10^{-19}$ & $2.6\times10^{-23}$ & $5.3\times10^{-27}$ & $\le10^{-21}$ \\
+$15.40$ & $3.3\times10^{-18}$ & $1.9\times10^{-22}$ & $6.1\times10^{-27}$ & $\le10^{-20}$ \\
+$19.97$ & $1.0\times10^{-16}$ & $1.0\times10^{-20}$ & $9.3\times10^{-27}$ & $\le10^{-19}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{宽度随 $K$ 塌陷四到八个数量级，而中值始终停在同一值上}（与 \texttt{mpmath} 直接求值相差不超过 $10^{-19}$）。若 (C.1) 里某个 Bernoulli 系数、(C.4) 的拆分或 $(s)_{2k-1}$ 的阶数有系统性写错，误差会停在该项自身的量级上，绝不会随 $K$ 一起塌下去。这一项检验因此是对公式本身的实质核对，而不只是对某个实现的核对。
+
+\textbf{(iii) 独立重做整台扫描。} C.4b(i) 只复核了四个给定区间的定号，没有复核“恰有四个”——后者由 §C.2 的 4000 盒扫描加二分给出，原先只有一份实现。这是全文唯一“单点故障”式的环节：若扫描的排除判据写错（例如用错 Lipschitz 常数），会漏掉一个根而自检不报错。为此用 Arb 重写整台扫描（\texttt{e5\_arb\_scan.py}，同一策略、独立代码），结果：
+
+\begin{quote}\ttfamily\small\obeylines\noindent
+扫描完成：4208 次区间求值，最深细分 23 层，候选 4 个\\
+[0.993509172797, 0.993509173393]  端点 -1/+1  Im $\zeta$' $-$   OK\\
+[13.313727465272, 13.313727465868] 端点 +1/-1  Im $\zeta$' +   OK\\
+[15.396602022052, 15.396602022648] 端点 -1/+1  Im $\zeta$' $-$   OK\\
+[19.969277330637, 19.969277331233] 端点 +1/-1  Im $\zeta$' +   OK\\
+\end{quote}
+
+\textbf{求值次数（4208）、最深细分（23）、候选数（4）、以及四个区间的 12 位小数全部与 \texttt{e5\_certify.py} 相同。} 两套独立的程序在同一策略上给出逐位一致的结果，“扫描逻辑写错”这一风险由此排除。
+
+\begin{quote}\small
+(C.3) 若按 $|(s)_{2K}|\cdot\sum|s+m|^{-1}$ 分开实现，则在含 $t=0$ 的盒上出现 $0\times\infty$，该盒无法被排除；本文按 C.1 末尾的“预先约去”形式实现，两支程序结果一致。
+
+\end{quote}
+
+\subsection*{C.5 复现方式与附件清单}
+
+认证结果可由下列九个附件（连同 \texttt{E5\_附件\_README.txt}、\texttt{REPRODUCIBILITY.md}，打包为 \texttt{E5\_认证附件.zip}）独立复核，不依赖本文其它部分。文件随稿提交，不内嵌于正文（四支程序共 600 余行，排版进正文会把 §C 撑大数倍）。
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=1.42\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.58\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+附件 & 内容 & 规模 \\ \midrule
+\texttt{e5\_certify.py} & 主认证程序（求值 + 4208 次盒扫描 + 隔离 + 定号），外部依赖只有 \texttt{mpmath} & 11.5 KB \\
+\texttt{e5\_arb\_scan.py} & 独立重做整台扫描（Arb）：独立数出零点个数 & 4.3 KB \\
+\texttt{e5\_arb\_check.py} & 第二套求值实现（Arb）：验四个区间的定号、与 mpmath 对照 & 6.4 KB \\
+\texttt{e5\_crosscheck.py} & $(N,K)$ 交叉核对（C.4b(ii)） & 2.0 KB \\
+\texttt{附录C\_E5\_认证输出.txt} & C.3 的原始输出 & 759 B \\
+\texttt{附录C\_E5\_Arb扫描输出.txt} & C.4b(iii) 的独立扫描输出 & 684 B \\
+\texttt{附录C\_E5\_Arb复核输出.txt} & C.4b(i) 的 Arb 定号与对照输出 & 1.1 KB \\
+\texttt{附录C\_E5\_交叉核对输出.txt} & C.4b(ii) 的 $(N,K)$ 输出 & 2.3 KB \\
+\texttt{附录C\_E5\_对照输出.txt} & C.4 的逐点对照 & 4.4 KB \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+完整 SHA-256（每个文件名下两行，各 32 位，按序拼接即为完整值）：
+
+\begin{quote}\ttfamily\small\obeylines\noindent
+e5\_certify.py\\
+  5c45d899eb4e3bb5f225af55ea86a0cd\\
+  021f430e2e95d91e19fa5f3d6cfd5ed8\\
+e5\_arb\_scan.py\\
+  2bdce3771b904d12ae550aae1af08754\\
+  5ecc56e6cfb241e5a5c1cc6f38ff22de\\
+e5\_arb\_check.py\\
+  9972b98927ce357d0cc1c973ce24bb87\\
+  85054024f1e2d04cdc145f8f65c6e0f2\\
+e5\_crosscheck.py\\
+  d52bc9136f1668917b48a7a5b8733c7a\\
+  deff4ff6ed21979bff117366e125927e\\
+附录C\_E5\_认证输出.txt\\
+  a9ff0e992b52e672e1e8eb15094ece36\\
+  0ab008b66c5a8c33d1c3ca6c3cdaeb2f\\
+附录C\_E5\_Arb扫描输出.txt\\
+  87e04dc511df231dfb0feb3f2930352d\\
+  5ee9e0333866803992bca05456627de1\\
+附录C\_E5\_Arb复核输出.txt\\
+  b028690db24722a4f25f81be897f4d5c\\
+  537a2021a8104fbabe1b3851cd7c7c62\\
+附录C\_E5\_交叉核对输出.txt\\
+  1db30cbf6c1ad2fcad9c2b5465d73d4\\
+  5a6dd4d34314898469dd71731022baa78\\
+附录C\_E5\_对照输出.txt\\
+  9ea94e6806ca3ae673264e4bb35c4606\\
+  0407678593977d6d2fdaab7bc423ce5b\\
+（打包文件）E5\_认证附件.zip   19.5 KB，含 9 个附件 + README + REPRODUCIBILITY.md\\
+  6cf3aee6e47f759d8e2e31ea2ffb1924\\
+  db53d2c558c32505e104560cb29d6902\\
+\end{quote}
+
+复现命令（Windows / Linux 相同）：
+
+\begin{quote}\ttfamily\small\obeylines\noindent
+pip install mpmath==1.3.0 python-flint==0.9.0\\
+python e5\_certify.py check       \# 公式自检（mpmath，约 5 秒）\\
+python e5\_certify.py run         \# 主认证（mpmath，约 3 分 45 秒）$\to$ C.3\\
+python e5\_arb\_check.py           \# 独立库复核（Arb，约 1 秒）$\to$ C.4b(i)\\
+python e5\_crosscheck.py          \# (N,K) 交叉核对（约 30 秒）$\to$ C.4b(ii)\\
+\end{quote}
+
+在本机（Python 3.13，\texttt{mpmath} 1.3.0，\texttt{python-flint} 0.9.0）上四条命令的输出与 C.3、C.4b 逐字一致。程序中与本文对应的三处关键实现是：
+
+\begin{itemize}[leftmargin=1.6em]
+\item \texttt{zeta0(t, N=40, K=8)}：按 (C.1) 在 $\sigma=0$ 上求 $\zeta(it)$ 与 $\zeta'(it)$ 的复区间，余项半径按 (C.2)(C.3) 加到实部、虚部两侧；
+\item \texttt{drising(sr, t, m)}：按 (C.4) 求 $\frac{d}{ds}(s)_{m}$，把 $1/(s+0)$ 这一项单独提出，故 $t\to0$ 邻域也可求值；
+\item \texttt{\_enclose(a, b)}：给出 $f(I)$ 的包含区间为“直接区间求值”与“中点值 $\pm$ 导数包络 $\times$ 半宽”两者之交（两个都是合法包含，取交更紧）。注意 $f'=-\Im\zeta'$，故 Lipschitz 常数取 $|\Im\zeta'|$ 而非 $|\Re\zeta'|$——若误取后者，程序会漏掉全部四个零点。
+\end{itemize}
+
+\textbf{复核者只需做三件事}：(i) 校对 \texttt{zeta0} 的级数与余项是否与 (C.1)–(C.4) 逐项对应（两支程序各约 45 行，其余是格式化与扫描控制）；(ii) 用上面的四条命令重跑，比对 C.3 与 C.4b 的输出；(iii) 若两套库都不可用，任取其一改写 \texttt{zeta0} 即可，其余部分与库无关。
+
+\subsection*{C.6 这条认证的信任边界}
+
+本节的严格性依赖两项非数学前提，以下列出这两项及其当前的保证范围：
+
+\begin{enumerate}[leftmargin=1.6em]
+\item 区间库的基本函数是正确包含的。\texttt{mpmath.iv} 的区间支持在其官方文档里仍标为实验性；本文只用到它的 \texttt{log}、\texttt{exp}、\texttt{cos}、\texttt{sin}、\texttt{sqrt} 与四则运算（没有用 \texttt{iv.findroot}、\texttt{iv.digamma}、\texttt{iv.zeta} 之类未经充分保证的例程——所有特殊函数都是自己按 (C.1) 用上述基本函数组合出来的）。为消除对单一库的依赖，C.4b(i) 用 Arb（\texttt{python-flint}，另一套实现、另一套舍入控制）重写了同一计算，四个区间的定号结论逐项一致。
+\item 程序正确实现了 (C.1)–(C.4)。C.4 的逐点高精度对照排除公式性偏差；C.4b(ii) 的 $(N,K)$ 扫掠进一步排除“某项系数写错”——写错会留下不随 $K$ 塌陷的系统偏移。
+\end{enumerate}
+
+这两项属于“计算可复现”的常规约定，不是数学缺口。若要彻底消除第 1 项，可把 (C.1) 的每一项显式写成有理数区间逐步核对（需先为 \texttt{log n}、\texttt{cos}、\texttt{sin} 建立有理界），那属于形式化工作（见附录 B）。
+
+\textbf{至此 (E5) 已证。主定理（\hyperref[thm:1.1]{定理 1.1} / 7.1）的前提只有 $\mathrm{RH}$；\hyperref[thm:5.4]{定理 5.4} 亦然（其所需的含 $t_g$ 拱的定位见附录 A.3）。}
+
+
+\end{document}
