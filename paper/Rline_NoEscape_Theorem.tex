@@ -117,7 +117,7 @@ $\zeta$ 函数零水平集 $\mathcal R=\{\Re\zeta=0\}$、$\mathcal I=\{\Im\zeta=
 
 \subsection{与已有工作的关系}\label{sec:1.4}
 
-Speiser [4]、Levinson–Montgomery [3]、Garaev [1]、Voronin [5] 分别提供左半带正则性、定量形式、竖线零点计数与 $\zeta'$ 临界值稠密性。对 $\zeta$ 的实值曲线与虚值曲线的几何图像，Speiser 的原始论证与 Arias-de-Reyna 的综述 [8] 有过直观描述；本文给出这一图景的严格版本，并把结论转移到 R-line 上。详见 \hyperref[sec:9]{§9}。
+Speiser [4]、Levinson–Montgomery [3]、Garaev [1]、Voronin [5] 分别提供左半带正则性、定量形式、竖线零点计数与 $\zeta'$ 临界值稠密性。对 $\zeta$ 的实值曲线与虚值曲线的几何图像，Speiser 的原始论证与 Arias-de-Reyna 的综述 [8] 有过直观描述；本文给出这一图景的严格版本，并把结论转移到 R-line 上。对同一族曲线（$\Im\zeta=0$）的 turning points 与 $\zeta'$ 零点实部的系统研究见 [11]。详见 \hyperref[sec:9]{§9}。
 
 \section{预备}\label{sec:2}
 
@@ -1678,7 +1678,24 @@ RH 的两个角色：(i) 左半带正则性与相位积分；(ii) 排除 $\mathc
 
 对 $\zeta$ 的实值曲线（即本文的 $\mathcal I$）与虚值曲线（$\mathcal R$），Speiser 的原始论证与 Arias-de-Reyna 的综述 [8] 有过直观描述：水平截线与这些曲线的交点只有 $O(\log t)$ 个，若某一支线向上逃逸，就会把其余分支一并推向上方，与这一计数矛盾。Arias-de-Reyna 明确指出，这一推理处在“已证与可允许之间”，且只对 $\zeta$ 取实值的那一族曲线陈述。
 
-本文与这一图景的关系有两点。其一，\hyperref[sec:4]{§4} 的屏障定理（\hyperref[thm:4.4]{定理 4.4}）给出了上述推理的严格版本，且不依赖 RH；其二，把它接到 $\mathcal R$ 上要用到 RH——这正是“拱不与 $\mathcal I$ 相交”的唯一来源（\hyperref[sec:7]{§7} 第三步）。由此得到的主定理（\hyperref[thm:7.1]{定理 7.1}）是 RH 的一个几何推论；本文不讨论它与 RH 的等价性（见 \hyperref[sec:10]{§10}（3））。
+本文与这一图景的关系有两点。其一，\hyperref[sec:4]{§4} 的屏障定理（\hyperref[thm:4.4]{定理 4.4}）给出了上述推理的严格版本，且不依赖 RH；其二，把它接到 $\mathcal R$ 上要用到 RH——这正是“拱不与 $\mathcal I$ 相交”的唯一来源（\hyperref[sec:7]{§7} 第三步）。由此得到的主定理（\hyperref[thm:7.1]{定理 7.1}）是 RH 的一个几何推论；本文不讨论它与 RH 的等价性（见 \hyperref[sec:10]{§10}（2））。
+
+\textbf{命题级比较。} 下表按“对象—假设—结论”逐条对照本文与最接近的几项工作。
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.85\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.85\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.30\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+文献 & 对象 & 结论 & 与本文的关系 \\ \midrule
+Speiser [4] & $\zeta'$ 的零点位置（实值曲线的几何论证） & $\mathrm{RH}\iff\zeta'$ 于 $0<\sigma<1/2$ 无零点 & 本文 (E3) 的来源；“线须穿过临界带”的图景是 \hyperref[sec:4]{§4} 的先声 \\
+Levinson–Montgomery [3] & $\zeta'$ 零点分布 & RH 下的定量形式 & 本文只用 (E3)，不用其定量结论 \\
+Arias-de-Reyna [8] & $\mathcal R$ 与 $\mathcal I$ 的图示与讨论 & “线不能向上逃逸”的启发式论证，自称处于“已证与可允许之间” & \hyperref[thm:4.4]{定理 4.4} 给出该论证的严格版本，并转移到 $\mathcal R$ \\
+Arias-de-Reyna–van de Lune [11] & 同一族曲线（$\Im\zeta=0$）的 turning points 与 $\zeta'$ 零点实部的上确界 & 证明 $E=\sup\{\Re s:\zeta'(s)=0\}$，并联系 $\zeta(s)=1$ 与 turning points（$E$ 亦为 Titchmarsh [6] 所讨论） & 研究局部几何量；本文\hyperref[lem:4.1]{引理 4.1} 恰证明 $\sigma=5$ 处的 $\mathcal I$-交点均非 turning point，而屏障定理处理整体走向——两者互补 \\
+本文 & $\mathcal R$（$\Re\zeta=0$）的极大弧 & RH $\Rightarrow$ 无向上逃逸（\hyperref[thm:7.1]{定理 7.1}）；足点二分（\hyperref[thm:5.4]{定理 5.4}） & — \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+据我们所知，把“$\mathcal I$ 的每条分支都到达临界线”写成定理、并借 RH 把它转移到 $\mathcal R$，此前没有；本文的贡献在于严格化与转移，而不在于发现这一图景本身。
 
 \section{开放问题}\label{sec:10}
 
@@ -1713,6 +1730,8 @@ RH 的两个角色：(i) 左半带正则性与相位积分；(ii) 排除 $\mathc
 [9] M. H. A. Newman, \emph{Elements of the Topology of Plane Sets of Points}, 2nd ed., Cambridge Univ. Press, 1951.（弧弦定理：简单弧若两端点在 Jordan 区域边界上、内部在区域内，则把该区域分为两个 Jordan 区域；见 V.11。）
 
 [10] J. G. Hocking, G. S. Young, \emph{Topology}, Addison-Wesley, 1961.（同上，见 2-6。）
+
+[11] J. Arias-de-Reyna, J. van de Lune, \emph{Some bounds and limits in the theory of Riemann's zeta function}, J. Math. Anal. Appl. 396 (2012), 199–214. arXiv:1107.5134.
 
 \section*{附录 A：显式估计与区间认证}\label{app:A}
 \addcontentsline{toc}{section}{附录 A：显式估计与区间认证}
