@@ -1,23 +1,50 @@
 # R-line 拱的无逃逸定理 · 论文与验证代码
 
 > A Non-Escape Theorem for R-line Branches of the Riemann Zeta-Function, Assuming Only RH
-> 中文手稿（52 页）+ 严格区间算术认证 + 审计记录
+> 中文手稿（53 页）+ 严格区间算术认证 + 三份外部审稿的响应记录
 
-## 这是什么
+## 一、问题是什么
 
-- 论文：paper/Rline_NoEscape_Theorem.pdf（LaTeX 源同目录；XeLaTeX + ctex 编译）
-- 认证代码：certification-a3/（独立实现的区间算术，用于把"矩形 Q 上 Re ζ ≠ 0"从数值观察升级为定理）
-- 既有认证：verification-e5/（σ=0 上四个 R-line 点的区间认证，沿用前期工程实现）
-- 审计记录：audit/（两轮对抗审稿报告与修改日志）
+设 $s=\sigma+it$，$\zeta$ 为黎曼 $\zeta$ 函数。记
 
-## 结论与边界（请先读这段）
+- **R-line**：$\mathcal R=\{s:\Re\zeta(s)=0\}$，即 $\Re\zeta$ 的零水平集；
+- **I-line**：$\mathcal I=\{s:\Im\zeta(s)=0\}$；
+- $\mathcal R^+=\mathcal R\cap\{\sigma\ge0,\ t>0\}$。
 
-- 主定理条件于 RH（黎曼假设），不是对 RH 的证明；逆命题未知。
-- 对象依赖配对约定 (A1)；去掉它结论是否保持，本文未解决（见论文 §10）。
+$\mathcal R$ 是平面上的实解析曲线网络。把 $\mathcal R^+$ 按极大连通弧分解——在 $\zeta'=0$ 的节点处按切向对径配对，使分解唯一（约定 (A1)）——每条极大弧称为一条**单支拱**。
+
+**问题**：一条单支拱能否向 $t\to+\infty$ 方向"逃逸"？也就是说，是否存在一支，其一端越往上越远、永不回头（精确地说：$\limsup t=+\infty$）。
+
+数值作图（论文图 1）显示：在 $\sigma>0,\ t>10$ 的区域内，每一支都在临界线 $\mathcal C=\{\sigma=1/2\}$ 附近折返，没有一支向上逃逸。问题是：**这对一切高度是否成立？**
+
+## 二、回答
+
+**主定理（定理 1.1 / 7.1）**：假设黎曼假设（RH），则 $\mathcal R^+$ 中每条单支拱的任何端部都不满足 $\limsup t=+\infty$——即**不存在向上逃逸的 R-line 分支**。
+
+证明骨架：水平线 $t=20$ 截出高尾弧 → 尾弧与 $\mathcal C$ 至多两个交点 → 最后一个交点之后的尾弧落在某个开半带内 → 两个半带内的这类弧段都有界（左半带用相位积分 $\Theta_t\le-\frac16\log t$，右半带用 I-line 横贯弧族切出的胞腔有界）。
+
+RH 只在两处进入：左半带的 Hadamard 乘积；以及"$\mathcal R\cap\mathcal I$ 全是 $\zeta$ 的零点、全在 $\mathcal C$ 上"，因此拱不与 I-line 相交。
+
+**第二定理（定理 1.2 / 5.4，足点结构）**：在 RH 下，与 $\mathcal C$ 横截相交的拱，或恰有两个足点（都在 $\sigma=0$ 上），或恰有一个足点且另一端为极点 $s=1$；后者当且仅当该拱含有半 Gram 点 $(1/2,t_g)$，其中 $t_g=0.8195453\ldots$。
+
+**它为什么有意思**：对 $\zeta$ 的实值/虚值曲线的这幅"线不能向上逃逸"图景，Speiser 与 Arias-de-Reyna 有过直观描述（Arias-de-Reyna 自称处于"已证与可允许之间"）；本文对 R-line 给出严格版本，并把结论转移到对偶族。论文 §9 有与 Speiser、Levinson–Montgomery、Arias-de-Reyna、Arias-de-Reyna–van de Lune 的**命题级对照表**。
+
+## 三、边界（请先读这段）
+
+- 结论**条件于 RH**，**不是**对 RH 的证明；逆命题未知。
+- 对象依赖配对约定 (A1)；去掉后结论是否保持，本文未解决（见论文 §10）。
+- 定理 1.2 依赖两项区间算术认证（附录 C 与附录 A.3）；**主定理不依赖它们**。
 - 这是预印本/送审阶段的手稿，不代表已发表结果。
 - 论文同时是"AI 参与证明与写作 + 人负责判断与署名"这一流程的记录对象。
 
-## 复现
+## 四、仓库内容
+
+    paper/                论文 PDF + LaTeX 源 + 图源 + 修改说明
+    certification-a3/     附录 A.3 的独立区间认证（主实现 + Arb 复核 + JSON 输出）
+    verification-e5/      附录 C 的认证程序与原始输出（前期工程实现）
+    audit/                两轮对抗审稿报告、外部审稿与修改响应、修改日志
+
+## 五、复现
 
 环境：Python 3.9+，mpmath==1.3.0（Arb 复核另需 python-flint）。
 
@@ -39,21 +66,14 @@
     cd paper
     tectonic -X compile Rline_NoEscape_Theorem.tex   # 或 xelatex 两遍
 
-## 认证说明了什么
+## 六、认证说明了什么
 
-certification-a3 对 Q=[-2,1]×[0,2] 的三条边给出严格包含区间（下界分别为 0.07190、1.3053e-4、0.536903），并对两个角点给出 −ζ″(−2)/2 与 Euler 常数 γ 的区间。由此可得：含半 Gram 点 (1/2,t_g) 的那条 R-line 分支整体落在 Q 内，其临界线交点只能是 t_g。
+certification-a3 对 $Q=[-2,1]\times[0,2]$ 的三条边给出严格包含区间（下界分别为 0.07190、$1.3053\times10^{-4}$、0.536903），并对两个角点给出 $-\zeta''(-2)/2$ 与 Euler 常数 $\gamma$ 的区间。由此可得：含半 Gram 点 $(1/2,t_g)$ 的那条 R-line 分支整体落在 $Q$ 内，其临界线交点只能是 $t_g$。
 
-**信任边界**：依赖 mpmath.iv 的正确外舍入（已用 Arb 在 1080 例上交叉检验）；Euler–Maclaurin / Stirling / ψ 的显式余项公式为经典结果；Bernoulli 数为精确分数；γ 在程序内部由 γ=H24−ψ(25) 带余项算出。
+**信任边界**：依赖 mpmath.iv 的正确外舍入（已用 Arb 在 1080 例上交叉检验）；Euler–Maclaurin / Stirling / $\psi$ 的显式余项公式为经典结果；Bernoulli 数为精确分数；$\gamma$ 在程序内部由 $\gamma=H_{24}-\psi(25)$ 带余项算出。
 
-## 目录
+## 七、许可与引用
 
-    paper/                论文 PDF/LaTeX/图源 + 修改说明
-    certification-a3/     a3_iv.py（引擎）、a3_certify.py（主认证）、a3_arb.py（Arb 复核）、a3_checks.py、a3_verify.py + JSON 输出
-    verification-e5/      E5 认证程序与原始输出（前期工程实现）
-    audit/                两轮对抗审稿与修改日志
-
-## 许可与引用
-
-- 代码（certification-a3/、verification-e5/）：MIT License，见 LICENSE。
-- 论文与图（paper/）：版权归作者所有；引用请以论文为准，未经许可不得转载。
+- **代码**（certification-a3/、verification-e5/）：MIT License，见 LICENSE。
+- **论文与图**（paper/）：版权归作者所有；引用请以论文为准，未经许可不得转载。
 - 若本文对你有帮助，欢迎在 issue 里指出问题；数学错误请附可复核的论证或反例。
