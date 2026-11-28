@@ -607,7 +607,7 @@ $v$ 的正负自动消去。单调性本身已由 \eqref{eq:3.1} 保证，此处
 \Re\frac{\zeta'}{\zeta}\ \le\ \frac{1-\sigma}{(1-\sigma)^2+t^2}-\Re\frac{P'}{P}\ \le\ \frac{1}{1+t^2}-\Re\frac{P'}{P}.
 \end{equation*}
 
-再由 $P'/P=-\tfrac12\log\pi+\tfrac12\psi(s/2)$ 与 digamma 的显式余项。所用事实如下（标准余项形式：$\psi$ 的渐近展开在截断后的余项带一个依赖扇区的因子 $\sec^k\frac\theta2$，其指数 $k$ 随截断阶数而定；本文不需要 $k$ 的精确值，只用一个对所有情形一致成立的上界）：对 $\Re z>0$，
+再由 $P'/P=-\tfrac12\log\pi+\tfrac12\psi(s/2)$ 与 digamma 的显式余项。所用事实如下（DLMF 5.11.2 的余项形式：$\psi$ 的渐近展开在截断后的余项带一个依赖扇区的因子 $\sec^k\frac\theta2$，其指数 $k$ 随截断阶数而定；本文不需要 $k$ 的精确值，只用一个对所有情形一致成立的上界）：对 $\Re z>0$，
 
 \begin{equation*}
 \Big|\psi(z)-\log z+\frac1{2z}\Big|\le\frac{1}{12|z|^2}\sec^k\frac\theta2\ \le\ \frac{1}{4|z|^2}, \qquad k=2,3\ \text{皆可},
@@ -878,7 +878,7 @@ U_\rho:=\{\,5<\sigma<\rho,\ \ t_n(\sigma)<t<t_m(\sigma)\,\}
 \end{stmt}
 
 \begin{pf}
-不能只靠“路径不能终止”这种描述——那只是把“无界”换了个说法。正确的依据是图论的握手引理。
+仅由“路径不能终止”不能推出无界性；下面用图论的握手引理。
 \textbf{第一步（$C_N$ 在其闭包内是闭的）}。设 $z^*\in D$ 是 $C_N$ 的聚点。$v$ 在 $D$ 上实解析且 $v|_{C_N}=0$，故 $v(z^*)=0$，即 $z^*\in\mathcal I_D$。于是 $C_N\cup\{z^*\}$ 仍连通（$z^*$ 是聚点）且含于 $\mathcal I_D$；由 $C_N$ 是连通分支（极大连通子集）得 $z^*\in C_N$。故
 
 \begin{equation}
@@ -1452,7 +1452,7 @@ $s=1$ 这一端不能用 (G3') 直接排除——(G3') 已明确规定极点不�
 左支由\hyperref[thm:3.6]{定理 3.6} 接触 $\sigma=0$（\hyperref[thm:3.6]{定理 3.6} 需要的“不返回 $\mathcal C$”此时自动成立），再由 \hyperref[sec:3.6]{§3.6} 该交点为横截、因而是端点 $\to$ 第一足点 $f_-$。
 右支 $\Gamma_+$：分两种情形。
 
-\textbf{情形 A（向上无界）}。先明确所论的段——这一步必须按弧参数而不是按高度选取。
+\textbf{情形 A（向上无界）}。所论的段按弧参数（而非高度）选取。
 
 设端部 $e$ 满足 \eqref{eq:2.2}。由\hyperref[lem:5.1]{引理 5.1}（同号假设自动成立，见 \hyperref[sec:3.1]{§3.1}）$\Gamma\cap\mathcal C$ 至多两点，故可沿弧参数取向 $e$ 的最后一个交点，记为 $q$；令 $H:=\Im q$。把自 $q$ 走向 $e$ 的那段弧记为 $\Gamma_{\mathrm{tail}}$，则
 
