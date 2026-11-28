@@ -50,7 +50,11 @@
 
 \textbf{主结果}：RH 下不能（\hyperref[thm:1.1]{定理 1.1}）。证明只用到 RH，不引入任何 RH 之外的数论假设。
 
-证明的骨架是一句观察加两项有界性。观察：固定高度 $t=20$ 的水平线与 $\mathcal R^+$ 只有有限多个交点（由\hyperref[cor:2.4]{推论 2.4} 的高竖线正性与 $\sigma\mapsto\Re\zeta(\sigma+20i)$ 的实解析性），故逃逸端部必含一段整段位于 $t>T_1=20$ 之上的尾弧；在这段尾弧上 $\vartheta'$ 定号，它与 $\mathcal C$ 的交点至多两个；取最后一个交点之后的尾弧，该尾弧不碰 $\mathcal C$，因而整段落在某一开半带内。两项有界性：在两个半带内，这样的连通弧段都有界——左半带由相位积分 $\Theta_t\le-\tfrac16\log t\ (t\ge20)$ 给出（\hyperref[cor:3.5]{推论 3.5}），右半带由 $I$-line 横贯弧族所切胞腔的有界性给出（\hyperref[lem:4.11]{引理 4.11}）。后者是纯平面拓扑，不依赖 RH；把它接到 R-line 上才用到 RH，因为“拱不与 $\mathcal I$ 相交”的唯一理由是 $\mathcal R\cap\mathcal I$ 全部落在 $\sigma=1/2$。
+证明的骨架是一句观察加两项有界性。观察：固定高度 $t=20$ 的水平线与 $\mathcal R^+$ 只有有限多个交点（由\hyperref[cor:2.4]{推论 2.4} 的高竖线正性与 $\sigma\mapsto\Re\zeta(\sigma+20i)$ 的实解析性）。因此，逃逸端部必含一段整段位于 $t>T_1=20$ 之上的尾弧。在这段尾弧上 $\vartheta'$ 定号，它与 $\mathcal C$ 的交点至多两个。取最后一个交点之后的尾弧：它不碰 $\mathcal C$，因而整段落在某一开半带内。
+
+两项有界性：在两个半带内，这样的连通弧段都有界——左半带由相位积分 $\Theta_t\le-\tfrac16\log t\ (t\ge20)$ 给出（\hyperref[cor:3.5]{推论 3.5}），右半带由 $I$-line 横贯弧族所切胞腔的有界性给出（\hyperref[lem:4.11]{引理 4.11}）。
+
+后者是纯平面拓扑，不依赖 RH；把它接到 R-line 上才用到 RH，因为“拱不与 $\mathcal I$ 相交”的唯一理由是 $\mathcal R\cap\mathcal I$ 全部落在 $\sigma=1/2$。
 
 \textbf{假设只有 RH 一条}；所用工具为 Speiser 定理（RH 下的推论 [4]）与 $\gamma_1>t_c$（经典零点定位 [7]），\textbf{主定理不含本文自作的数值计算}。\hyperref[thm:1.2]{定理 1.2} 另需两项有限计算：$\sigma=0$ 上 $t\le20$ 的 R-line 点恰 4 个且均横截（附录 C），以及含 $t_g$ 的那条拱落在 $Q=[-2,1]\times[0,2]$ 内（附录 A.3）；两者均由区间算术认证，各有一套独立的交叉复核。
 
@@ -729,7 +733,13 @@ $B(t)$ 与 $\sigma$ 无关，且 $B(t)\to-\infty$。故 $\Theta(\sigma,t)\to-\in
 \end{stmt}
 
 \begin{pf}
-$\gamma$ 上 $\zeta\ne0$：RH 把非平凡零点全部放在 $\sigma=1/2$ 上，平凡零点在 $\sigma<0$，而 $\gamma\subset\{0\le\sigma<1/2\}$ 不碰 $\mathcal C$；$\sigma=0$ 那一条也已由\hyperref[rem:3.2]{注 3.2} 排除（且不限于 $t\ge20$）。故 $\gamma$ 上每点都有不含 $\zeta$ 零点的邻域；在这些邻域上取连续辐角，沿 $\gamma$ 逐段拼接（相邻两段的辐角相差 $2\pi$ 的整数倍），即得 $\gamma$ 上的连续辐角 $\theta$。又 $\gamma$ 上 $\zeta=iv$ 为纯虚，故 $\theta$ 取值于 $\{\tfrac\pi2+k\pi\}$，这是离散集；连续函数取值于离散集，故 $\theta\equiv\tfrac\pi2+k\pi$ 在 $\gamma$ 上为常数（若两点取值不同，必取到中间值，与离散性矛盾）。\textbf{与 \eqref{eq:3.6} 的 $\Theta$ 对齐。} 上式中的 $\theta$ 是局部取的，而 \eqref{eq:3.6} 的 $\Theta$ 是 $\Omega_-$ 上的整体分支；两者须先对齐才能比较。在 $\gamma\cap\Omega_-$ 的每个连通段上，$\theta-\Theta$ 连续且取值于 $2\pi\mathbb Z$，故在该段上二者相差同一个 $2\pi k$；若 $\gamma$ 在多处触及 $\sigma=0$，相邻两段之间隔着一段落在 $\sigma=0$ 上的弧，而该弧上 $\theta$ 与 $\Theta$ 均可连续延拓（\hyperref[rem:3.2]{注 3.2}），且在每点仍有 $\theta-\Theta\in2\pi\mathbb Z$，故相邻两段的 $k$ 相同。于是整条 $\gamma$ 上 $\theta-\Theta\equiv2\pi k$。又 $\gamma$ 触及 $\sigma=0$ 时该处 $\zeta\ne0$（\hyperref[rem:3.2]{注 3.2}，全高度），故 $\log\zeta$ 的分支可连续延拓过 $\sigma=0$，$\Theta$ 亦然，且 $(3.6)$ 在延拓后仍成立（其证明只用 $\sigma=0$ 上 $\zeta\ne0$ 与 $\Theta$ 在闭水平段上的连续性）。于是 $\theta=\Theta+2\pi k$ 在整个 $\gamma$ 上成立——两者只差常数，不影响下面的比较。
+$\gamma$ 上 $\zeta\ne0$：RH 把非平凡零点全部放在 $\sigma=1/2$ 上，平凡零点在 $\sigma<0$，而 $\gamma\subset\{0\le\sigma<1/2\}$ 不碰 $\mathcal C$；$\sigma=0$ 那一条也已由\hyperref[rem:3.2]{注 3.2} 排除（且不限于 $t\ge20$）。故 $\gamma$ 上每点都有不含 $\zeta$ 零点的邻域；在这些邻域上取连续辐角，沿 $\gamma$ 逐段拼接（相邻两段的辐角相差 $2\pi$ 的整数倍），即得 $\gamma$ 上的连续辐角 $\theta$。
+
+又 $\gamma$ 上 $\zeta=iv$ 为纯虚，故 $\theta$ 取值于 $\{\tfrac\pi2+k\pi\}$，这是离散集；连续函数取值于离散集，故 $\theta\equiv\tfrac\pi2+k\pi$ 在 $\gamma$ 上为常数（若两点取值不同，必取到中间值，与离散性矛盾）。
+
+\textbf{与 \eqref{eq:3.6} 的 $\Theta$ 对齐。} 上式中的 $\theta$ 是局部取的，而 \eqref{eq:3.6} 的 $\Theta$ 是 $\Omega_-$ 上的整体分支；两者须先对齐才能比较。在 $\gamma\cap\Omega_-$ 的每个连通段上，$\theta-\Theta$ 连续且取值于 $2\pi\mathbb Z$，故在该段上二者相差同一个 $2\pi k$；若 $\gamma$ 在多处触及 $\sigma=0$，相邻两段之间隔着一段落在 $\sigma=0$ 上的弧，而该弧上 $\theta$ 与 $\Theta$ 均可连续延拓（\hyperref[rem:3.2]{注 3.2}），且在每点仍有 $\theta-\Theta\in2\pi\mathbb Z$，故相邻两段的 $k$ 相同。于是整条 $\gamma$ 上 $\theta-\Theta\equiv2\pi k$。
+
+又 $\gamma$ 触及 $\sigma=0$ 时该处 $\zeta\ne0$（\hyperref[rem:3.2]{注 3.2}，全高度），故 $\log\zeta$ 的分支可连续延拓过 $\sigma=0$，$\Theta$ 亦然，且 $(3.6)$ 在延拓后仍成立（其证明只用 $\sigma=0$ 上 $\zeta\ne0$ 与 $\Theta$ 在闭水平段上的连续性）。于是 $\theta=\Theta+2\pi k$ 在整个 $\gamma$ 上成立——两者只差常数，不影响下面的比较。
 另一方面，\eqref{eq:3.6} $\Theta(\sigma,t)\le B(t)\to-\infty$ 对 $0\le\sigma<1/2$ 一致成立（$\sigma=0$ 处由\hyperref[rem:3.2]{注 3.2} 与连续性延拓）。取 $\gamma$ 上高度任意大的点，右端可任意小，而左端 $\Theta=\theta-2\pi k$ 恒为固定常数——矛盾。
 
 故 $\gamma$ 的高度有界。\hfill$\blacksquare$
@@ -1401,7 +1411,11 @@ T_k=\frac{y^{2}-\frac34a_k}{(a_k^{2}+y^{2})(a_k+\frac34)},\qquad |T_k|=\frac{\tf
 \end{figure}
 
 \begin{notes}[注 5.1（“相切回复”不影响计数）]\label{rem:5.1}
-\hyperref[lem:5.2]{引理 5.2}(ii) 的例外——分支沿竖直弧在 $\mathcal C$ 上“切一下又回左侧”——并不因此给\hyperref[lem:5.1]{引理 5.1} 增加困难，反而更受限制。设 $q\in\Gamma\cap\mathcal C$ 是这样的相切回复点，且在 $q$ 的某一侧还有一个交点 $q'\in\Gamma\cap\mathcal C$。则 $q$ 与 $q'$ 之间的开弧段 $A$ 两端在 $\mathcal C$、整段在左半带、内部 $\zeta,\zeta'\ne0$，且由同号假设 $\vartheta'$ 在 $q,q'$ 同号——\hyperref[lem:3.2]{引理 3.2} 断言这样的 $A$ 不存在。故在 $\vartheta'$ 同号的一个区段内，相切回复点只能是该区段交点集的唯一一点（两侧都不能有别的交点）。于是它既不增加交点计数（\hyperref[lem:5.1]{引理 5.1} 的第 (3) 步只需“相邻两段不能都右”，而相切回复给出的是“都左”，那段左弧立刻被\hyperref[lem:3.2]{引理 3.2} 排除），也不必像 (G2') 那样另行假设排除。
+\hyperref[lem:5.2]{引理 5.2}(ii) 的例外——分支沿竖直弧在 $\mathcal C$ 上“切一下又回左侧”——并不因此给\hyperref[lem:5.1]{引理 5.1} 增加困难，反而更受限制。
+
+设 $q\in\Gamma\cap\mathcal C$ 是这样的相切回复点，且在 $q$ 的某一侧还有一个交点 $q'\in\Gamma\cap\mathcal C$。则 $q$ 与 $q'$ 之间的开弧段 $A$ 两端在 $\mathcal C$、整段在左半带、内部 $\zeta,\zeta'\ne0$，且由同号假设 $\vartheta'$ 在 $q,q'$ 同号——\hyperref[lem:3.2]{引理 3.2} 断言这样的 $A$ 不存在。
+
+故在 $\vartheta'$ 同号的一个区段内，相切回复点只能是该区段交点集的唯一一点（两侧都不能有别的交点）。于是它既不增加交点计数（\hyperref[lem:5.1]{引理 5.1} 的第 (3) 步只需“相邻两段不能都右”，而相切回复给出的是“都左”，那段左弧立刻被\hyperref[lem:3.2]{引理 3.2} 排除），也不必像 (G2') 那样另行假设排除。
 
 \end{notes}
 
@@ -1904,7 +1918,13 @@ $\vartheta'<0$ 时 $\lvert\zeta\rvert$ 的变化方向 & 沿临界线向左，$\
 
 \textbf{自检.} (i) 20 个点（$\sigma=-2,-1,0,1/2,1$ 与多个 $t$）与 \texttt{mpmath} 80 位直接求值比较，最大偏差 $5.94\times10^{-28}$；(ii) $\sigma=1/2$ 上直接求值与函数方程两条路线中点差 $\le1.1\times10^{-27}$；(iii) 尾数精度换成 120/200/250 位，关键盒的区间嵌套相容；(iv) 另用 \texttt{python-flint}（Arb，ball arithmetic）独立重写整台认证，逐条结论一致（下界更保守），并对 9588 个抽样点独立求值，$0$ 失败。
 
-\textbf{结论.} 含 $t_g$ 的那条拱 $\Gamma_g$ 自角点 $(-2,0)$ 进入 $Q$、以角点 $(1,0)$ 为极限点，不能穿过 $Q$ 的边界（边上除两角点外 $u\ne0$）。由最大模原理，$Q^\circ$ 内不存在闭合的 R-line 分支；由实解析性，分支也不能在 $Q^\circ$ 内终止或积聚。于是 $Q$ 内任意 R-line 弧段的端点只能落在 $\partial Q\cap\mathcal R$ 上，而后者只可能是 $(-2,0)$ 或极点极限 $(1,0)$（$(1,0)\notin\mathcal R$）；故完整分支 $\mathcal B\subset Q$，其两端分别为 $(-2,0)$ 与 $s=1$。两端不能重合于同一角点：每个角点只有唯一一条局部半枝（$(-2,0)$ 处 $\zeta$ 为单零点、$(1,0)$ 处由引理 2.1），且若 $\mathcal B$ 两次经过同一角点，它围出简单闭曲线，$u=\Re\zeta$ 在其内部调和、边界为零，最大模原理给出 $u\equiv0$，与开映射定理矛盾。于是 $\Gamma_g$ 的高度 $<2<t_c$，其 $\mathcal C$-交点只能是 $t_g$（$(0,t_c)$ 内唯一的 $\mathcal R\cap\mathcal C$ 点，见 \hyperref[sec:3.1]{§3.1}）。这正是\hyperref[thm:1.2]{定理 1.2} 的情形 2；三条边的剖面与 $Q$ 内的符号分区见图 5（仅作示意）。
+\textbf{结论.} 含 $t_g$ 的那条拱 $\Gamma_g$ 自角点 $(-2,0)$ 进入 $Q$、以角点 $(1,0)$ 为极限点，不能穿过 $Q$ 的边界（边上除两角点外 $u\ne0$）。
+
+由最大模原理，$Q^\circ$ 内不存在闭合的 R-line 分支；由实解析性，分支也不能在 $Q^\circ$ 内终止或积聚。于是 $Q$ 内任意 R-line 弧段的端点只能落在 $\partial Q\cap\mathcal R$ 上，而后者只可能是 $(-2,0)$ 或极点极限 $(1,0)$（$(1,0)\notin\mathcal R$）；故完整分支 $\mathcal B\subset Q$，其两端分别为 $(-2,0)$ 与 $s=1$。
+
+两端不能重合于同一角点：每个角点只有唯一一条局部半枝（$(-2,0)$ 处 $\zeta$ 为单零点、$(1,0)$ 处由引理 2.1），且若 $\mathcal B$ 两次经过同一角点，它围出简单闭曲线，$u=\Re\zeta$ 在其内部调和、边界为零，最大模原理给出 $u\equiv0$，与开映射定理矛盾。
+
+于是 $\Gamma_g$ 的高度 $<2<t_c$，其 $\mathcal C$-交点只能是 $t_g$（$(0,t_c)$ 内唯一的 $\mathcal R\cap\mathcal C$ 点，见 \hyperref[sec:3.1]{§3.1}）。这正是\hyperref[thm:1.2]{定理 1.2} 的情形 2；三条边的剖面与 $Q$ 内的符号分区见图 5（仅作示意）。
 
 \begin{figure}[htbp]\centering
 \input{fig5}
