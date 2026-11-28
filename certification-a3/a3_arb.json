@@ -1,0 +1,101 @@
+{
+ "library": "python-flint Arb acb.zeta",
+ "ctx_prec": 300,
+ "started": "2026-11-28 00:41:29",
+ "edges": {
+  "A": {
+   "kind": "top",
+   "param_range": [
+    "-2",
+    "1"
+   ],
+   "boxes": 860,
+   "evaluations": 1660,
+   "max_depth": 7,
+   "min_lower_bound": "0.0702626059854355",
+   "argmin_box": [
+    "-2",
+    "-79/40"
+   ],
+   "sign": 1,
+   "unresolved": []
+  },
+  "B": {
+   "kind": "left",
+   "param_range": [
+    "1/15",
+    "2"
+   ],
+   "boxes": 207,
+   "evaluations": 336,
+   "max_depth": 5,
+   "min_lower_bound": "0.000131351352119815",
+   "argmin_box": [
+    "67/960",
+    "137/1920"
+   ],
+   "sign": 1,
+   "unresolved": []
+  },
+  "C": {
+   "kind": "right",
+   "param_range": [
+    "1/20",
+    "2"
+   ],
+   "boxes": 847,
+   "evaluations": 1616,
+   "max_depth": 8,
+   "min_lower_bound": "0.537074219644229",
+   "argmin_box": [
+    "267/5120",
+    "67/1280"
+   ],
+   "sign": 1,
+   "unresolved": []
+  }
+ },
+ "corner_D": {
+  "r": "1/5",
+  "rho": "1/5",
+  "delta": "1/15",
+  "M_nodes": 256,
+  "narc": 128,
+  "cells": 16,
+  "sup_abs_zeta_square": "0.0175172934667",
+  "sup_evals": 256,
+  "MF_strip_bound": "0.6533182794",
+  "trap_error_bound": "1.000000076e-15",
+  "phi0_interval": [
+   "0.0328817580937115643421891420342",
+   "0.0328817580937136301058571418896"
+  ],
+  "F0_center": "-0.0328817580937125972240231419619",
+  "phi0_lower_positive": true,
+  "max_abs_F_minus_F0_on_circle": "0.02994438408",
+  "circle_time_s": 0.0,
+  "cauchy_bound_at_delta": "0.003327153794",
+  "c_D_lower_bound": "0.029554604296",
+  "certified": true
+ },
+ "corner_E": {
+  "r": "3/20",
+  "delta": "1/20",
+  "narc": 256,
+  "gamma_interval": [
+   "0.57721566490153128833376234098018198",
+   "0.57721566490153444276509214404591308"
+  ],
+  "max_abs_E_on_circle": "0.3102256137",
+  "cauchy_bound_at_delta": "0.03446951276",
+  "c_E_lower_bound": "0.542746152086",
+  "certified": true
+ },
+ "box_verification": {
+  "tested_points": 9588,
+  "bad": 0,
+  "examples": []
+ },
+ "all_certified": true,
+ "wall_seconds": 50.8
+}
