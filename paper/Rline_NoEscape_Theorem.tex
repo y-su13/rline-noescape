@@ -234,7 +234,7 @@ u(s)=\Re\big(c_mh^m\big)+O\big(|h|^{m+1}\big),\qquad h=s-p ,
 \textbf{(b) 单射参数化与端部的局部有限性}。\hyperref[defn:2.1]{定义 2.1} 断言 $\Gamma$ 可参数化为单射实解析弧，其依据只有两条，这里说明白，后文（\hyperref[thm:3.6]{定理 3.6}、\hyperref[lem:5.3]{引理 5.3}）也默认它们：
 
 \begin{enumerate}[leftmargin=1.6em]
-\item 不能自交：非节点处 $\nabla u\ne0$，$\mathcal R$ 局部是单条光滑弧，故拱在该处不可能与自身或与别的拱横穿相交；自交只能发生在节点。而若拱在某个节点处二次经过自己，则它在两次经过之间围出一圈简单闭曲线，圈内 $u=\Re\zeta$ 调和、在圈上恒为 $0$，最大值原理（对 $u$ 与 $-u$ 同用）给 $u\equiv0$，与开映射定理矛盾。故按 (A1) 追踪得到的是一条简单弧，且 $\Gamma$ 内不含闭圈。
+\item 不能自交：非节点处 $\nabla u\ne0$，$\mathcal R$ 局部是单条光滑弧，故拱在该处不可能与自身或与别的拱横穿相交；自交只能发生在节点。而若拱在某个节点处二次经过自己，则它在两次经过之间围出一圈简单闭曲线，圈内 $u=\Re\zeta$ 调和（圈在 $t>0$ 内，其内部不含极点 $s=1$）、在圈上恒为 $0$，最大值原理（对 $u$ 与 $-u$ 同用）给 $u\equiv0$，与开映射定理矛盾。故按 (A1) 追踪得到的是一条简单弧，且 $\Gamma$ 内不含闭圈。
 \item 端部不会在开区域内积聚：$\mathcal R$ 是实解析集，任一内点邻域内只有有限条过该点的弧，故端部若在 $D$ 内（或 $\{\sigma\ge0,t>0\}$ 内的有界部分）有聚点，该聚点必属于 $\mathcal R$ 且把弧接上——即端部只能落在边界上或走向无穷；这与 \hyperref[sec:2.2]{§2.2} 列出的端部类型一致，且说明有界端部的极限点必在 $\partial\mathcal R^+$ 上。
 \end{enumerate}
 
@@ -755,7 +755,7 @@ $\gamma$ 上 $\zeta\ne0$：RH 把非平凡零点全部放在 $\sigma=1/2$ 上，
 \end{stmt}
 
 \begin{pf}
-不能内部终止（$\zeta'\ne0$）、不能返回（\hyperref[lem:3.2]{引理 3.2}；两端同号由假设给出）、不能向上逃逸（\hyperref[lem:3.3]{引理 3.3}）、不能从实轴逃逸（$\zeta(\sigma)<0$ 于 $0\le\sigma<1$）、不能是闭圈（若分支为简单闭曲线 $J$，则 $u=\Re\zeta$ 在 $J$ 内调和、$u|_J=0$，最大值原理（对 $u$ 与 $-u$ 同时用）给 $u\equiv0$ 于 $J$ 内，即 $\zeta$ 在 $J$ 内部为纯虚值，与开映射定理矛盾）。故闭包接触 $\sigma=0$。\hfill$\blacksquare$
+不能内部终止（$\zeta'\ne0$）、不能返回（\hyperref[lem:3.2]{引理 3.2}；两端同号由假设给出）、不能向上逃逸（\hyperref[lem:3.3]{引理 3.3}）、不能从实轴逃逸（$\zeta(\sigma)<0$ 于 $0\le\sigma<1$）、不能是闭圈（若分支为简单闭曲线 $J$，则 $u=\Re\zeta$ 在 $J$ 内调和（$J$ 在 $t>0$ 内，内部不含 $s=1$）、$u|_J=0$，最大值原理（对 $u$ 与 $-u$ 同时用）给 $u\equiv0$ 于 $J$ 内，即 $\zeta$ 在 $J$ 内部为纯虚值，与开映射定理矛盾）。故闭包接触 $\sigma=0$。\hfill$\blacksquare$
 \begin{notes}[注 3.4]\label{rem:3.4}
 \hyperref[thm:3.6]{定理 3.6} 只断言接触 $\sigma=0$，未断言在该点为拓扑端点——后者需排除切触后折返，见 \hyperref[sec:3.6]{§3.6}。
 
@@ -1437,7 +1437,7 @@ T_k=\frac{y^{2}-\frac34a_k}{(a_k^{2}+y^{2})(a_k+\frac34)},\qquad |T_k|=\frac{\tf
 \item $z^*$ 是 $\{\tfrac12<\sigma<5,\ t>0\}$ 的内点：若正则，由隐函数定理 $\gamma$ 可越过 $z^*$ 继续，与 $\Gamma_+$ 极大矛盾；若是节点，按 (A1) 沿同分支继续（\hyperref[sec:2.2]{§2.2}：节点处有 $2m$ 条弧可供配对接续），同样不终止——矛盾。
 \item $z^*$ 在 $\sigma=5$ 上：由\hyperref[cor:2.4]{推论 2.4}，$\sigma\ge5$ 处 $\Re\zeta>0$，$\mathcal R$ 到不了，不可能。
 \item $z^*$ 在 $\sigma>1/2$ 的实轴内部：该处 $\zeta$ 取实值且非零（$\zeta(\sigma)>0$ 于 $\sigma>1$，$\zeta$ 在 $(1/2,1)$ 上无零点由 RH），故 $\mathcal R$ 不经过，不可能。
-\item 闭圈：若 $\Gamma_+$ 两端相接成简单闭曲线 $J\subset\{1/2<\sigma<5\}$，则 $u$ 在 $J$ 内调和且 $u|_J=0$，最大值原理给 $u\equiv0$，即 $\zeta$ 在 $J$ 内为纯虚值，与开映射定理矛盾。
+\item 闭圈：若 $\Gamma_+$ 两端相接成简单闭曲线 $J\subset\{1/2<\sigma<5\}$，则 $u$ 在 $J$ 内调和（$J\subset\{t>0\}$，内部不含 $s=1$）且 $u|_J=0$，最大值原理给 $u\equiv0$，即 $\zeta$ 在 $J$ 内为纯虚值，与开映射定理矛盾。
 \end{itemize}
 
 剩下两种可能：
@@ -1461,7 +1461,7 @@ $s=1$ 这一端不能用 (G3') 直接排除——(G3') 已明确规定极点不�
 \end{stmt}
 
 \begin{pf}
-若 $\Gamma$ 含 $(1/2,t_g)$：由附录 A.3 的区间认证，$\Gamma\subset Q$，故其高度 $<2<t_c$，从而 $\Gamma\cap\mathcal C=\{t_g\}$。此时 $\Gamma\smallsetminus\{(1/2,t_g)\}$ 的右段落在 $\sigma>1/2$，由\hyperref[thm:6.1]{定理 6.1} 有界，再由\hyperref[lem:5.3]{引理 5.3} 其极限点只能是 $s=1$（若落在 $\mathcal C$ 上就是第二个交点，不可能）；左段落在 $\sigma<1/2$，由\hyperref[thm:3.6]{定理 3.6} 的论证接触 $\sigma=0$。这正是情形 2。
+若 $\Gamma$ 含 $(1/2,t_g)$：含 $t_g$ 的完整分支记为 $\mathcal B$，而 $\Gamma$ 是 $\mathcal B$ 中含 $t_g$ 的那一段，故 $\Gamma\subset\mathcal B$；由附录 A.3 的区间认证 $\mathcal B\subset Q$，于是 $\Gamma\subset Q$，其高度 $<2<t_c$，从而 $\Gamma\cap\mathcal C=\{t_g\}$。此时 $\Gamma\smallsetminus\{(1/2,t_g)\}$ 的右段落在 $\sigma>1/2$，由\hyperref[thm:6.1]{定理 6.1} 有界，再由\hyperref[lem:5.3]{引理 5.3} 其极限点只能是 $s=1$（若落在 $\mathcal C$ 上就是第二个交点，不可能）；左段落在 $\sigma<1/2$，由\hyperref[thm:3.6]{定理 3.6} 的论证接触 $\sigma=0$。这正是情形 2。
 
 以下设 $\Gamma$ 不含 $t_g$，于是 $\vartheta'$ 在 $\Gamma\cap\mathcal C$ 上同号（\hyperref[sec:3.1]{§3.1}）。
 
@@ -1536,7 +1536,7 @@ J:=\gamma\ \cup\ [q,(1/2,T)]\ \cup\ [(1/2,T),q']
 \item 在右半带：其高度有界（情形 A），由\hyperref[lem:5.3]{引理 5.3} 其有限终点或为极点 $s=1$，或落在 $\mathcal C$ 上。前者不可能：若 $\Gamma$ 以 $s=1$ 为端，则由\hyperref[lem:2.1]{引理 2.1}，$s=1$ 附近只有唯一一条 R-line 局部枝，而附录 A.3 证明该枝属于含 $t_g$ 的那条拱，于是 $\Gamma$ 必含 $t_g$，与本节的前提矛盾。后者不可能：落在 $\mathcal C$ 上的终点要么是另一个交点（与 $n=1$ 矛盾），要么仍是 $p$ 本身——那意味着这一段与左段合成闭曲线，违调和最大值原理。
 \end{itemize}
 
-两种 $n$、以及 $n=1$ 的两个子情形合起来，恰好给出\hyperref[thm:5.4]{定理 5.4} 的二分支。\textbf{相异}：若 $f_+=f_-$，两段左支与右段围成闭曲线，与调和最大值原理矛盾。三段除 $f_\pm$ 外无其他边界点，故恰两足点。\hfill$\blacksquare$
+两种 $n$、以及 $n=1$ 的两个子情形合起来，恰好给出\hyperref[thm:5.4]{定理 5.4} 的二分支。\textbf{相异}：若 $f_+=f_-$，两段左支与右段围成闭曲线（在 $t>0$ 内，内部不含 $s=1$），与调和最大值原理矛盾。三段除 $f_\pm$ 外无其他边界点，故恰两足点。\hfill$\blacksquare$
 
 \end{pf}
 
@@ -1671,7 +1671,7 @@ $\mathcal C$ 上 $u=Z\cos\vartheta$，其零点只有两类：$\zeta$ 的零点�
 边界端点横截（低高度） & — & (E5b) 全强度 $\Im\zeta'\ne0$ —— 附录 C 已认证 \\
 $\sigma=0$ 上 R-line 点恰 4 个 & — & (E5a) 计数 —— 附录 C 已认证 \\
 I-line 网络、屏障定理（\hyperref[lem:4.3]{引理 4.3}、\hyperref[thm:4.4]{定理 4.4}） & 否 & \hyperref[lem:2.2]{引理 2.2}、\hyperref[cor:2.3]{推论 2.3}（本文自证）；握手引理（初等） \\
-横贯弧族 $\{A_n\}$ & 否 & \hyperref[lem:4.1]{引理 4.1}、4.1、4.4、4.5（本文自证） \\
+横贯弧族 $\{A_n\}$ & 否 & \hyperref[lem:4.1]{引理 4.1}、\hyperref[lem:4.2]{4.2}、\hyperref[lem:4.5]{4.5}、\hyperref[lem:4.6]{4.6} 与\hyperref[thm:4.4]{定理 4.4}（本文自证） \\
 胞腔有界（\hyperref[lem:4.9]{引理 4.9}–\hyperref[lem:4.11]{4.11}） & 否 & 仅\hyperref[lem:4.10]{引理 4.10}（弧弦定理，经典）；其余为初等平面拓扑，与 $\zeta$ 无关 \\
 右侧孤立拱有界（\hyperref[thm:6.1]{定理 6.1}） & 用 & \hyperref[lem:4.11]{引理 4.11}；RH 只在此处进入右半带（$\mathcal R\cap\mathcal I=\{\zeta=0\}\subset\mathcal C$，故拱不碰 $A_n$） \\
 两足点定理（5.4） & 用 & (E5) 见附录 C；含 $t_g$ 的拱由附录 A.3 定位 \\
@@ -1908,12 +1908,12 @@ $\vartheta'<0$ 时 $\lvert\zeta\rvert$ 的变化方向 & 沿临界线向左，$\
 \[
 \varphi(0)=-\zeta''(-2)/2\in[\,0.032881758093712597794869,\ 0.032881758093712597795080\,],
 \]
-且 $0<t\le1/15$ 时 $u\ge0.02793184\,t^2>0$。该分支在角点附近的形状由 $\zeta'(-2)<0$、$\zeta''(-2)<0$ 给出（前者是闭式 $\zeta'(-2)=-\zeta(3)/(4\pi^2)<0$；后者由上面的区间给出）：$u\approx\zeta'(-2)(\sigma+2)-\tfrac12\zeta''(-2)t^2$，故零集为 $\sigma=-2+1.08\,t^2+O(t^4)$（系数 $0.03288/0.03044=1.0799$，取 $1.08$ 为三位有效数字），确实自 $\sigma>-2$ 一侧进入 $Q$；在 $(1,0)$ 处由\hyperref[lem:2.1]{引理 2.1} 的 $\sigma=1-\gamma t^2+O(t^4)$ 可知同样落在 $Q$ 内。
+且 $0<t\le1/15$ 时 $u\ge0.02793184\,t^2>0$。这里 $u(-2+it)=t^2\varphi(t^2)$、$\varphi(0)=-\frac12\zeta''(-2)\ge0.0328817$；系数取 $0.02793184=0.85\times0.0328817$，即预留 $15\%$ 以吸收 $O(t^4)$ 的 Taylor 余项（该余项在本区间的相对量远小于 $1\%$，余量充足）。该分支在角点附近的形状由 $\zeta'(-2)<0$、$\zeta''(-2)<0$ 给出（前者是闭式 $\zeta'(-2)=-\zeta(3)/(4\pi^2)<0$；后者由上面的区间给出）：$u\approx\zeta'(-2)(\sigma+2)-\tfrac12\zeta''(-2)t^2$，故零集为 $\sigma=-2+1.08\,t^2+O(t^4)$（系数 $0.03288/0.03044=1.0799$，取 $1.08$ 为三位有效数字），确实自 $\sigma>-2$ 一侧进入 $Q$；在 $(1,0)$ 处由\hyperref[lem:2.1]{引理 2.1} 的 $\sigma=1-\gamma t^2+O(t^4)$ 可知同样落在 $Q$ 内。
 \item $(1,0)$：$u(1+it)\to\gamma$，其中
 \[
 \gamma\in[\,0.57721566490153286060651209008235,\ 0.57721566490153286060651209008241\,],
 \]
-且 $|u(1+it)-\gamma|\le18.268\,t^2\ (|t|\le0.15)$，故 $0<t\le1/20$ 时 $u\ge0.53154>0$。
+又 $u(1+it)-\gamma=\Re\big(F(1+it)-F(1)\big)$，其中 $F(s)=\zeta(s)-\frac1{s-1}$ 全纯、$F(1)=\gamma$；由 $\zeta(s)-\frac1{s-1}=\sum_{n\ge1}\big(n^{-s}-\int_n^{n+1}x^{-s}dx\big)$ 在 $\Re s\ge0.85$ 上逐项求导，得 $|F''(s)|\le|s|\cdot\frac{2}{(\Re s+1)^3}+\frac{2}{(\Re s+1)^2}<0.95$。故 $|t|\le0.15$ 时 $|u(1+it)-\gamma|\le\frac12\cdot0.95\,t^2$；于是 $0<t\le1/20$ 时 $u\ge0.577215-\frac{0.95}{800}>0.576>0$。
 \end{itemize}
 
 \textbf{方法.} $\Re s\ge1/2$ 时用 Euler--Maclaurin 求和与显式 Bernoulli 余项；$\Re s<1/2$ 时用函数方程 $\zeta(s)=2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)\zeta(1-s)$，其中 $\zeta(1-s)$ 仍用前者求值，$\Gamma$ 用带显式余项的 Stirling 公式（DLMF 5.11.9）并配合递推把 $|z|$ 抬到 $8$ 以上。区间运算在 \texttt{mpmath.iv}（120 位尾数）中进行；$\gamma$ 由 $\gamma=H_{24}-\psi(25)$ 连同显式余项在程序内部算出，未引用外部数值。
@@ -1933,7 +1933,7 @@ $\zeta'$ 的零点在紧集 $\overline Q$ 内只有有限多个（实解析函�
 \caption{矩形 $Q$ 内的符号分区与三条边的 $u$ 剖面（数值示意）}\label{fig:5}
 \end{figure}
 
-\textbf{信任边界.} 依赖 \texttt{mpmath.iv} 的正确外舍入（已用 Arb 对 1080 个基本区间运算逐例交叉检验外舍入；另对认证盒做了 9588 点独立抽样复核——两者是两组不同的检验）与 Euler--Maclaurin / Stirling / $\psi$ 的经典显式余项公式；Bernoulli 数为精确分数。程序与原始输出随稿提交：\texttt{a3\_iv.py}、\texttt{a3\_certify.py}、\texttt{a3\_arb.py}、\texttt{a3\_checks.py}、\texttt{a3\_verify.py} 及对应的 JSON 输出。
+\textbf{信任边界.} 依赖 \texttt{mpmath.iv} 的正确外舍入（已用 Arb 对 1080 个基本区间运算逐例交叉检验外舍入；另对认证盒做了 9588 点独立抽样复核——两者是两组不同的检验）与 Euler--Maclaurin / Stirling / $\psi$ 的经典显式余项公式；Bernoulli 数为精确分数。程序与原始输出的 SHA-256 校验值见 \texttt{certification-a3/checksums.txt}。程序与原始输出随稿提交：\texttt{a3\_iv.py}、\texttt{a3\_certify.py}、\texttt{a3\_arb.py}、\texttt{a3\_checks.py}、\texttt{a3\_verify.py} 及对应的 JSON 输出。
 
 \section*{附录 B：Lean 形式化骨架与未形式化清单}\label{app:B}
 \addcontentsline{toc}{section}{附录 B：Lean 形式化骨架与未形式化清单}
