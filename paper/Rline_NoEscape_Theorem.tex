@@ -105,6 +105,8 @@ $\zeta$ 函数零水平集 $\mathcal R=\{\Re\zeta=0\}$、$\mathcal I=\{\Im\zeta=
 （正文 \hyperref[thm:5.4]{定理 5.4} 重述并证明。）
 \end{stmt}
 
+两定理中的“单支拱”都按 (A1) 在节点处配对（\S2.2）：这与“允许在节点处换支的路径”、或 $\mathcal R^+$ 的整个连通分支不是同一个对象；后者的主定理是否成立，见 \hyperref[sec:10]{§10}（1）。
+
 \subsection{证明的结构}\label{sec:1.3}
 
 主定理的证明是三步。
@@ -1690,9 +1692,9 @@ RH 的两个角色：(i) 左半带正则性与相位积分；(ii) 排除 $\mathc
 
 \section{与已有几何工作的关系}\label{sec:9}
 
-对 $\zeta$ 的实值曲线（即本文的 $\mathcal I$）与虚值曲线（$\mathcal R$），Speiser 的原始论证与 Arias-de-Reyna 的综述 [8] 有过直观描述：水平截线与这些曲线的交点只有 $O(\log t)$ 个，若某一支线向上逃逸，就会把其余分支一并推向上方，与这一计数矛盾。Arias-de-Reyna 明确指出，这一推理处在“已证与可允许之间”，且只对 $\zeta$ 取实值的那一族曲线陈述。
+对 $\zeta$ 的实值曲线（即本文的 $\mathcal I$；Arias-de-Reyna 称 thick lines）与虚值曲线（$\mathcal R$，thin lines），Speiser 的几何论证给出过下图景：$\mathrm{RH}$ 等价于每条 sheet（相邻两条实值曲线围出的区域）都与临界线相交；而水平截线与这些曲线只交 $O(\log t)$ 次，若某一支线向上逃逸，就会把其余分支一并推向上方，与这一计数矛盾。Arias-de-Reyna 在综述 [8] 中转述了 Speiser 的论证，并指出其几何推理处在“已证与可允许之间”——这里指的是 Speiser 关于 RH 与 $\zeta'$ 零点位置的等价性（此后已有严格证明），而不是“曲线不逃逸”这一步；Arias-de-Reyna 自陈，他关于部分曲线走向的判断只是数值性的。
 
-本文与这一图景的关系有两点。其一，\hyperref[sec:4]{§4} 的屏障定理（\hyperref[thm:4.4]{定理 4.4}）给出了上述推理的严格版本，且不依赖 RH；其二，把它接到 $\mathcal R$ 上要用到 RH——这正是“拱不与 $\mathcal I$ 相交”的唯一来源（\hyperref[sec:7]{§7} 第三步）。由此得到的主定理（\hyperref[thm:7.1]{定理 7.1}）是 RH 的一个几何推论；本文不讨论它与 RH 的等价性（见 \hyperref[sec:10]{§10}（2））。
+本文与这一图景的关系有两点。其一，\hyperref[sec:4]{§4} 的屏障定理（\hyperref[thm:4.4]{定理 4.4}）把上述图景中“$\mathcal I$ 不能向上逃逸、因而必须返回临界带”这一步写成定理，且不依赖 RH；其二，把它接到 $\mathcal R$ 上要用到 RH——这正是“拱不与 $\mathcal I$ 相交”的唯一来源（\hyperref[sec:7]{§7} 第三步）。由此得到的主定理（\hyperref[thm:7.1]{定理 7.1}）是 RH 的一个几何推论；本文不讨论它与 RH 的等价性（见 \hyperref[sec:10]{§10}（2））。
 
 \textbf{命题级比较。} 下表按“对象—假设—结论”逐条对照本文与最接近的几项工作。
 
@@ -1702,14 +1704,14 @@ RH 的两个角色：(i) 左半带正则性与相位积分；(ii) 排除 $\mathc
 文献 & 对象 & 结论 & 与本文的关系 \\ \midrule
 Speiser [4] & $\zeta'$ 的零点位置（实值曲线的几何论证） & $\mathrm{RH}\iff\zeta'$ 于 $0<\sigma<1/2$ 无零点 & 本文 (E3) 的来源；“线须穿过临界带”的图景是 \hyperref[sec:4]{§4} 的先声 \\
 Levinson–Montgomery [3] & $\zeta'$ 零点分布 & RH 下的定量形式 & 本文只用 (E3)，不用其定量结论 \\
-Arias-de-Reyna [8] & $\mathcal R$ 与 $\mathcal I$ 的图示与讨论 & “线不能向上逃逸”的启发式论证，自称处于“已证与可允许之间” & \hyperref[thm:4.4]{定理 4.4} 给出该论证的严格版本，并转移到 $\mathcal R$ \\
+Arias-de-Reyna [8] & $\mathcal R$ 与 $\mathcal I$ 的图示与讨论（thick/thin lines） & 转述 Speiser 的几何图景（sheets 与临界线相交的等价性），并注明其推理“处在已证与可允许之间”；部分曲线走向为数值判断 & \hyperref[thm:4.4]{定理 4.4} 把其中的“屏障”一步严格化（不依赖 RH），并借 RH 转移到 $\mathcal R$ \\
 Arias-de-Reyna–van de Lune [11] & 同一族曲线（$\Im\zeta=0$）的 turning points 与 $\zeta'$ 零点实部的上确界 & 证明 $E=\sup\{\Re s:\zeta'(s)=0\}$，并联系 $\zeta(s)=1$ 与 turning points（$E$ 亦为 Titchmarsh [6] 所讨论） & 研究局部几何量；本文\hyperref[lem:4.1]{引理 4.1} 恰证明 $\sigma=5$ 处的 $\mathcal I$-交点均非 turning point，而屏障定理处理整体走向——两者互补 \\
 本文 & $\mathcal R$（$\Re\zeta=0$）的极大弧 & RH $\Rightarrow$ 无向上逃逸（\hyperref[thm:7.1]{定理 7.1}）；足点二分（\hyperref[thm:5.4]{定理 5.4}） & — \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
-据我们所知，把“$\mathcal I$ 的每条分支都到达临界线”写成定理、并借 RH 把它转移到 $\mathcal R$，此前没有；本文的贡献在于严格化与转移，而不在于发现这一图景本身。
+据我们所知，这套图景中的“屏障”一步此前没有被写成不依赖 RH 的定理；本文的贡献是把它严格化、并借 RH 转移到 $\mathcal R$，而不是提出新的 RH 等价判据或新的几何图景。
 
 \section{开放问题}\label{sec:10}
 
@@ -1920,7 +1922,7 @@ $\vartheta'<0$ 时 $\lvert\zeta\rvert$ 的变化方向 & 沿临界线向左，$\
 
 \textbf{结论.} 含 $t_g$ 的那条拱 $\Gamma_g$ 自角点 $(-2,0)$ 进入 $Q$、以角点 $(1,0)$ 为极限点，不能穿过 $Q$ 的边界（边上除两角点外 $u\ne0$）。
 
-由最大模原理，$Q^\circ$ 内不存在闭合的 R-line 分支；由实解析性，分支也不能在 $Q^\circ$ 内终止或积聚。于是 $Q$ 内任意 R-line 弧段的端点只能落在 $\partial Q\cap\mathcal R$ 上，而后者只可能是 $(-2,0)$ 或极点极限 $(1,0)$（$(1,0)\notin\mathcal R$）；故完整分支 $\mathcal B\subset Q$，其两端分别为 $(-2,0)$ 与 $s=1$。
+$\zeta'$ 的零点在紧集 $\overline Q$ 内只有有限多个（实解析函数的零点孤立），故 $Q$ 内的配对分支构成有限图，节点处按 (A1) 配对后分支只能延续、不能在节点处终止。再由最大模原理，$Q^\circ$ 内不存在闭合的 R-line 分支；由实解析性，分支也不能在 $Q^\circ$ 内终止或积聚。于是 $Q$ 内任意 R-line 弧段的端点只能落在 $\partial Q\cap\mathcal R$ 上，而后者只可能是 $(-2,0)$ 或极点极限 $(1,0)$（$(1,0)\notin\mathcal R$）；故完整分支 $\mathcal B\subset Q$，其两端分别为 $(-2,0)$ 与 $s=1$。
 
 两端不能重合于同一角点：每个角点只有唯一一条局部半枝（$(-2,0)$ 处 $\zeta$ 为单零点、$(1,0)$ 处由引理 2.1），且若 $\mathcal B$ 两次经过同一角点，它围出简单闭曲线，$u=\Re\zeta$ 在其内部调和、边界为零，最大模原理给出 $u\equiv0$，与开映射定理矛盾。
 
@@ -1931,7 +1933,7 @@ $\vartheta'<0$ 时 $\lvert\zeta\rvert$ 的变化方向 & 沿临界线向左，$\
 \caption{矩形 $Q$ 内的符号分区与三条边的 $u$ 剖面（数值示意）}\label{fig:5}
 \end{figure}
 
-\textbf{信任边界.} 依赖 \texttt{mpmath.iv} 的正确外舍入（已用 Arb 在 1080 例上交叉检验）与 Euler--Maclaurin / Stirling / $\psi$ 的经典显式余项公式；Bernoulli 数为精确分数。程序与原始输出随稿提交：\texttt{a3\_iv.py}、\texttt{a3\_certify.py}、\texttt{a3\_arb.py}、\texttt{a3\_checks.py}、\texttt{a3\_verify.py} 及对应的 JSON 输出。
+\textbf{信任边界.} 依赖 \texttt{mpmath.iv} 的正确外舍入（已用 Arb 对 1080 个基本区间运算逐例交叉检验外舍入；另对认证盒做了 9588 点独立抽样复核——两者是两组不同的检验）与 Euler--Maclaurin / Stirling / $\psi$ 的经典显式余项公式；Bernoulli 数为精确分数。程序与原始输出随稿提交：\texttt{a3\_iv.py}、\texttt{a3\_certify.py}、\texttt{a3\_arb.py}、\texttt{a3\_checks.py}、\texttt{a3\_verify.py} 及对应的 JSON 输出。
 
 \section*{附录 B：Lean 形式化骨架与未形式化清单}\label{app:B}
 \addcontentsline{toc}{section}{附录 B：Lean 形式化骨架与未形式化清单}
